@@ -1,0 +1,115 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;background:var(--surface-0)}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:16px;width:100%;max-width:380px;overflow:hidden}
+.header{background:#1a5c2e;padding:2rem 1.5rem 1.5rem;text-align:center}
+.logo{width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:50%;margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center}
+.logo-svg{width:32px;height:32px;fill:white}
+.brand{color:white;font-size:20px;font-weight:500;letter-spacing:0.5px}
+.sub{color:rgba(255,255,255,0.7);font-size:13px;margin-top:4px}
+.banner{background:#2d7a46;padding:0.75rem 1.5rem;text-align:center}
+.banner p{color:rgba(255,255,255,0.9);font-size:13px}
+.body{padding:1.5rem}
+.label{font-size:13px;color:var(--text-secondary);margin-bottom:8px;display:block}
+.input-wrap{position:relative;margin-bottom:1rem}
+.input-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:18px;pointer-events:none}
+input[type=text]{width:100%;padding:10px 12px 10px 40px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);color:var(--text-primary);font-size:15px;font-family:var(--font-mono);letter-spacing:2px;text-transform:uppercase;outline:none;transition:border-color 0.2s}
+input[type=text]:focus{border-color:#2d7a46;box-shadow:0 0 0 2px rgba(45,122,70,0.15)}
+input[type=text]::placeholder{font-family:var(--font-sans);letter-spacing:0;text-transform:none;font-size:14px;color:var(--text-muted)}
+.agree{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem}
+.agree input{width:16px;height:16px;accent-color:#2d7a46;cursor:pointer}
+.agree label{font-size:13px;color:var(--text-secondary);cursor:pointer}
+.agree a{color:#2d7a46;text-decoration:none}
+.btn{width:100%;padding:12px;background:#1a5c2e;color:white;border:none;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:#2d7a46}
+.btn:active{transform:scale(0.98)}
+.btn:disabled{background:#888;cursor:not-allowed}
+.err{font-size:13px;color:var(--text-danger);margin-top:8px;min-height:18px}
+.ok{display:none;text-align:center;padding:1rem 0}
+.ok-icon{font-size:48px;color:#2d7a46;margin-bottom:0.5rem}
+.ok h3{color:var(--text-primary);font-size:16px;font-weight:500}
+.ok p{color:var(--text-secondary);font-size:13px;margin-top:4px}
+.footer{padding:1rem 1.5rem;border-top:0.5px solid var(--border);text-align:center}
+.footer p{font-size:12px;color:var(--text-muted)}
+.note{background:var(--bg-warning);border:0.5px solid var(--border-warning);border-radius:var(--radius);padding:0.75rem 1rem;margin-top:1.5rem;font-size:12px;color:var(--text-warning);max-width:380px;width:100%}
+.note b{display:block;margin-bottom:4px}
+</style>
+
+<div class="wrap">
+  <div class="card">
+    <div class="header">
+      <div class="logo">
+        <svg class="logo-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 6.5C1 6.5 5 2 12 2s11 4.5 11 4.5M5 10.5S7.5 7 12 7s7 3.5 7 3.5M9 14.5S10.5 12 12 12s3 2.5 3 2.5M12 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand">Enough Coffee</div>
+      <div class="sub">WiFi miễn phí cho khách</div>
+    </div>
+    <div class="banner">
+      <p>Nhập mã voucher để kết nối internet</p>
+    </div>
+    <div class="body">
+      <div id="form-area">
+        <span class="label">Mã voucher</span>
+        <div class="input-wrap">
+          <i class="ti ti-ticket" aria-hidden="true"></i>
+          <input type="text" id="code" placeholder="Nhập mã của bạn..." autocomplete="off" autocorrect="off" spellcheck="false"/>
+        </div>
+        <div class="agree">
+          <input type="checkbox" id="agree" checked/>
+          <label for="agree">Tôi đồng ý với <a href="#">điều khoản sử dụng</a></label>
+        </div>
+        <button class="btn" id="btn" onclick="doConnect()">
+          <i class="ti ti-wifi" aria-hidden="true"></i>
+          Kết nối
+        </button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="ok" id="ok-area">
+        <div class="ok-icon"><i class="ti ti-circle-check"></i></div>
+        <h3>Đang kết nối...</h3>
+        <p>Vui lòng chờ trong giây lát</p>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Enough Coffee · Vũng Tàu</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Lưu ý dành cho dev:</b>
+    Đây là bản preview UI. Trang thật cần host lên server và cấu hình submit về endpoint BoryNet (<code>publicip:port/auth</code>) với params từ URL redirect.
+  </div>
+</div>
+
+<script>
+function doConnect(){
+  const code=document.getElementById('code').value.trim();
+  const agree=document.getElementById('agree').checked;
+  const err=document.getElementById('err');
+  err.textContent='';
+  if(!code){err.textContent='Vui lòng nhập mã voucher.';return;}
+  if(!agree){err.textContent='Vui lòng đồng ý điều khoản.';return;}
+  document.getElementById('btn').disabled=true;
+  document.getElementById('form-area').style.display='none';
+  document.getElementById('ok-area').style.display='block';
+  const params=new URLSearchParams(window.location.search);
+  const authUrl=params.get('login_url')||params.get('publicip');
+  if(authUrl){
+    const form=document.createElement('form');
+    form.method='POST';
+    form.action=authUrl;
+    [['cardno',code],['code',code],['UserMac',params.get('UserMac')||''],['wlanuserip',params.get('wlanuserip')||''],['ssid',params.get('ssid')||''],['wlanacname',params.get('wlanacname')||''],['APMAC',params.get('APMAC')||'']].forEach(([k,v])=>{
+      const i=document.createElement('input');
+      i.type='hidden';i.name=k;i.value=v||'';
+      form.appendChild(i);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  }
+}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')doConnect()});
+</script>
