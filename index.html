@@ -200,13 +200,27 @@ h2{margin:8px 0 2px;font-size:28px}
 .slot{aspect-ratio:1;border-radius:18px;background:var(--card);display:grid;place-items:center;font-size:36px;position:relative;box-shadow:0 3px 0 var(--line)}
 .slot.lock{background:transparent;border:3px dashed var(--line);box-shadow:none;color:var(--muted);font-size:22px;font-weight:800}
 .slot .cnt{position:absolute;right:2px;bottom:0;font-size:12px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:0 5px}
+.fc{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.fc.on{display:flex}
+.fcard{background:var(--card);border-radius:32px;padding:20px 16px 16px;width:100%;max-width:360px;text-align:center;box-shadow:0 8px 0 var(--line)}
+.fcE{font-size:140px;line-height:1.1}
+.fcV{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.fcN{font-size:38px;font-weight:800;line-height:1.2;margin-bottom:10px}
+.fcRow{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.fcNav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-weight:700}
 .albTop{font-size:20px;font-weight:700;color:var(--muted)}
 </style>
+<div class="fc" id="fc"><div class="fcard">
+  <div class="fcE" id="fcE"></div><div class="fcV" id="fcV"></div><div class="fcN" id="fcN"></div>
+  <div class="fcRow"><button class="tool" id="fcSayV">🔊 Tiếng Việt</button><button class="tool" id="fcSayE">🔊 English</button></div>
+  <div class="fcNav"><button class="icon" id="fcPrev" aria-label="Trước">←</button><span id="fcPos"></span><button class="icon" id="fcNext" aria-label="Sau">→</button></div>
+  <button class="link" id="fcClose">Đóng</button>
+</div></div>
 <section id="album" class="screen">
   <div class="top"><button class="icon" id="albBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bộ sưu tập</h2></div>
   <div class="albTop" id="albTop"></div>
   <div class="album" id="albGrid"></div>
-  <p class="sub" style="margin-top:12px">Mỗi lượt chơi xong được 1 hộp quà, đúng từ 80% trở lên được thêm 1 hộp. Chạm vào sticker để nghe tên.</p>
+  <p class="sub" style="margin-top:12px">Mỗi lượt chơi xong được 1 hộp quà, đúng từ 80% trở lên được thêm 1 hộp. Chạm vào sticker để xem thẻ học từ.</p>
 </section>
 
 <style>
@@ -281,7 +295,7 @@ const MODES={de:{name:"Dễ",range:"1–10",lvMax:[5,7,10],types:["count","compa
   k1:{name:"Khó 1",range:"1–20",lvMax:[12,16,20],types:["count","compare","add","sub","missing","biggest","pattern"]},
   k2:{name:"Khó 2",range:"1–50",lvMax:[25,40,50],types:["count","compare","add","sub","missing","biggest","pattern"]}};
 const TYPES={count:"Đếm",compare:"So sánh",add:"Phép cộng",sub:"Phép trừ",missing:"Số còn thiếu",match:"Ghép số",shape:"Hình học",biggest:"Lớn nhất/bé nhất",pattern:"Quy luật"};
-const STICKERS=[["🦁","sư tử"],["🐯","con hổ"],["🐼","gấu trúc"],["🐨","gấu túi"],["🦒","hươu cao cổ"],["🐘","con voi"],["🦓","ngựa vằn"],["🐵","con khỉ"],["🐧","chim cánh cụt"],["🦉","cú mèo"],["🦄","kỳ lân"],["🐲","con rồng"],["🦖","khủng long"],["🐢","con rùa"],["🐬","cá heo"],["🐳","cá voi"],["🦈","cá mập"],["🐙","bạch tuộc"],["🦀","con cua"],["🦋","con bướm"],["🐝","con ong"],["🐞","bọ rùa"],["🦔","con nhím"],["🦊","con cáo"],["🐰","con thỏ"],["🐹","chuột hamster"],["🐸","con ếch"],["🦜","con vẹt"],["🦩","hồng hạc"],["🐿️","con sóc"],["🚀","tên lửa"],["🚂","tàu hoả"],["🚁","trực thăng"],["🚒","xe cứu hoả"],["⛵","thuyền buồm"],["🎡","vòng quay"],["🌈","cầu vồng"],["🌟","ngôi sao"],["🍦","cây kem"],["🎂","bánh sinh nhật"]];
+const STICKERS=[["🦁","sư tử","lion"],["🐯","con hổ","tiger"],["🐼","gấu trúc","panda"],["🐨","gấu túi","koala"],["🦒","hươu cao cổ","giraffe"],["🐘","con voi","elephant"],["🦓","ngựa vằn","zebra"],["🐵","con khỉ","monkey"],["🐧","chim cánh cụt","penguin"],["🦉","cú mèo","owl"],["🦄","kỳ lân","unicorn"],["🐲","con rồng","dragon"],["🦖","khủng long","dinosaur"],["🐢","con rùa","turtle"],["🐬","cá heo","dolphin"],["🐳","cá voi","whale"],["🦈","cá mập","shark"],["🐙","bạch tuộc","octopus"],["🦀","con cua","crab"],["🦋","con bướm","butterfly"],["🐝","con ong","bee"],["🐞","bọ rùa","ladybug"],["🦔","con nhím","hedgehog"],["🦊","con cáo","fox"],["🐰","con thỏ","rabbit"],["🐹","chuột hamster","hamster"],["🐸","con ếch","frog"],["🦜","con vẹt","parrot"],["🦩","hồng hạc","flamingo"],["🐿️","con sóc","squirrel"],["🚀","tên lửa","rocket"],["🚂","tàu hoả","train"],["🚁","trực thăng","helicopter"],["🚒","xe cứu hoả","fire truck"],["⛵","thuyền buồm","sailboat"],["🎡","vòng quay","ferris wheel"],["🌈","cầu vồng","rainbow"],["🌟","ngôi sao","star"],["🍦","cây kem","ice cream"],["🎂","bánh sinh nhật","birthday cake"]];
 /* Fingerprints 1 — từ vựng soạn theo tên bài/tiêu đề bài học */
 const UNITS=[
  {n:1,name:"School",icon:"🎒",yn:"Is it a {w}?",items:[["📕","book","It's a book."],["🪑","chair","Is it a chair? Yes!"],["🖍️","crayon","It's a crayon."],["✏️","pencil","It's a pencil."],["🎒","bag","It's a bag."],["✂️","scissors","Scissors!"]],types:["pick","pick","yesno"]},
@@ -533,22 +547,26 @@ function openGift(){
   const missing=STICKERS.filter(s=>!st.stickers[s[0]]);const s=missing.length?pick(missing):pick(STICKERS);
   const isNew=!st.stickers[s[0]];st.stickers[s[0]]=(st.stickers[s[0]]||0)+1;save();
   $("newSt").insertAdjacentHTML("beforeend",`<div class="stk">${s[0]}</div>`);
-  $("giftHint").textContent=isNew?`Sticker mới: ${s[1]}!`:`Thêm một ${s[1]}!`;
-  say(isNew?`Oa! Con được sticker ${s[1]}!`:`Con được thêm một ${s[1]}!`);
+  $("giftHint").innerHTML=`${isNew?"Sticker mới!":"Thêm một!"}<br><span style="color:var(--accent)">${s[1]}</span> · ${s[2]}`;
+  say(isNew?`Oa! Con được sticker ${s[1]}!`:`Con được thêm một ${s[1]}!`);setTimeout(()=>say(s[2],"en"),2600);
   if(pendingGifts<=0){$("gift").hidden=true;$("endBtns").style.display="flex"}
 }
+let fcList=[],fcI=0;
+function showCard(){const s=fcList[fcI];$("fcE").textContent=s[0];$("fcV").textContent=s[1];$("fcN").textContent=s[2];$("fcPos").textContent=`${fcI+1}/${fcList.length}`;say(s[1]);setTimeout(()=>{if($("fc").classList.contains("on")&&fcList[fcI]===s)say(s[2],"en")},1500)}
+function openCard(e){fcList=STICKERS.filter(s=>st.stickers[s[0]]);fcI=Math.max(0,fcList.findIndex(s=>s[0]===e));$("fc").classList.add("on");showCard()}
+function moveCard(d){fcI=(fcI+d+fcList.length)%fcList.length;showCard()}
 function renderAlbum(){
   const have=STICKERS.filter(s=>st.stickers[s[0]]).length;
   $("albTop").textContent=`Đã có ${have}/40 sticker${have===40?" — đủ bộ rồi! 🏆":""}`;
-  $("albGrid").innerHTML=STICKERS.map(s=>{const c=st.stickers[s[0]];return c?`<button class="slot" data-n="${s[1]}">${s[0]}${c>1?`<span class="cnt">x${c}</span>`:""}</button>`:`<div class="slot lock">?</div>`}).join("");
-  $("albGrid").querySelectorAll("button.slot").forEach(b=>b.onclick=()=>{say(b.dataset.n);b.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:400})});
+  $("albGrid").innerHTML=STICKERS.map(s=>{const c=st.stickers[s[0]];return c?`<button class="slot" data-e="${s[0]}">${s[0]}${c>1?`<span class="cnt">x${c}</span>`:""}</button>`:`<div class="slot lock">?</div>`}).join("");
+  $("albGrid").querySelectorAll("button.slot").forEach(b=>b.onclick=()=>openCard(b.dataset.e));
   show("album");
 }
 
 /* ================= home / english select / parent ================= */
 function renderModes(){$("modes").innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="mode${st.mode===k?" sel":""}" data-m="${k}"><b>${v.name}</b><small>${v.range}</small></button>`).join("");
   $("modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();renderModes();say(MODES[st.mode].name)})}
-function goHome(){try{speechSynthesis.cancel()}catch(e){}if(typeof stimer!=="undefined")clearInterval(stimer);checkDay();document.body.style.background="";
+function goHome(){$("fc").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}if(typeof stimer!=="undefined")clearInterval(stimer);checkDay();document.body.style.background="";
   $("todayStars").textContent=st.today;$("stkCount").textContent=STICKERS.filter(s=>st.stickers[s[0]]).length;renderModes();show("home")}
 function renderUnits(){$("unitGrid").innerHTML=UNITS.map(u=>`<button class="unit${st.eng.units.includes(u.n)?" sel":""}" data-n="${u.n}"><span class="e">${u.icon}</span><span><small>Unit ${u.n}</small><b>${u.name}</b></span></button>`).join("");
   $("unitGrid").querySelectorAll(".unit").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;const i=st.eng.units.indexOf(n);if(i>=0)st.eng.units.splice(i,1);else st.eng.units.push(n);save();renderUnits()})}
@@ -569,7 +587,8 @@ $("engStart").onclick=()=>{if(!st.eng.units.length){st.eng.units=[1];save()}star
 $("allUnits").onclick=()=>{st.eng.units=UNITS.map(u=>u.n);save();renderUnits()};
 $("engBack").onclick=goHome;$("albBtn").onclick=renderAlbum;$("albBack").onclick=goHome;
 $("againBtn").onclick=()=>startSession(sess.subject);$("homeBtn").onclick=goHome;$("toAlbum").onclick=renderAlbum;
-$("gift").onclick=openGift;$("quitBtn").onclick=goHome;
+$("gift").onclick=openGift;$("fcClose").onclick=()=>{$("fc").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}};
+$("fcPrev").onclick=()=>moveCard(-1);$("fcNext").onclick=()=>moveCard(1);$("fcSayV").onclick=()=>say(fcList[fcI][1]);$("fcSayE").onclick=()=>say(fcList[fcI][2],"en");$("quitBtn").onclick=goHome;
 $("speakBtn").onclick=()=>cur&&say(cur.speak,cur.lang);$("hintBtn").onclick=useHint;
 $("parentBtn").onclick=renderParent;$("pBack").onclick=goHome;
 $("resetBtn").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Bấm lần nữa để xoá hẳn (cả sticker)";return}
