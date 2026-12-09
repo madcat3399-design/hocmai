@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FF8A3D">
 <link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bé học toán</title>
+<title>Bé học vui</title>
 <meta name="claude:search" content="A playful learning game for preschoolers, sized for phone screens. A child practices math (counting, comparing, adding, subtracting, missing numbers, shapes, patterns) at three number ranges, and reviews English words by listening and tapping pictures, with voice prompts, hint and replay buttons, stars and a sticker album reward. Difficulty adjusts automatically and a parent view shows progress. A separate 20-question SAT-style math quiz for parents has a timer and explanations. Similar to kids' learning apps such as Kurio or Khan Academy Kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -129,6 +129,12 @@ h2{margin:8px 0 2px;font-size:28px}
 .ch.yn{font-size:30px;gap:6px;min-height:84px}
 .ch.svg svg{width:72px;height:72px}
 .ch.scene{min-height:124px}
+.ch.lab{flex-direction:column;gap:2px;padding:6px 2px}
+.ch.lab .we{font-size:50px;line-height:1.1}
+.ch.lab .wl{font-size:18px;font-weight:800;line-height:1.1;overflow-wrap:anywhere;text-align:center;color:var(--ink)}
+.ch.lab.ok .wl,.ch.lab.no .wl{color:#fff}
+.ch.lab .sw{width:60px;height:60px}
+.ch.lab.scene .scn{transform:scale(.8);margin:-10px 0}
 .ch.ok{background:var(--good);color:#fff;animation:pop .4s}
 .ch.no{background:var(--bad);color:#fff;opacity:.55;animation:shake .4s}
 .ch.gone{opacity:.15;pointer-events:none;transform:scale(.92)}
@@ -423,17 +429,17 @@ function engQ(u){
     return{prompt:"Đúng hay sai?",en:`Is it ${t[1]}?`,speak:`Is it ${t[1]}?`,stage:`<span class="sw" style="background:${shown[0]};width:120px;height:120px"></span>`,yn:true,
      choices:[{html:"✅ Yes",val:true},{html:"❌ No",val:false}],answer:yes,after:yes?`Yes, it's ${t[1]}!`:`No, it's ${shown[1]}.`,hint:`Màu "${t[1]}" là màu ${COLVI[t[1]]}.`}}
    return{prompt:"Nghe và chọn màu",en:`What color is this? ${t[1][0].toUpperCase()+t[1].slice(1)}!`,speak:`${t[1]}. Find ${t[1]}.`,hideStage:true,
-    choices:shuffle(cs).map(c=>({html:`<span class="sw" style="background:${c[0]}"></span>`,val:c[1]})),answer:t[1],after:`${t[1]}! Great job!`,hint:`"${t[1]}" là màu ${COLVI[t[1]]}.`}}
+    lab:true,choices:shuffle(cs).map(c=>({html:L(`<span class="sw" style="background:${c[0]}"></span>`,c[1]),val:c[1]})),answer:t[1],after:`${t[1]}! Great job!`,hint:`"${t[1]}" là màu ${COLVI[t[1]]}.`}}
   const its=u.items;
   if(type==="count"){const [e,w,pl]=pick(its);const n=ri(1,5);const plural=n===1?w:pl;
-   return{prompt:"Có mấy cái?",en:`How many ${pl}?`,speak:`Count the ${pl}. How many ${pl}?`,stage:grid(e,n),choices:numChoices(n,5),answer:n,countHint:true,
+   return{prompt:"Có mấy cái?",en:`How many ${pl}?`,speak:`Count the ${pl}. How many ${pl}?`,stage:grid(e,n),lab:true,choices:numChoices(n,5).map(c=>({html:L(c.val,ENUM[c.val]),val:c.val})),answer:n,countHint:true,
     after:`${ENUM[n]} ${plural}!`,sayNum:true,hint:"Đếm bằng tiếng Anh: one, two, three…"}}
   if(type==="where"){const [e,w]=pick(its);const pos=pick(["on","under","in"]);const phr={on:"on the table",under:"under the table",in:"in the box"};
    return{prompt:"Nghe và chọn hình",en:`Where is the ${w}? The ${w} is ${phr[pos]}.`,speak:`The ${w} is ${phr[pos]}.`,hideStage:true,scene:true,
-    choices:shuffle(["on","under","in"]).map(p=>({html:scene(e,p),val:p})),answer:pos,after:`Yes! ${phr[pos]}!`,hint:{on:'"on" là ở trên.',under:'"under" là ở dưới.',in:'"in" là ở trong.'}[pos]}}
+    lab:true,choices:shuffle(["on","under","in"]).map(p=>({html:L(scene(e,p),p),val:p})),answer:pos,after:`Yes! ${phr[pos]}!`,hint:{on:'"on" là ở trên.',under:'"under" là ở dưới.',in:'"in" là ở trong.'}[pos]}}
   if(type==="bigsmall"){const [e,w]=pick(its);const big=Math.random()<.5;
    return{prompt:"Nghe và chọn",en:`${big?"Big":"Small"} ${w}!`,speak:`Find the ${big?"big":"small"} ${w}.`,side:true,noHintRemove:true,
-    choices:shuffle([{html:`<span style="font-size:96px">${e}</span>`,val:"big"},{html:`<span style="font-size:40px">${e}</span>`,val:"small"}]),answer:big?"big":"small",
+    lab:true,choices:shuffle([{html:`<span style="font-size:96px;line-height:1">${e}</span><span class="wl" style="font-size:24px">big</span>`,val:"big"},{html:`<span style="font-size:40px;line-height:1">${e}</span><span class="wl" style="font-size:24px">small</span>`,val:"small"}]),answer:big?"big":"small",
     after:`The ${big?"big":"small"} ${w}!`,hint:big?'"big" là to.':'"small" là nhỏ.'}}
   if(type==="yesno"){const sel=shuffle(its);const t=sel[0];const shown=Math.random()<.5?t:sel[1];const yes=shown===t;
    return{prompt:"Đúng hay sai?",en:u.yn.replace("{w}",t[1]),speak:u.yn.replace("{w}",t[1]),stage:`<span class="bigE">${shown[0]}</span>`,yn:true,
@@ -441,8 +447,9 @@ function engQ(u){
   /* pick */
   const sel=shuffle(its).slice(0,3);const t=sel[0];const phrase=u.plural||!t[2]?t[1]:t[2];
   return{prompt:"Nghe và chọn hình",en:phrase,speak:u.plural||!t[2]?`${t[1]}. Find the ${t[1]}.`:phrase,hideStage:true,
-   choices:shuffle(sel).map(x=>({html:x[0],val:x[1]})),answer:t[1],after:`${t[1]}! ${pick(EN_PRAISE)}`,hint:`Bấm 🔊 nghe lại từ "${t[1]}" nhé.`}
+   lab:true,choices:shuffle(sel).map(x=>({html:L(x[0],x[1]),val:x[1]})),answer:t[1],after:`${t[1]}! ${pick(EN_PRAISE)}`,hint:`Bấm 🔊 nghe lại từ "${t[1]}" nhé.`}
 }
+const L=(h,w)=>`<span class="we">${h}</span><span class="wl">${w}</span>`;
 const COLVI={red:"đỏ",blue:"xanh dương",yellow:"vàng",green:"xanh lá",orange:"cam",purple:"tím",pink:"hồng",brown:"nâu",black:"đen"};
 
 /* ================= session flow ================= */
@@ -469,7 +476,7 @@ function next(){
   $("hintBox").hidden=true;$("hintBtn").disabled=false;
   $("stage").innerHTML=q.stage||"";$("stage").style.display=(q.side||q.hideStage)?"none":"flex";
   const box=$("choices");box.innerHTML="";
-  const cls="ch"+(q.side?" side":"")+(q.num?" num":"")+(q.wide?" wide":"")+(q.three?" three":"")+(q.yn?" yn":"")+(q.svg?" svg":"")+(q.scene?" scene":"");
+  const cls="ch"+(q.side?" side":"")+(q.num?" num":"")+(q.wide?" wide":"")+(q.three?" three":"")+(q.yn?" yn":"")+(q.svg?" svg":"")+(q.scene?" scene":"")+(q.lab?" lab":"");
   q.choices.forEach(c=>{const b=document.createElement("button");b.className=cls;b.innerHTML=c.html;b.dataset.v=JSON.stringify(c.val);b.onclick=()=>choose(b,c.val);box.appendChild(b)});
   if((q.side||q.hideStage)&&!q.yn)box.style.marginTop="auto",box.style.marginBottom="auto";else box.style.marginTop=box.style.marginBottom="";
   say(q.speak,q.lang);
