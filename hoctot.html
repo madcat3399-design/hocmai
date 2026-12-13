@@ -353,7 +353,7 @@ function T(mode,type){const m=st.m[mode];if(m.lv[type]==null){m.lv[type]=1;m.sta
 let VOICES={vi:null,en:null};
 function pickVoice(){try{const v=speechSynthesis.getVoices();VOICES.vi=v.find(x=>/^vi/i.test(x.lang))||null;VOICES.en=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,lang="vi"){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lang==="en"?t:String(t).replace(/\s*[.]\s*$/,""));u.lang=lang==="en"?"en-US":"vi-VN";const v=VOICES[lang];if(v)u.voice=v;u.rate=lang==="en"?.8:.85;u.pitch=1.15;clearTimeout(say._t);say._t=setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},speechSynthesis.speaking||speechSynthesis.pending?90:0)}catch(e){}}
+function say(t,lang="vi"){try{if(!("speechSynthesis" in window))return;if(!VOICES[lang])pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lang==="en"?t:String(t).replace(/\s*[.]\s*$/,""));u.lang=lang==="en"?"en-US":"vi-VN";const v=VOICES[lang];if(v)u.voice=v;u.rate=lang==="en"?.8:.85;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 
 /* ================= visuals ================= */
 const grid=(e,n,small,crossFrom)=>`<div class="grid${small?" small":""}">${Array.from({length:n},(_,i)=>`<span${crossFrom!=null&&i>=crossFrom?' class="x"':""}>${e}</span>`).join("")}</div>`;
@@ -502,7 +502,7 @@ const strip=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/<span clas
 const UNITS_SPK=[["km/giờ","ki-lô-mét trên giờ"],["km²","ki-lô-mét vuông"],["m²","mét vuông"],["dm²","đê-xi-mét vuông"],["cm²","xăng-ti-mét vuông"],["m³","mét khối"],["dm³","đê-xi-mét khối"],["cm³","xăng-ti-mét khối"],["km","ki-lô-mét"],["cm","xăng-ti-mét"],["dm","đê-xi-mét"],["mm","mi-li-mét"],["kg","ki-lô-gam"],["ml","mi-li-lít"],["ha","héc-ta"],["m","mét"],["l","lít"],["g","gam"]].map(([u,t])=>[new RegExp("(\\d|nhiêu)(\\s*)"+u.replace(/[\/²³]/g,m=>m==="/"?"\\/":m)+"(?![\\p{L}\\p{N}²³\\/])","gu"),"$1$2"+t]);
 const speakify=s=>{s=s.replace(/□/g," mấy ").replace(/(=|bằng)\s*\?\s*%/g," bằng bao nhiêu phần trăm").replace(/\?\s*%/g," bao nhiêu phần trăm").replace(/(=|bằng)\s*\?/g," bằng bao nhiêu").replace(/\?\s*(?=[\p{L}])/gu," bao nhiêu ").replace(/\?/g,"").replace(/×/g," nhân ").replace(/ : /g," chia ").replace(/−/g," trừ ").replace(/\+/g," cộng ").replace(/=/g," bằng ").replace(/…/g,"");
   for(const [r,t] of UNITS_SPK)s=s.replace(r,t);return s.replace(/(\d)%/g,"$1 phần trăm").replace(/(\d),(\d)/g,"$1 phẩy $2").replace(/\s+/g," ").replace(/\s+([.,])/g,"$1").trim()};
-function mkSpeak(prompt,stage){const p=strip(prompt).trim();stage=stage||"";
+function mkSpeak(prompt,stage){const p=strip(prompt).trim();stage=(stage||"").replace(/<div class="sub">[\s\S]*?<\/div>/g,"");
   let st=strip(stage).trim();
   const labs=[...stage.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1].trim()).filter(Boolean);
   if(/<svg/.test(stage))st=labs.length&&labs.length<=4?labs.join(", "):"";
@@ -512,7 +512,7 @@ function mkSpeak(prompt,stage){const p=strip(prompt).trim();stage=stage||"";
   parts=parts.filter(Boolean).map(x=>x.replace(/[.\s]+$/,""));
   return speakify(parts.join(", "))}
 function Q(o){const q=Object.assign({lang:"vi",sg:true},o);if(!q.speak)q.speak=mkSpeak(q.prompt,q.stage);else q.speak=speakify(q.speak);if(!q.hint)q.hint="Đọc kỹ đề bài và thử lại nhé!";return q}
-const I=o=>{if(typeof o.answer==='number')o.answer=Math.round(o.answer*1e6)/1e6;return Q(Object.assign({input:true,sg:false,noHintRemove:true,hideStage:false},o))};
+const I=o=>{if(o.ps&&!o.speak)o.speak=mkSpeak(o.prompt,"");if(typeof o.answer==='number')o.answer=Math.round(o.answer*1e6)/1e6;return Q(Object.assign({input:true,sg:false,noHintRemove:true,hideStage:false},o))};
 const wp=t=>`<div class="panel wp">${t}</div>`;
 const big=(t,sz)=>`<div class="bn" style="font-size:${sz||44}px;color:var(--accent)">${t}</div>`;
 const SIGNS=[{html:"&lt;",val:"<"},{html:"=",val:"="},{html:"&gt;",val:">"}];
@@ -654,9 +654,9 @@ const G3=[
   if(t===1){const b=ri(2,9),q=ri(10,999),a=b*q;return I({prompt:"Tính",stage:big(`${fN(a)} : ${b} = ?`,44),answer:q,hint:"Chia từ hàng cao nhất sang hàng thấp hơn."})}
   let a,b;do{a=ri(20,99);b=ri(3,9)}while(a%b===0);return I({prompt:"Tìm số dư",stage:big(`${a} : ${b}`,50),speak:`Tìm số dư của ${a} chia ${b}.`,answer:a%b,hint:`${a} = ${b} × ${Math.floor(a/b)} + ${a%b}. Số dư là phần còn lại.`})}},
 {id:"gap_giam",name:"Gấp, giảm, so sánh số lần",icon:"📈",gen(){const a=ri(2,12),k=ri(2,9),t=ri(0,3);
-  if(t===0)return I({prompt:`Gấp ${a} lên ${k} lần được mấy?`,answer:a*k,stage:big(`${a} × ${k}`,50),hint:"Gấp lên mấy lần thì nhân với số lần đó."});
-  if(t===1)return I({prompt:`Giảm ${a*k} đi ${k} lần được mấy?`,answer:a,stage:big(`${a*k} : ${k}`,50),hint:"Giảm đi mấy lần thì chia cho số lần đó."});
-  if(t===2)return I({prompt:`${a*k} gấp mấy lần ${a}?`,answer:k,stage:big(`${a*k} : ${a}`,50),hint:"Muốn biết gấp mấy lần thì lấy số lớn chia cho số bé."});
+  if(t===0)return I({prompt:`Gấp ${a} lên ${k} lần được mấy?`,ps:true,answer:a*k,stage:big(`${a} × ${k}`,50),hint:"Gấp lên mấy lần thì nhân với số lần đó."});
+  if(t===1)return I({prompt:`Giảm ${a*k} đi ${k} lần được mấy?`,ps:true,answer:a,stage:big(`${a*k} : ${k}`,50),hint:"Giảm đi mấy lần thì chia cho số lần đó."});
+  if(t===2)return I({prompt:`${a*k} gấp mấy lần ${a}?`,ps:true,answer:k,stage:big(`${a*k} : ${a}`,50),hint:"Muốn biết gấp mấy lần thì lấy số lớn chia cho số bé."});
   const [x,y,u]=pick([["gà","ngỗng","kg"],["thùng thứ nhất","thùng thứ hai","lít dầu"]]);
   return I({prompt:"Giải bài toán",stage:wp(x==="gà"?`Con gà nặng ${a} kg. Con ngỗng nặng gấp ${k} lần con gà. Hỏi con ngỗng nặng bao nhiêu ki-lô-gam?`:`Thùng thứ nhất có ${a} lít dầu. Thùng thứ hai có gấp ${k} lần thùng thứ nhất. Hỏi thùng thứ hai có bao nhiêu lít dầu?`),answer:a*k,unit:x==="gà"?"kg":"lít",hint:`Gấp ${k} lần thì nhân: ${a} × ${k}.`})}},
 {id:"bieuthuc",name:"Biểu thức",icon:"🧩",gen(){const f=ri(0,5);let e,v;const a=ri(2,9),b=ri(2,9),c=ri(2,9);
