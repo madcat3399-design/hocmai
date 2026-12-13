@@ -48,6 +48,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .mode b{display:block;font-size:19px;font-weight:800;line-height:1.2}.mode small{font-size:14px;color:var(--muted);font-weight:600}
 .mode.sel{border-color:var(--accent)}
 </style>
+<button id="musicBtn" aria-label="Nhạc nền">🎵</button>
+<div id="usePill" title="Thời gian đã dùng hôm nay">⏱ 0:00</div>
+<div id="restOv"><div class="box"><div class="em">😴</div><h2>Đã học 30 phút rồi!</h2><p>Con nghỉ mắt một chút nhé. Nhìn ra xa, uống nước, đứng dậy vận động.</p><button id="restGo">Nghỉ ngơi thôi</button><button class="alt" id="restMore">Học tiếp</button></div></div>
 <section id="home" class="screen on">
   <div class="mascot">🦊</div>
   <h1>Bé học vui</h1>
@@ -145,6 +148,17 @@ h2{margin:8px 0 2px;font-size:28px}
 .ch.lab.ok .wl,.ch.lab.no .wl{color:#fff}
 .ch.lab .sw{width:60px;height:60px}
 .ch.lab.scene .scn{transform:scale(.8);margin:-10px 0}
+#musicBtn{position:fixed;top:150px;right:8px;z-index:50;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 0 var(--line);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+#usePill{position:fixed;top:156px;left:8px;z-index:50;background:rgba(255,255,255,.85);box-shadow:0 2px 0 var(--line);border-radius:14px;padding:4px 9px;font-size:13px;font-weight:800;color:var(--muted)}
+#restOv{position:fixed;inset:0;z-index:200;background:rgba(60,40,90,.78);display:none;align-items:center;justify-content:center;padding:24px}
+#restOv.on{display:flex}
+#restOv .box{background:#fff;border-radius:28px;padding:26px 22px;max-width:340px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+#restOv .em{font-size:72px;line-height:1}
+#restOv h2{margin:10px 0 6px}
+#restOv p{margin:0 0 16px;font-size:18px;font-weight:600;line-height:1.4}
+#restOv button{display:block;width:100%;margin:8px 0 0;padding:14px;border-radius:18px;font-size:20px;font-weight:800;background:var(--accent);color:#fff;box-shadow:0 4px 0 #d96a22}
+#restOv button.alt{background:#eee;color:var(--ink);box-shadow:0 4px 0 #ccc}
+#musicBtn.off{opacity:.55;filter:grayscale(1)}
 .choices.wrap{flex-wrap:wrap}
 .ch.sg{flex:1 1 calc(50% - 12px);max-width:none;min-height:70px;font-size:28px;padding:6px 10px;text-align:center;line-height:1.15}
 .ch.sg .fr{font-size:.9em}
@@ -353,7 +367,7 @@ function T(mode,type){const m=st.m[mode];if(m.lv[type]==null){m.lv[type]=1;m.sta
 let VOICES={vi:null,en:null};
 function pickVoice(){try{const v=speechSynthesis.getVoices();VOICES.vi=v.find(x=>/^vi/i.test(x.lang))||null;VOICES.en=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,lang="vi"){try{if(!("speechSynthesis" in window))return;if(!VOICES[lang])pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lang==="en"?t:String(t).replace(/\s*[.]\s*$/,""));u.lang=lang==="en"?"en-US":"vi-VN";const v=VOICES[lang];if(v)u.voice=v;u.rate=lang==="en"?.8:.85;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function say(t,lang="vi"){try{if(!("speechSynthesis" in window))return;if(!VOICES[lang])pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lang==="en"?t:String(t).replace(/\s*[.]\s*$/,""));u.lang=lang==="en"?"en-US":"vi-VN";const v=VOICES[lang];if(v)u.voice=v;u.rate=lang==="en"?.8:.85;u.pitch=1.15;u.onstart=()=>{if(typeof musicDuck==="function")musicDuck(true)};u.onend=u.onerror=()=>{if(typeof musicDuck==="function")musicDuck(false)};speechSynthesis.speak(u);setTimeout(()=>{if(typeof musicDuck==="function"&&!speechSynthesis.speaking)musicDuck(false)},9000)}catch(e){}}
 
 /* ================= visuals ================= */
 const grid=(e,n,small,crossFrom)=>`<div class="grid${small?" small":""}">${Array.from({length:n},(_,i)=>`<span${crossFrom!=null&&i>=crossFrom?' class="x"':""}>${e}</span>`).join("")}</div>`;
@@ -868,6 +882,45 @@ function choose(btn,val){
     if(cur.yn)locked=false;
   }
 }
+/* ================= nhạc nền (tự tạo bằng WebAudio, không cần file) ================= */
+const MUS={ctx:null,master:null,timer:null,on:false,step:0,idx:2,next:0,duck:false};
+const PENT=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99];
+const CHORDS=[[130.81,196,261.63],[110,164.81,220],[174.61,261.63,349.23],[98,146.83,196]];
+function mTone(f,t,d,vol,type){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  o.connect(g);g.connect(MUS.master);o.start(t);o.stop(t+d+.05)}
+function mSched(){const c=MUS.ctx;if(!c||!MUS.on)return;const beat=60/92;
+  while(MUS.next<c.currentTime+.6){const t=MUS.next,bar=Math.floor(MUS.step/8)%4,pos=MUS.step%8;
+    if(pos===0){CHORDS[bar].forEach((f,i)=>mTone(f,t+i*.02,beat*3.6,.05,"sine"))}
+    if(pos%2===0||Math.random()<.35){MUS.idx=Math.max(0,Math.min(PENT.length-1,MUS.idx+pick([-2,-1,-1,0,1,1,2])));
+      mTone(PENT[MUS.idx],t,beat*1.4,.075,"triangle")}
+    MUS.step++;MUS.next+=beat/2}}
+function musicStart(){try{if(!MUS.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;MUS.ctx=new AC();MUS.master=MUS.ctx.createGain();MUS.master.gain.value=.5;MUS.master.connect(MUS.ctx.destination)}
+  if(MUS.ctx.state==="suspended")MUS.ctx.resume();if(MUS.on)return;MUS.on=true;MUS.next=MUS.ctx.currentTime+.1;clearInterval(MUS.timer);MUS.timer=setInterval(mSched,250);mSched()}catch(e){}}
+function musicStop(){MUS.on=false;clearInterval(MUS.timer);try{MUS.ctx&&MUS.ctx.suspend()}catch(e){}}
+function musicDuck(d){try{if(MUS.master)MUS.master.gain.setTargetAtTime(d?.12:.5,MUS.ctx.currentTime,.15)}catch(e){}}
+function musicUI(){const b=$("musicBtn");b.classList.toggle("off",st.music===false);b.title=st.music===false?"Bật nhạc nền":"Tắt nhạc nền"}
+$("musicBtn").onclick=()=>{if(st.music===false){st.music=true;save();musicStart()}else{st.music=false;save();musicStop()}musicUI()};
+document.addEventListener("pointerdown",()=>{if(st.music!==false&&!MUS.on)musicStart()},{once:false});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)musicStop();else if(st.music!==false)musicStart()});
+musicUI();
+/* ================= đồng hồ thời gian sử dụng + nhắc nghỉ mỗi 30 phút ================= */
+const REST_SEC=30*60;
+let lastAct=Date.now(),restOpen=false;
+["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
+function ymd(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function useInit(){if(!st.use)st.use={days:{},acc:0};const keys=Object.keys(st.use.days).sort();while(keys.length>14)delete st.use.days[keys.shift()]}
+function fmtT(sec){const m=Math.floor(sec/60),s=sec%60;return m>=60?`${Math.floor(m/60)}g${String(m%60).padStart(2,"0")}`:`${m}:${String(s).padStart(2,"0")}`}
+function useTick(){try{useInit();const now=Date.now(),idle=(now-lastAct)/1000;
+  if(!document.hidden&&idle<90&&!restOpen){const k=ymd();st.use.days[k]=(st.use.days[k]||0)+1;st.use.acc=(st.use.acc||0)+1;
+    if(st.use.acc>=REST_SEC)showRest();if(st.use.days[k]%10===0)save()}
+  else if(idle>600&&st.use.acc){st.use.acc=0;save()}
+  $("usePill").textContent="⏱ "+fmtT(st.use.days[ymd()]||0)}catch(e){}}
+function showRest(){restOpen=true;$("restOv").classList.add("on");try{musicDuck(true)}catch(e){}say("Con đã học ba mươi phút rồi. Con nghỉ mắt một chút nhé!")}
+function closeRest(){restOpen=false;st.use.acc=0;save();$("restOv").classList.remove("on");try{musicDuck(false)}catch(e){}}
+$("restGo").onclick=()=>{closeRest();goHome()};
+$("restMore").onclick=()=>{closeRest()};
+setInterval(useTick,1000);useTick();
 let kpVal="";
 function kpShow(){const t=$("kpTxt");if(t)t.textContent=kpVal||"…"}
 function kpPress(k){if(locked)return;
@@ -947,6 +1000,8 @@ function renderParent(){
   const er=UNITS.filter(u=>st.eng.stats[u.n]).map(u=>{const [c,n]=st.eng.stats[u.n];return`<div class="row"><span>${u.icon} Unit ${u.n} · ${u.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
   for(let g=1;g<=5;g++){const rows=SGK[g].filter(t=>st.sgk.stats[g+":"+t.id]).map(t=>{const [c,n]=st.sgk.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Toán lớp ${g} (SGK)</div>`+rows}
   h+=`<div class="mh">Tiếng Anh</div>`+(er||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`);
+  useInit();const ud=Object.entries(st.use.days).sort().slice(-7).reverse();
+  h+=`<div class="mh">Thời gian sử dụng</div><div class="row"><span>Hôm nay</span><b>${Math.round((st.use.days[ymd()]||0)/60)} phút</b></div>`+ud.filter(([k])=>k!==ymd()).map(([k,v])=>`<div class="row"><span style="color:var(--muted)">${k.slice(8)}/${k.slice(5,7)}</span><b>${Math.round(v/60)} phút</b></div>`).join("")+`<div class="row"><span style="color:var(--muted)">Nhắc nghỉ mỗi 30 phút học liên tục</span></div>`;
   h+=`<div class="row"><span>Sao hôm nay</span><b>${st.today} ⭐</b></div><div class="row"><span>Sticker</span><b>${STICKERS.filter(s=>st.stickers[s[0]]).length}/40</b></div>`;
   $("pStats").innerHTML=h;$("resetBtn").textContent="Xoá tiến độ";$("resetBtn").dataset.arm="";show("parent");
 }
