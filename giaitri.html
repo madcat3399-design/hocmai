@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <section id="home" class="screen on">
   <div class="mascot">🦊</div>
   <h1>Bé học vui</h1>
-  <div class="pills"><span class="pill">Hôm nay <span id="todayStars">0</span> ⭐</span><span class="pill">📒 <span id="stkCount">0</span>/40</span></div>
+  <div class="pills"><span class="pill">Hôm nay <span id="todayStars">0</span> ⭐</span><span class="pill">👛 <span id="walletN">0</span> ⭐</span><span class="pill">📒 <span id="stkCount">0</span>/40</span></div>
   <div class="subj">
     <button class="sbig" id="mathBtn"><span class="e">🔢</span><span><b>Toán</b><small>Chọn mức rồi chạm vào đây</small></span></button>
     <div class="modes" id="modes"></div>
@@ -99,11 +99,12 @@ h2{margin:8px 0 2px;font-size:28px}
 <section id="rrh" class="screen">
   <div class="top"><button class="icon" id="rrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Cô bé quàng khăn đỏ</h2></div>
   <div class="modes" id="rrLv" style="margin:8px 0"></div>
+  <div id="rrWallet"></div><div id="rrFound"></div>
   <p class="sub" id="rrMsg" style="margin:4px 0 8px;text-align:center;min-height:2.6em"></p>
   <div id="rrGrid"></div>
-  <div class="rrLeg">👧 cô bé &nbsp; 🏡 nhà bà &nbsp; 🌊 sông (đi vòng) &nbsp; 🌲 rừng &nbsp; 🐺 sói (chạm để thả bướm 🦋)</div>
-  <div style="display:flex;justify-content:center;gap:12px;margin-top:10px"><button class="link" id="rrReset">Xếp lại</button><button class="link" id="rrSay">🔊 Nghe lại</button></div>
-  <div id="rrWin"><div class="box"><div class="em">🏡</div><h2>Đến nhà bà rồi!</h2><p>Cô bé quàng khăn đỏ đã đến nhà bà an toàn. Con giỏi quá!</p><button id="rrNext">Màn tiếp theo ▶</button><button class="alt" id="rrAgain">Chơi lại màn này</button></div></div>
+  <div class="rrLeg">👧 cô bé &nbsp; 🏡 nhà bà &nbsp; 🌊 sông (đi vòng) &nbsp; 🌲 rừng &nbsp; 🐺 sói (chạm để thả bướm 🦋)<br>Mỗi ô đường tốn 1 ⭐, thả bươm bướm tốn 2 ⭐</div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;white-space:nowrap"><button class="link" id="rrReset">Xếp lại</button><button class="link" id="rrSay">🔊 Nghe lại</button><button class="link" id="rrEarn">⭐ Đi kiếm sao</button></div>
+  <div id="rrWin"><div class="box"><div class="em">🏡</div><h2 id="rrWt">Đến nhà bà rồi!</h2><p id="rrWp">Cô bé quàng khăn đỏ đã đến nhà bà an toàn. Con giỏi quá!</p><button id="rrAgain">🔄 Tìm đường khác</button><button class="alt" id="rrNext">Màn tiếp theo ▶</button></div></div>
 </section>
 
 <section id="sgkSel" class="screen">
@@ -196,6 +197,8 @@ h2{margin:8px 0 2px;font-size:28px}
 .rc.W{background:#e7d9f5}.rc.W.p{background:#f2d4a0}
 .rc.bad{animation:shake .35s}
 .rc small{position:absolute;right:2px;bottom:0;font-size:.55em}
+#rrWallet{text-align:center;font-size:18px;font-weight:800;margin:2px 0;color:var(--ink)}#rrWallet b{background:#fff3c4;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 #e8d27a}#rrWallet small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+#rrFound{text-align:center;font-size:20px;font-weight:800;margin:2px 0}#rrFound span{display:inline-block;margin:0 3px;filter:grayscale(1);opacity:.4}#rrFound span.on{filter:none;opacity:1}
 .rrLeg{text-align:center;font-size:14px;color:var(--muted);font-weight:700;margin-top:10px}
 #rrWin{position:fixed;inset:0;z-index:150;background:rgba(60,40,90,.7);display:none;align-items:center;justify-content:center;padding:24px}
 #rrWin.on{display:flex}
@@ -396,13 +399,13 @@ const UNITS=[
 /* ================= state ================= */
 const KEY="betoan.v3";
 const freshMode=()=>({lv:{},stats:{},streak:{},miss:{}});
-function fresh(){return{mode:"de",m:{de:freshMode(),k1:freshMode(),k2:freshMode()},eng:{units:[1,2,3],stats:{}},sgk:{grade:1,sel:{},stats:{}},stickers:{},today:0,day:""}}
+function fresh(){return{mode:"de",m:{de:freshMode(),k1:freshMode(),k2:freshMode()},eng:{units:[1,2,3],stats:{}},sgk:{grade:1,sel:{},stats:{}},stickers:{},wallet:0,today:0,day:""}}
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));
   if(s&&s.m)st=Object.assign(fresh(),s);
   else{const o=JSON.parse(localStorage.getItem("betoan.v2"));if(o&&o.m){st.m=Object.assign(st.m,o.m);st.mode=o.mode||"de";st.today=o.today||0;st.day=o.day||""}}}catch(e){}
 for(const k in MODES)if(!st.m[k])st.m[k]=freshMode();
-if(!st.sgk)st.sgk={grade:1,sel:{},stats:{}};if(!st.eng)st.eng={units:[1,2,3],stats:{}};if(!st.stickers)st.stickers={};
+if(!st.sgk)st.sgk={grade:1,sel:{},stats:{}};if(typeof st.wallet!=="number")st.wallet=0;if(!st.eng)st.eng={units:[1,2,3],stats:{}};if(!st.stickers)st.stickers={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function checkDay(){const d=new Date().toDateString();if(st.day!==d){st.day=d;st.today=0;save()}}
 function T(mode,type){const m=st.m[mode];if(m.lv[type]==null){m.lv[type]=1;m.stats[type]=[0,0];m.streak[type]=0;m.miss[type]=0}return m}
@@ -916,7 +919,7 @@ function choose(btn,val){
   if(locked||btn.disabled)return;
   if(val===cur.answer){
     locked=true;btn.classList.add("ok");
-    if(!cur.tried){record(true);sess.stars++;sess.combo++;burst(btn);$("starC").textContent=sess.stars+" ⭐";if(sess.combo===3||sess.combo===6||sess.combo===9)setTimeout(()=>toast(`${sess.combo} câu liền! 🔥`),300)}
+    if(!cur.tried){record(true);sess.stars++;st.wallet=(st.wallet||0)+1;save();sess.combo++;burst(btn);$("starC").textContent=sess.stars+" ⭐";if(sess.combo===3||sess.combo===6||sess.combo===9)setTimeout(()=>toast(`${sess.combo} câu liền! 🔥`),300)}
     if(cur.lang==="en")say(cur.after||pick(EN_PRAISE),"en");else say(pick(PRAISE));
     sess.i++;$("prog").style.width=(sess.i/sess.total*100)+"%";setTimeout(next,cur.lang==="en"?1800:1300);
   }else{
@@ -992,29 +995,43 @@ function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on
   DINO.raf=requestAnimationFrame(dinoLoop)}
 /* ---- cô bé quàng khăn đỏ ---- */
 const RRH=[
- {t:["G.R.H","F.R.F",".....","FFFFF"],say:"Cô bé quàng khăn đỏ muốn đến nhà bà. Có dòng sông chắn đường, con hãy xếp đường đi vòng tránh sông nhé!"},
- {t:["G..R.H","FF.R.F","...R..",".F...F","FFFFFF"],say:"Sông chắn ngang, rừng cũng chắn đường. Con tìm lối đi vòng để đến nhà bà nhé!"},
- {t:["G...F","FFF.F","...W.",".FFF.","....H"],say:"Con sói đang chắn đường. Chạm vào con sói để thả bươm bướm cho sói đuổi theo, rồi xếp đường đến nhà bà nhé!"},
- {t:["G..R..","FF.R.F","....W.","FFFFFH"],say:"Tránh dòng sông, thả bươm bướm dụ con sói đi chỗ khác, rồi đến nhà bà nhé!"},
- {t:["G..R...","FF.RFF.","...W..R","FFFFFW.","FFFFFFH"],say:"Màn cuối. Có hai con sói và dòng sông. Con thả bươm bướm cho cả hai con sói rồi đến nhà bà nhé!"}
+ {t:["F...F","G.R.H","F...F"],say:"Cô bé quàng khăn đỏ muốn đến nhà bà. Giữa có dòng sông, con đi vòng bên trên hoặc bên dưới đều được. Có hai đường, con tìm hết nhé!"},
+ {t:["F.....F","F.RRR.F","G.....H","F.FFF.F","F.....F"],say:"Có ba con đường đến nhà bà: đường giữa, đường trên và đường dưới. Con xếp đường nào cũng được, rồi thử tìm đường khác nhé!"},
+ {t:["F...F","G.R.H","F.W.F"],say:"Phía dưới có con sói. Chạm vào sói để thả bươm bướm cho sói đuổi theo. Có hai đường, con thử cả hai nhé!"},
+ {t:["F..W..F","F.RRR.F","G..R..H","F.FFF.F","F.W.W.F"],say:"Đường giữa bị sông chắn. Đường trên có một con sói, đường dưới có hai con sói. Con thả bươm bướm cho sói rồi đến nhà bà nhé. Có hai đường!"},
+ {t:["F..W...F","F.RRRR.F","G......H","F.FFFF.F","F.W..W.F"],say:"Màn cuối. Có ba đường: đường giữa không có sói, đường trên có một sói, đường dưới có hai sói. Con thử tìm hết ba đường nhé!"}
 ];
 let rr={lv:0,cells:[],placed:null,w:0,h:0,busy:false,mode:0};
 function rrFix(){/* màn 5 cần đường vượt sông: sông ở cột 4 nên đã chặn kín cột */}
-function rrOpen(lv){clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;
+function rrRoutes(L){const t=L.t,h=t.length,w=t[0].length;let S,E;t.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="G")S=[x,y];if(c==="H")E=[x,y]}));
+  const res=[],seen=new Set([S+""]);const dfs=(x,y,p)=>{if(res.length>20)return;if(x===E[0]&&y===E[1]){res.push(p.map(q=>q.join(",")).join(";"));return}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;const c=t[ny][nx];if(c==="F"||c==="R"||seen.has(nx+","+ny))continue;seen.add(nx+","+ny);p.push([nx,ny]);dfs(nx,ny,p);p.pop();seen.delete(nx+","+ny)}};
+  dfs(S[0],S[1],[S]);return res}
+const RR_COST={path:1,wolf:2};
+function rrCostOf(ch){return ch==="W"?RR_COST.wolf:RR_COST.path}
+function rrReserved(){let n=0;rr.placed.forEach((r,y)=>r.forEach((p,x)=>{if(p)n+=rrCostOf(rrCh(x,y))}));return n}
+function rrRouteCost(key){return key.split(";").slice(1,-1).reduce((n,c)=>{const [x,y]=c.split(",").map(Number);return n+rrCostOf(rrCh(x,y))},0)}
+function rrWalletUI(){const av=(st.wallet||0)-rrReserved(),min=Math.min(...rr.routes.map(rrRouteCost));
+  $("rrWallet").innerHTML=`Sao của bé: <b>${av} ⭐</b><small>Đường rẻ nhất cần ${min} ⭐${(st.wallet||0)<min?" · làm bài để kiếm thêm sao nhé!":""}</small>`}
+function rrFoundUI(){rrWalletUI();const f=(st.rr&&st.rr.found&&st.rr.found[rr.lv])||[];$("rrFound").innerHTML="Đường đã tìm: "+rr.routes.map((_,i)=>`<span class="${f.includes(i)?"on":""}">⭐</span>`).join("")+` <small style="font-size:14px;color:var(--muted)">${f.length}/${rr.routes.length}</small>`;
+  $("rrLv").querySelectorAll(".mode").forEach((b,i)=>{const ff=(st.rr&&st.rr.found&&st.rr.found[i])||[];const tot=rrRoutes(RRH[i]).length;b.innerHTML=`<b>Màn ${i+1}${ff.length>=tot?" ⭐":""}</b>`})}
+function rrOpen(lv){clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;rr.routes=rrRoutes(L);
   const g=$("rrGrid");g.style.gridTemplateColumns=`repeat(${rr.w},minmax(0,1fr))`;g.innerHTML="";
   L.t.forEach((row,y)=>row.split("").forEach((ch,x)=>{const d=document.createElement("div");d.className="rc "+ch;d.dataset.x=x;d.dataset.y=y;g.appendChild(d)}));
   rrDraw();$("rrLv").innerHTML=RRH.map((_,i)=>`<button class="mode${i===rr.lv?" sel":""}" data-l="${i}"><b>Màn ${i+1}</b></button>`).join("");
   $("rrLv").querySelectorAll(".mode").forEach(b=>b.onclick=()=>rrOpen(+b.dataset.l));
-  $("rrMsg").textContent=L.say;$("rrWin").classList.remove("on");show("rrh");setTimeout(()=>say(L.say),300)}
+  rrFoundUI();$("rrMsg").textContent=L.say;$("rrWin").classList.remove("on");show("rrh");setTimeout(()=>say(L.say),300)}
 function rrCh(x,y){return RRH[rr.lv].t[y][x]}
 function rrDraw(){const g=$("rrGrid");g.querySelectorAll(".rc").forEach(d=>{const x=+d.dataset.x,y=+d.dataset.y,ch=rrCh(x,y),p=rr.placed[y][x];d.classList.toggle("p",p);
   let h="";if(ch==="G")h="👧";else if(ch==="H")h="🏡";else if(ch==="F")h="🌲";else if(ch==="R")h="🌊";else if(ch==="W")h=p?"🦋<small>🐺</small>":"🐺";
   d.innerHTML=h?`<span>${h}</span>`:""})}
 function rrApply(d,mode){const x=+d.dataset.x,y=+d.dataset.y,ch=rrCh(x,y);
   if("GHFR".includes(ch)){d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad");if(ch==="F")say("Đây là khu rừng, đi đường khác nhé!");else if(ch==="R")say("Sông sâu lắm, mình đi đường vòng nhé!");return}
-  const want=mode===0?true:false;if(rr.placed[y][x]===want)return;rr.placed[y][x]=want;blip(want?520:300,.07,"triangle");
+  const want=mode===0?true:false;if(rr.placed[y][x]===want)return;
+  if(want&&(st.wallet||0)-rrReserved()<rrCostOf(ch)){d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad");if(!rr.lastNo||Date.now()-rr.lastNo>2500){rr.lastNo=Date.now();toast("Hết sao rồi! Làm bài để kiếm thêm sao nhé");say("Con hết sao rồi. Làm bài để kiếm thêm sao nhé!")}return}
+  rr.placed[y][x]=want;blip(want?520:300,.07,"triangle");
   if(want&&ch==="W")say("Bươm bướm bay đến, sói đuổi theo rồi!")
-  rrDraw();rrCheck()}
+  rrDraw();rrWalletUI();rrCheck()}
 function rrPath(){const L=RRH[rr.lv].t;let sx,sy,hx,hy;L.forEach((r,y)=>r.split("").forEach((c,x)=>{if(c==="G"){sx=x;sy=y}if(c==="H"){hx=x;hy=y}}));
   const ok=(x,y)=>x>=0&&y>=0&&x<rr.w&&y<rr.h&&(rr.placed[y][x]||(x===hx&&y===hy)||(x===sx&&y===sy));
   const prev={},q=[[sx,sy]];prev[sx+","+sy]=null;while(q.length){const [x,y]=q.shift();if(x===hx&&y===hy){const out=[];let k=x+","+y;while(k){const [a,b]=k.split(",").map(Number);out.unshift([a,b]);k=prev[k]}return out}
@@ -1023,9 +1040,18 @@ function rrCheck(){if(rr.busy)return;const p=rrPath();if(!p)return;rr.busy=true;
 function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.textContent="👧";girl.style.cssText="position:absolute;font-size:clamp(20px,calc((100vw - 56px) / 7.6),40px);transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
   g.style.position="relative";g.appendChild(girl);const cell=(x,y)=>g.children[y*rr.w+x];let i=0;
   const place=()=>{const c=cell(p[i][0],p[i][1]);girl.style.left=(c.offsetLeft+c.offsetWidth*.12)+"px";girl.style.top=(c.offsetTop+c.offsetHeight*.1)+"px"};
-  place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin();return}place();blip(300+i*30,.08,"triangle")},380)}
-function rrWin(){burst($("rrGrid"));blip(660,.25,"triangle");setTimeout(()=>blip(880,.3,"triangle"),200);if(!st.rr)st.rr={done:0,cur:0};st.rr.done=Math.max(st.rr.done,rr.lv+1);st.today=(st.today||0)+2;save();
-  $("rrNext").style.display=rr.lv<RRH.length-1?"block":"none";$("rrWin").classList.add("on");say(rr.lv<RRH.length-1?"Cô bé đã đến nhà bà rồi. Con giỏi quá!":"Con đã giúp cô bé qua hết các màn. Giỏi quá!")}
+  place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin(p);return}place();blip(300+i*30,.08,"triangle")},380)}
+function rrWin(p){burst($("rrGrid"));blip(660,.25,"triangle");setTimeout(()=>blip(880,.3,"triangle"),200);
+  if(!st.rr)st.rr={done:0,cur:0};if(!st.rr.found)st.rr.found={};const f=st.rr.found[rr.lv]||(st.rr.found[rr.lv]=[]);
+  const key=p.map(q=>q.join(",")).join(";");let idx=rr.routes.indexOf(key);const isNew=idx>=0&&!f.includes(idx);if(isNew)f.push(idx);
+  const spent=rrReserved();st.wallet=Math.max(0,(st.wallet||0)-spent);st.rr.done=Math.max(st.rr.done,rr.lv+1);save();rr.placed=rr.placed.map(r=>r.map(()=>false));rrFoundUI();
+  const left=rr.routes.length-f.length,last=rr.lv>=RRH.length-1;
+  let t,m;if(!isNew){t="Đường này con đã đi rồi!";m=left?`Còn ${left} đường khác nữa. Con thử xếp đường khác nhé!`:"Con đã tìm hết các đường rồi!"}
+  else if(left){t=`Tìm được đường thứ ${f.length}!`;m=`Còn ${left} đường nữa. Con thử xếp một đường khác nhé!`}
+  else{t="Con tìm ra hết các đường!";m="Thật sáng tạo! Cô bé đã đi mọi con đường đến nhà bà."}
+  $("rrWt").textContent=t;$("rrWp").textContent=m+` (Đã dùng ${spent} ⭐, còn ${st.wallet} ⭐)`;$("rrAgain").style.display=left||!isNew?"block":"none";$("rrNext").style.display=last?"none":"block";
+  $("rrAgain").className=left?"":"alt";$("rrNext").className=left?"alt":"";
+  $("rrWin").classList.add("on");say(t+" "+m)}
 (function(){const g=$("rrGrid");let down=false;
   const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest?el.closest(".rc"):null};
   g.addEventListener("pointerdown",e=>{if(rr.busy)return;const d=at(e);if(!d)return;down=true;const x=+d.dataset.x,y=+d.dataset.y;rr.mode=rr.placed[y][x]?1:0;rrApply(d,rr.mode);e.preventDefault()});
@@ -1034,7 +1060,7 @@ function rrWin(){burst($("rrGrid"));blip(660,.25,"triangle");setTimeout(()=>blip
 $("funBtn").onclick=()=>show("fun");$("funBack").onclick=goHome;
 $("dinoBtn").onclick=dinoOpen;$("dinoBack").onclick=()=>{DINO.on=false;show("fun")};
 $("rrhBtn").onclick=()=>rrOpen(0);$("rrBack").onclick=()=>{clearInterval(rr.iv);rr.busy=false;show("fun")};
-$("rrReset").onclick=()=>rrOpen(rr.lv);$("rrAgain").onclick=()=>rrOpen(rr.lv);$("rrNext").onclick=()=>rrOpen(rr.lv+1);$("rrSay").onclick=()=>say(RRH[rr.lv].say);
+$("rrReset").onclick=()=>rrOpen(rr.lv);$("rrAgain").onclick=()=>rrOpen(rr.lv);$("rrNext").onclick=()=>rrOpen(rr.lv+1);$("rrEarn").onclick=()=>{clearInterval(rr.iv);rr.busy=false;goHome()};$("rrSay").onclick=()=>say(RRH[rr.lv].say);
 (()=>{const cv=$("dinoCv");cv.addEventListener("pointerdown",e=>{e.preventDefault();dinoJump()});$("dinoJump").addEventListener("pointerdown",e=>{e.preventDefault();dinoJump()});
   document.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="ArrowUp")&&$("dino").classList.contains("on")){e.preventDefault();dinoJump()}})})();
 let kpVal="";
@@ -1049,7 +1075,7 @@ function submitInput(){
   if(locked||!kpVal||kpVal.endsWith(","))return;
   const v=parseFloat(kpVal.replace(",","."));const btn=$("kpOk");
   if(Math.abs(v-cur.answer)<1e-6){locked=true;btn.classList.add("done");btn.textContent="✓ Đúng rồi!";
-    if(!cur.tried){record(true);sess.stars++;sess.combo++;burst(btn);$("starC").textContent=sess.stars+" ⭐"}
+    if(!cur.tried){record(true);sess.stars++;st.wallet=(st.wallet||0)+1;save();sess.combo++;burst(btn);$("starC").textContent=sess.stars+" ⭐"}
     say(pick(PRAISE));sess.i++;$("prog").style.width=(sess.i/sess.total*100)+"%";setTimeout(next,1300);return}
   sess.combo=0;cur.wrong=(cur.wrong||0)+1;if(!cur.tried){record(false);cur.tried=true}
   const box=$("kpAns");box.classList.add("bad");
@@ -1105,7 +1131,7 @@ function renderAlbum(){
 function renderModes(){$("modes").innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="mode${st.mode===k?" sel":""}" data-m="${k}"><b>${v.name}</b><small>${v.range}</small></button>`).join("");
   $("modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();renderModes();say(MODES[st.mode].name)})}
 function goHome(){$("fc").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}if(typeof stimer!=="undefined")clearInterval(stimer);checkDay();document.body.style.background="";
-  $("todayStars").textContent=st.today;$("stkCount").textContent=STICKERS.filter(s=>st.stickers[s[0]]).length;renderModes();show("home")}
+  $("todayStars").textContent=st.today;$("walletN").textContent=st.wallet;$("stkCount").textContent=STICKERS.filter(s=>st.stickers[s[0]]).length;renderModes();show("home")}
 function renderUnits(){$("unitGrid").innerHTML=UNITS.map(u=>`<button class="unit${st.eng.units.includes(u.n)?" sel":""}" data-n="${u.n}"><span class="e">${u.icon}</span><span><small>Unit ${u.n}</small><b>${u.name}</b></span></button>`).join("");
   $("unitGrid").querySelectorAll(".unit").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;const i=st.eng.units.indexOf(n);if(i>=0)st.eng.units.splice(i,1);else st.eng.units.push(n);save();renderUnits()})}
 function renderParent(){
@@ -1118,7 +1144,7 @@ function renderParent(){
   h+=`<div class="mh">Tiếng Anh</div>`+(er||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`);
   useInit();const ud=Object.entries(st.use.days).sort().slice(-7).reverse();
   h+=`<div class="mh">Thời gian sử dụng</div><div class="row"><span>Hôm nay</span><b>${Math.round((st.use.days[ymd()]||0)/60)} phút</b></div>`+ud.filter(([k])=>k!==ymd()).map(([k,v])=>`<div class="row"><span style="color:var(--muted)">${k.slice(8)}/${k.slice(5,7)}</span><b>${Math.round(v/60)} phút</b></div>`).join("")+`<div class="row"><span style="color:var(--muted)">Nhắc nghỉ mỗi 30 phút học liên tục</span></div>`;
-  h+=`<div class="row"><span>Sao hôm nay</span><b>${st.today} ⭐</b></div><div class="row"><span>Sticker</span><b>${STICKERS.filter(s=>st.stickers[s[0]]).length}/40</b></div>`;
+  h+=`<div class="row"><span>Sao trong ví (dùng xếp đường)</span><b>${st.wallet||0} ⭐</b></div><div class="row"><span>Sao hôm nay</span><b>${st.today} ⭐</b></div><div class="row"><span>Sticker</span><b>${STICKERS.filter(s=>st.stickers[s[0]]).length}/40</b></div>`;
   $("pStats").innerHTML=h;$("resetBtn").textContent="Xoá tiến độ";$("resetBtn").dataset.arm="";show("parent");
 }
 
@@ -1202,7 +1228,7 @@ function satFinish(){
   $("satAgain").onclick=satStart;$("satHome2").onclick=()=>{clearInterval(stimer);goHome()};
 }
 $("satBtn").onclick=satStart;$("satNext").onclick=satNextQ;$("satQuit").onclick=()=>{clearInterval(stimer);goHome()};
-checkDay();$("todayStars").textContent=st.today;$("stkCount").textContent=STICKERS.filter(x=>st.stickers[x[0]]).length;renderModes();
+checkDay();$("todayStars").textContent=st.today;$("walletN").textContent=st.wallet;$("stkCount").textContent=STICKERS.filter(x=>st.stickers[x[0]]).length;renderModes();
 </script>
 </body>
 </html>
