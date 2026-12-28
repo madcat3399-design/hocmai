@@ -364,6 +364,28 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 .girl{display:block;width:1.25em;height:1.25em}
 .rrLeg .girl{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle}
 .rrGirl .girl{margin:0 auto}
+
+/* phòng thí nghiệm */
+#lab.screen{max-width:980px}
+#labGoal{margin:4px 0 8px;text-align:center;font-size:19px;font-weight:700}
+#labFlask{min-height:110px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:10px;background:#e8f6ff;color:#3c285a;border:4px solid #9fd0ef;border-radius:18px 18px 48px 48px}
+#labNow{margin:4px 0;text-align:center;font-size:24px;font-weight:800;min-height:1.4em}
+.labBtns{display:flex;justify-content:center;align-items:center;gap:18px}
+.atom{width:48px;height:48px;border-radius:50%;color:#2c2233;font-size:19px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.atom:active{transform:scale(.92)}
+#labShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+#labShelf .el{display:flex;flex-direction:column;align-items:center;text-align:center}
+#labShelf .atom{width:56px;height:56px;font-size:22px}
+#labShelf small{font-size:12px;line-height:1.1;color:var(--muted)}
+.labCard{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:10px 14px;border-radius:18px;background:#fff8d6;color:#3c285a;text-align:center;font-size:17px}
+.labCard b{font-size:22px}.labCard em{font-style:normal;font-weight:800;color:#2e9e5b}.labCard.no{background:#ffe3e0}
+#labCountTxt{margin:14px 0 6px;text-align:center}
+#labBook{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+#labBook button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;padding:4px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+#labBook span{font-size:22px}#labBook small{font-size:11px;line-height:1.15;color:var(--muted)}#labBook .lock{opacity:.45}
+@media (min-width:700px){.labBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  #labShelf{margin-top:0;gap:12px}#labShelf .atom{width:72px;height:72px;font-size:28px}#labShelf small{font-size:14px}#labFlask{min-height:160px}}
+#labMsg{min-height:92px}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -422,6 +444,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div class="funGrid">
     <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
     <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
+    <button class="sbig" id="labBtn"><span class="e">⚗️</span><span><b>Phòng thí nghiệm</b><small>Ghép nguyên tử thành chất</small></span></button>
   </div>
 </section>
 <section id="dino" class="screen">
@@ -435,6 +458,15 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <p class="sub" id="dinoBest" style="text-align:center;margin-top:10px"></p>
   <p class="sub" style="text-align:center;margin:4px 0">Mỗi ⭐ là 1 mạng. Đụng xương rồng mất 1 ⭐.</p>
   <div style="text-align:center"><button class="link" id="dinoEarn">⭐ Đi kiếm sao</button></div></div>
+</section>
+<section id="lab" class="screen">
+  <div class="top"><button class="icon" id="labBack" aria-label="Quay lại">←</button><h2 style="margin:0">Phòng thí nghiệm</h2></div>
+  <div class="labBody"><div class="labLeft"><p id="labGoal"></p>
+  <div id="labFlask"></div><p id="labNow"></p>
+  <div class="labBtns"><button class="big" id="labMix">⚗️ Ghép</button><button class="link" id="labClear">Đổ bình</button></div>
+  <div id="labMsg"></div></div>
+  <div class="labRight"><div id="labShelf"></div></div></div>
+  <p class="sub" id="labCountTxt"></p><div id="labBook"></div>
 </section>
 <section id="rrh" class="screen">
   <div class="top"><button class="icon" id="rrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Cô bé quàng khăn đỏ</h2></div>
@@ -3247,11 +3279,96 @@ function dinoRestart(){DINO.started=false;$("dino").classList.add("ready");typeR
     if(/^[a-z]$/i.test(e.key)){e.preventDefault();typeKey(e.key.toLowerCase())}});
 })();
 
+/* ---- js/16-lab.js ---- */
+/* ================= phòng thí nghiệm: ghép nguyên tử thành chất =================
+   Chất tìm được lưu ở st.lab (danh sách công thức). Không tốn và không cộng sao. */
+const LAB_EL={H:["hydrogen","#8ecdf7"],C:["carbon","#7c7c86"],N:["nitrogen","#9aa4ff"],O:["oxygen","#ff8a80"],Na:["sodium","#c9a2ff"],Mg:["magnesium","#8fd6a3"],Al:["aluminium","#bcc7d1"],Si:["silicon","#d3b48c"],S:["sulfur","#ffe066"],Cl:["chlorine","#b5e655"],K:["potassium","#e6a8d7"],Ca:["calcium","#ffc38a"],Fe:["iron (sắt)","#d98e73"],Cu:["copper (đồng)","#e8a15a"],Zn:["zinc (kẽm)","#a9c6d8"]};
+/* công thức | tên | hình | loại | có ở đâu. Thứ tự từ dễ đến khó, dùng luôn làm thứ tự thử thách. */
+const LAB=`H2O|Nước|💧|Hợp chất|Nước uống, mưa, sông, biển
+O2|Khí oxygen|🌬️|Đơn chất|Khí ta hít vào để thở
+H2|Khí hydrogen|🎈|Đơn chất|Khí nhẹ nhất, làm nhiên liệu sạch
+CO2|Carbon dioxide|🥤|Hợp chất|Bọt ga trong nước ngọt, khí cây dùng để quang hợp
+NaCl|Muối ăn|🧂|Hợp chất|Gia vị nấu ăn, có trong nước biển
+N2|Khí nitrogen|🍃|Đơn chất|Chiếm phần lớn không khí
+CH4|Methane|🔥|Hợp chất|Thành phần chính của khí thiên nhiên
+NH3|Ammonia|🧴|Hợp chất|Mùi khai, dùng làm phân đạm
+Cl2|Khí chlorine|🏊|Đơn chất|Dùng khử trùng nước, độc khi hít phải
+O3|Ozone|🛡️|Đơn chất|Lớp ozone che chở ta khỏi tia cực tím
+CO|Carbon monoxide|☠️|Hợp chất|Khí độc sinh ra khi đốt than thiếu khí
+HCl|Hydrochloric acid|🧪|Hợp chất|Có trong dịch dạ dày
+CaO|Vôi sống|🧱|Hợp chất|Dùng trong xây dựng, khử chua đất
+MgO|Magnesium oxide|✨|Hợp chất|Bột trắng sinh ra khi đốt magnesium
+ZnO|Zinc oxide|🧴|Hợp chất|Có trong kem chống nắng
+CuO|Copper(II) oxide|⚫|Hợp chất|Chất rắn màu đen
+SiO2|Silicon dioxide|🏖️|Hợp chất|Thành phần chính của cát
+SO2|Sulfur dioxide|🌋|Hợp chất|Khí thải góp phần gây mưa axit
+H2O2|Oxy già|🩹|Hợp chất|Dùng rửa vết thương
+NO|Nitrogen monoxide|⚡|Hợp chất|Sinh ra khi có sấm sét
+NO2|Nitrogen dioxide|🏭|Hợp chất|Khí màu nâu đỏ gây ô nhiễm
+H2S|Hydrogen sulfide|🥚|Hợp chất|Mùi trứng thối
+KCl|Potassium chloride|🌱|Hợp chất|Phân kali bón cây
+FeS|Iron(II) sulfide|⛰️|Hợp chất|Sinh ra khi nung sắt với sulfur
+CuS|Copper(II) sulfide|🟫|Hợp chất|Có trong quặng đồng
+NaOH|Xút (sodium hydroxide)|🧼|Hợp chất|Dùng làm xà phòng, ăn mòn da
+KOH|Potassium hydroxide|🔋|Hợp chất|Dùng trong pin và xà phòng lỏng
+SO3|Sulfur trioxide|🌫️|Hợp chất|Dùng để sản xuất sulfuric acid
+MgCl2|Magnesium chloride|🍢|Hợp chất|Có trong nước ót dùng làm đậu phụ
+CaCl2|Calcium chloride|📦|Hợp chất|Chất hút ẩm
+Al2O3|Aluminium oxide|💎|Hợp chất|Thành phần của đá ruby, sapphire
+Fe2O3|Iron(III) oxide|🟤|Hợp chất|Thành phần chính của gỉ sắt
+Fe3O4|Oxide sắt từ|🧲|Hợp chất|Bị nam châm hút
+C2H2|Acetylene|🔦|Hợp chất|Đốt để hàn, cắt kim loại
+C2H4|Ethylene|🍌|Hợp chất|Giúp trái cây mau chín
+CaCO3|Đá vôi|🐚|Hợp chất|Núi đá vôi, vỏ sò, vỏ trứng
+CaO2H2|Nước vôi trong (Ca(OH)₂)|🥛|Hợp chất|Dùng để nhận biết khí carbon dioxide
+HNO3|Nitric acid|⚗️|Hợp chất|Acid mạnh, dùng làm phân bón
+NaHCO3|Baking soda|🧁|Hợp chất|Làm bánh nở xốp
+Na2CO3|Soda|🧽|Hợp chất|Dùng làm thủy tinh, bột giặt
+H2SO4|Sulfuric acid|🚗|Hợp chất|Có trong ắc quy
+CuSO4|Copper(II) sulfate|🔷|Hợp chất|Tinh thể ngậm nước màu xanh
+C2H4O2|Acetic acid|🥗|Hợp chất|Vị chua của giấm
+C2H6O|Ethanol|🧴|Hợp chất|Cồn sát khuẩn tay`.split("\n").map(r=>{const [f,name,icon,kind,use]=r.split("|"),n={};
+  for(const [,el,k] of f.matchAll(/([A-Z][a-z]?)(\d*)/g))n[el]=(n[el]||0)+(+k||1);return{f,name,icon,kind,use,n}});
+const LAB_MAX=12;let flask=[],labHint=false;
+const labKey=n=>Object.keys(n).sort().map(e=>e+n[e]).join(",");
+const labCount=list=>list.reduce((n,e)=>({...n,[e]:(n[e]||0)+1}),{});
+const sub=f=>f==="CaO2H2"?"Ca(OH)₂":f.replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]);
+const labFound=()=>st.lab||[];
+const labGoal=()=>LAB.find(c=>!labFound().includes(c.f));
+function labAtom(el,attr){return `<button class="atom" style="background:${LAB_EL[el][1]}" ${attr}><b>${el}</b></button>`}
+function labDraw(){
+  const goal=labGoal(),found=labFound(),n=labCount(flask);
+  $("labGoal").innerHTML=goal?`Thử tạo: <b>${goal.icon} ${goal.name}</b> <button class="link" id="labHintBtn">${labHint?sub(goal.f):"💡 Gợi ý"}</button>`:"🏆 Con đã tìm ra tất cả các chất!";
+  if(goal)$("labHintBtn").onclick=()=>{labHint=true;labDraw()};
+  $("labFlask").innerHTML=flask.length?flask.map((e,i)=>labAtom(e,`data-i="${i}" aria-label="Bỏ ${LAB_EL[e][0]} ra"`)).join(""):"<small>Chạm vào nguyên tử bên dưới để bỏ vào bình</small>";
+  $("labFlask").querySelectorAll(".atom").forEach(b=>b.onclick=()=>{flask=flask.filter((_,i)=>i!==+b.dataset.i);$("labMsg").innerHTML="";labDraw()});
+  $("labNow").textContent=Object.keys(n).map(e=>e+(n[e]>1?sub(String(n[e])):"")).join(" ");
+  $("labCountTxt").textContent=`Bộ sưu tập: ${found.length}/${LAB.length} chất`;
+  $("labBook").innerHTML=LAB.map((c,i)=>found.includes(c.f)?`<button data-i="${i}"><span>${c.icon}</span><b>${sub(c.f)}</b><small>${c.name}</small></button>`:`<button class="lock" disabled><span>❓</span></button>`).join("");
+  $("labBook").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const c=LAB[+b.dataset.i];labShow(c,"");say(c.name+". "+c.use);$("labMsg").scrollIntoView({block:"nearest"})})}
+function labShow(c,head){$("labMsg").innerHTML=`<div class="labCard">${head?`<em>${head}</em>`:""}<b>${c.icon} ${c.name} — ${sub(c.f)}</b><span>${c.kind} · ${c.use}</span></div>`}
+function labAdd(el){if(flask.length>=LAB_MAX){toast("Bình đầy rồi!");return}flask=[...flask,el];blip(420+flask.length*30,.06,"triangle");$("labMsg").innerHTML="";labDraw()}
+function labMix(){
+  if(!flask.length)return;const n=labCount(flask),key=labKey(n),c=LAB.find(x=>labKey(x.n)===key);
+  if(!c){const more=LAB.some(x=>Object.keys(n).every(e=>(x.n[e]||0)>=n[e]));blip(180,.25,"sawtooth");
+    const msg=more?"Gần được rồi, con thêm nguyên tử nữa xem!":"Mấy nguyên tử này chưa ghép được. Con thử cách khác nhé!";
+    $("labMsg").innerHTML=`<div class="labCard no"><span>${msg}</span></div>`;say(msg);return}
+  const isNew=!labFound().includes(c.f);if(isNew){st.lab=[...labFound(),c.f];save()}
+  flask=[];labHint=false;labDraw();labShow(c,isNew?"Chất mới!":"Con đã tạo chất này rồi");
+  burst($("labMix"));blip(660,.2,"triangle");setTimeout(()=>blip(880,.25,"triangle"),180);say("Con tạo được "+c.name+"!")}
+(()=>{
+  $("labShelf").innerHTML=Object.keys(LAB_EL).map(e=>`<div class="el">${labAtom(e,`data-e="${e}"`)}<small>${LAB_EL[e][0]}</small></div>`).join("");
+  $("labShelf").querySelectorAll(".atom").forEach(b=>b.onclick=()=>labAdd(b.dataset.e));
+  $("labBtn").onclick=()=>{flask=[];labHint=false;$("labMsg").innerHTML="";labDraw();show("lab")};
+  $("labBack").onclick=()=>show("fun");$("labMix").onclick=labMix;
+  $("labClear").onclick=()=>{flask=[];$("labMsg").innerHTML="";labDraw()};
+})();
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261228061654";
+const BUILD="20261228062238";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
