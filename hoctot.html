@@ -319,6 +319,25 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 .modes.levels{flex-wrap:wrap;gap:14px}
 .modes.levels .mode{flex:1 1 180px;padding:22px 8px}.modes.levels .mode b{font-size:30px}.modes.levels .mode small{font-size:18px}
 .t-brown{--c:#9a5b34}
+
+/* khủng long: chế độ gõ phím */
+.dinoBar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:0 0 8px}
+.chips{display:flex;gap:6px}
+.chips button{padding:7px 12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:16px;font-weight:800}
+.chips button.sel{background:var(--accent);color:#fff;box-shadow:none}
+#typeLevels,#typeKeys{display:none}
+#dino.typing #typeLevels{display:flex}
+#dino.typing #typeKeys{display:block;margin-top:10px}
+#typeKeys div{display:flex;justify-content:center;gap:4px;margin-top:5px}
+#typeKeys button{flex:1;max-width:56px;padding:12px 0;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:22px;font-weight:800;text-transform:uppercase;touch-action:none;user-select:none}
+#typeKeys button.next{background:var(--accent);color:#fff}
+#dino.typing #dinoJump{display:none}
+#dino.on.typing{display:block}
+#dino.typing #dinoCv{display:block;margin:0 auto;max-height:max(140px,calc(100dvh - 330px))}
+@media (max-height:500px){#dino.typing #dinoHelp,#dino.typing .dinoSide{display:none}
+  #dino.typing #dinoCv{max-height:calc(100dvh - 250px);min-height:120px}
+  #typeKeys button{padding:5px 0;font-size:18px}#typeKeys div{margin-top:3px}
+  #dino.typing .dinoBar{margin:0 0 4px}.chips button{padding:4px 10px}}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -381,8 +400,10 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 </section>
 <section id="dino" class="screen">
   <div class="top"><button class="icon" id="dinoBack" aria-label="Quay lại">←</button><h2 style="margin:0">Khủng long nhảy</h2><span class="starC" id="dinoLives">❤️ 0</span><span class="starC" id="dinoScore">0</span></div>
-  <p class="sub" style="margin:8px 0">Chạm vào màn hình hoặc bấm phím cách để nhảy.</p>
+  <p class="sub" id="dinoHelp" style="margin:8px 0">Chạm vào màn hình hoặc bấm phím cách để nhảy.</p>
+  <div class="dinoBar"><div id="dinoModes" class="chips"></div><div id="typeLevels" class="chips"></div></div>
   <canvas id="dinoCv" width="360" height="200" style="width:100%;border-radius:22px;background:#fff8e6;box-shadow:inset 0 0 0 3px var(--line);touch-action:manipulation"></canvas>
+  <div id="typeKeys"></div>
   <div class="dinoSide"><div style="text-align:center;margin-top:14px"><button class="big" id="dinoJump" style="font-size:26px">⬆ Nhảy</button></div>
   <p class="sub" id="dinoBest" style="text-align:center;margin-top:10px"></p>
   <p class="sub" style="text-align:center;margin:4px 0">Mỗi ⭐ là 1 mạng. Đụng xương rồng mất 1 ⭐.</p>
@@ -2338,26 +2359,29 @@ function dinoLivesUI(){$("dinoLives").textContent="❤️ "+dinoLives()}
 function dinoNoLives(){toast("Hết mạng rồi! Làm bài để kiếm thêm sao nhé");say("Con hết mạng rồi. Làm bài để kiếm thêm sao nhé!")}
 function dinoJump(){if(!DINO.on)return;if(DINO.over){if(performance.now()-DINO.overAt>450){if(dinoLives()>0)dinoContinue();else dinoNoLives()}return}
   if(dinoLives()<=0){dinoNoLives();return}
+  if(typing())return;                                     // chế độ gõ phím: nhảy bằng cách gõ
   if(DINO.y===0){DINO.vy=-12.2;blip(380,.12)}}
 /* chơi tiếp sau khi mất mạng: giữ điểm, dọn xương rồng */
 function dinoContinue(){Object.assign(DINO,{y:0,vy:0,over:false,obs:[],gap:260})}
-function dinoOpen(){show("dino");$("dinoBest").textContent="Kỷ lục: "+(st.dino||0);dinoReset();DINO.on=true;DINO.last=performance.now();cancelAnimationFrame(DINO.raf);DINO.raf=requestAnimationFrame(dinoLoop);if(dinoLives()<=0)dinoNoLives()}
+function dinoOpen(){show("dino");dinoRestart();DINO.on=true;DINO.last=performance.now();cancelAnimationFrame(DINO.raf);DINO.raf=requestAnimationFrame(dinoLoop);if(dinoLives()<=0)dinoNoLives()}
 function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on=false;return}
   const dt=Math.max(0,Math.min(2.2,(now-DINO.last)/16.67));DINO.last=now;const cv=$("dinoCv"),c=cv.getContext("2d"),W=360,H=200,G=160;
   const idle=dinoLives()<=0;
   if(!DINO.over&&!idle){DINO.t+=dt;DINO.dist+=DINO.speed*dt;DINO.speed=Math.min(8.5,4+DINO.dist/2500);
     if(DINO.y<0||DINO.vy<0){DINO.vy+=.62*dt;DINO.y+=DINO.vy*dt;if(DINO.y>=0){DINO.y=0;DINO.vy=0}}
+    if(typing())typeStep(dt);else{
     DINO.gap-=DINO.speed*dt;
     if(DINO.gap<=0){const n=Math.random()<.25?2:1;DINO.obs.push({x:W+20,n,s:pick([34,38,44])});DINO.gap=pick([300,360,420])+DINO.speed*30;}
-    DINO.obs.forEach(o=>o.x-=DINO.speed*dt);DINO.obs=DINO.obs.filter(o=>o.x>-80);
+    DINO.obs.forEach(o=>o.x-=DINO.speed*dt);DINO.obs=DINO.obs.filter(o=>o.x>-80);}
     for(const o of DINO.obs){const w=o.n*o.s*.62,h=o.s*.85;const dx=46,dw=30,dh=34;
-      if(dx+dw-8>o.x+6&&dx+6<o.x+w-6&&-DINO.y<h-10){DINO.over=true;DINO.overAt=performance.now();blip(180,.35,"sawtooth");st.wallet=Math.max(0,dinoLives()-1);save();dinoLivesUI();const sc=Math.floor(DINO.dist/10);if(sc>(st.dino||0)){st.dino=sc;save()}$("dinoBest").textContent="Kỷ lục: "+(st.dino||0);}}
-    $("dinoScore").textContent=String(Math.floor(DINO.dist/10))}
+      if(dx+dw-8>o.x+6&&dx+6<o.x+w-6&&-DINO.y<h-10){DINO.over=true;DINO.overAt=performance.now();blip(180,.35,"sawtooth");st.wallet=Math.max(0,dinoLives()-1);save();dinoLivesUI();const sc=Math.floor(DINO.dist/10);if(!typing()&&sc>(st.dino||0)){st.dino=sc;save()}dinoBestUI();}}
+    if(!typing())$("dinoScore").textContent=String(Math.floor(DINO.dist/10))}
   c.clearRect(0,0,W,H);c.fillStyle="#fff8e6";c.fillRect(0,0,W,H);
   c.font="34px system-ui";c.textBaseline="alphabetic";DINO.clouds.forEach(cl=>{if(!DINO.over){cl.x-=.4*dt;if(cl.x<-40)cl.x=W+30}c.globalAlpha=.7;c.fillText("☁️",cl.x,cl.y+16);c.globalAlpha=1});
   c.fillStyle="#d8b57a";c.fillRect(0,G,W,3);c.fillStyle="#e8cf9f";for(let i=0;i<14;i++){const x=((i*53-DINO.dist*1)%W+W)%W;c.fillRect(x,G+10+(i%3)*8,10,3)}
   DINO.obs.forEach(o=>{c.font=o.s+"px system-ui";for(let k=0;k<o.n;k++)c.fillText("🌵",o.x+k*o.s*.62,G+4)});
   const bob=DINO.y===0&&!DINO.over?Math.abs(Math.sin(DINO.t/4))*2:0;c.font="46px system-ui";c.save();c.translate(78,G+DINO.y-bob+2);c.scale(-1,1);c.fillText(DINO.over?"😵":"🦖",0,0);c.restore();
+  if(typing()&&!DINO.over&&!idle)typeDraw(c);
   if(DINO.over){c.fillStyle="rgba(60,40,90,.7)";c.font="800 26px system-ui";c.textAlign="center";c.fillText(dinoLives()>0?"Ôi! Chạm để chơi tiếp":"Hết mạng rồi!",W/2,80);c.textAlign="left"}
   else if(idle){c.fillStyle="rgba(60,40,90,.7)";c.font="800 22px system-ui";c.textAlign="center";c.fillText("Làm bài để kiếm sao nhé!",W/2,80);c.textAlign="left"}
   DINO.raf=requestAnimationFrame(dinoLoop)}
@@ -3086,6 +3110,79 @@ $("fcSave").onclick=()=>{const s=fcList[fcI];if(s)downloadCards([s],"The - "+s[1
 $("albSave").onclick=()=>{const have=STICKERS.filter(s=>st.stickers[s[0]]);
   if(!have.length){toast2("Chưa có thẻ nào. Học để nhận sticker nhé!");return}
   downloadCards(have,"Bo the cua con",Math.min(SHEET_COLS,have.length))};
+
+/* ---- js/14-dino-type.js ---- */
+/* ================= khủng long: chế độ gõ phím =================
+   Mỗi cụm xương rồng mang một chữ/từ. Gõ xong thì cụm đó lao tới và khủng long tự nhảy;
+   gõ không kịp thì đụng và mất 1 sao như chế độ chạm. */
+const TYPE_LV=[
+  {name:"Chữ cái",secs:5,words:"abcdefghijklmnopqrstuvwxyz".split("")},
+  {name:"Từ ngắn",secs:7,words:"cat|con mèo;dog|con chó;pig|con lợn;cow|con bò;hen|gà mái;bee|con ong;ant|con kiến;fox|con cáo;bat|con dơi;sun|mặt trời;sky|bầu trời;red|màu đỏ;one|số một;two|số hai;six|số sáu;ten|số mười;mum|mẹ;dad|bố;pen|cái bút;bag|cái cặp;box|cái hộp;cup|cái cốc;hat|cái mũ;bus|xe buýt;car|ô tô;egg|quả trứng;fish|con cá;bird|con chim;duck|con vịt;frog|con ếch;lion|sư tử;bear|con gấu;book|quyển sách;ball|quả bóng;milk|sữa;rice|cơm;cake|bánh ngọt;tree|cái cây;star|ngôi sao;moon|mặt trăng".split(";").map(x=>x.split("|"))},
+  {name:"Từ dài",secs:9,words:"apple|quả táo;banana|quả chuối;orange|quả cam;rabbit|con thỏ;monkey|con khỉ;tiger|con hổ;elephant|con voi;giraffe|hươu cao cổ;dolphin|cá heo;penguin|chim cánh cụt;butterfly|con bướm;dinosaur|khủng long;school|trường học;teacher|giáo viên;doctor|bác sĩ;window|cửa sổ;garden|khu vườn;kitchen|phòng bếp;flower|bông hoa;rainbow|cầu vồng;yellow|màu vàng;purple|màu tím;family|gia đình;sister|chị, em gái;brother|anh, em trai;bicycle|xe đạp;airplane|máy bay;computer|máy tính;birthday|sinh nhật;umbrella|cái ô".split(";").map(x=>x.split("|"))}
+];
+const TYPE={cleared:0,keys:0,time:0,bag:[]};
+const typing=()=>st.dinoMode==="type";
+const typeLv=()=>st.dinoLv||0;
+function typeReset(){Object.assign(TYPE,{cleared:0,keys:0,time:0,bag:[]})}
+function typeSpawn(){
+  const L=TYPE_LV[typeLv()];if(!TYPE.bag.length)TYPE.bag=shuffle(L.words);
+  const w=TYPE.bag.pop(),[text,mean]=Array.isArray(w)?w:[w,""];
+  const secs=L.secs*Math.max(.55,1-TYPE.cleared*.015);           // càng gõ được nhiều càng nhanh
+  DINO.obs.push({x:380,n:1,s:40,text,mean,done:0,v:(380-62)/(secs*60)});typeKeysUI()}
+function typeTarget(){return DINO.obs.find(o=>o.done<o.text.length)}
+function typeStep(dt){
+  if(!DINO.obs.some(o=>o.x>20))typeSpawn();
+  if(typeTarget())TYPE.time+=dt/60;
+  for(const o of DINO.obs){const ready=o.done>=o.text.length,v=ready?6:o.v;o.x-=v*dt;DINO.dist+=v*dt;
+    if(ready&&!o.jumped&&o.x<=95&&DINO.y===0){o.jumped=true;DINO.vy=-12.2;blip(380,.12)}}
+  DINO.obs=DINO.obs.filter(o=>o.x>-80);
+  $("dinoScore").textContent=String(TYPE.cleared)}
+function typeKey(ch){
+  if(!DINO.on||DINO.over||dinoLives()<=0)return;
+  const o=typeTarget();if(!o)return;
+  if(ch!==o.text[o.done]){blip(160,.1,"square");return}
+  o.done++;TYPE.keys++;blip(620,.05);
+  if(o.done===o.text.length){TYPE.cleared++;const best=st.dinoType||{};
+    if(TYPE.cleared>(best[typeLv()]||0)){st.dinoType={...best,[typeLv()]:TYPE.cleared};save()}
+    dinoBestUI();if(o.mean)say(o.text,"en")}
+  typeKeysUI()}
+function typeDraw(c){
+  c.textAlign="center";
+  for(const o of DINO.obs){if(o.done>=o.text.length)continue;
+    c.font="800 24px ui-monospace,monospace";
+    const full=c.measureText(o.text).width,x=Math.min(360-full/2-8,Math.max(full/2+8,o.x+12));
+    c.fillStyle="#fff";c.fillRect(x-full/2-6,58,full+12,32);
+    c.textAlign="left";const head=o.text.slice(0,o.done);
+    c.fillStyle="#2e9e5b";c.fillText(head,x-full/2,82);
+    c.fillStyle="#3c285a";c.fillText(o.text.slice(o.done),x-full/2+c.measureText(head).width,82);
+    c.textAlign="center";
+    if(o.mean){c.font="600 15px system-ui";c.fillStyle="#7a6a92";c.fillText(o.mean,x,108)}}
+  c.textAlign="left"}
+/* tô sáng phím cần bấm tiếp theo */
+function typeKeysUI(){const o=typeTarget(),next=o?o.text[o.done]:"";
+  $("typeKeys").querySelectorAll("button").forEach(b=>b.classList.toggle("next",b.dataset.k===next))}
+function dinoBestUI(){
+  if(!typing()){$("dinoBest").textContent="Kỷ lục: "+(st.dino||0);return}
+  const cpm=TYPE.time>2?Math.round(TYPE.keys*60/TYPE.time):0;
+  $("dinoBest").textContent="Kỷ lục: "+((st.dinoType||{})[typeLv()]||0)+" từ · Tốc độ: "+cpm+" phím/phút"}
+function dinoModeUI(){
+  $("dino").classList.toggle("typing",typing());
+  $("dinoHelp").textContent=typing()?"Gõ đúng chữ trên màn để khủng long nhảy qua.":"Chạm vào màn hình hoặc bấm phím cách để nhảy.";
+  $("dinoModes").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b.dataset.m===(st.dinoMode||"tap")));
+  $("typeLevels").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",+b.dataset.lv===typeLv()))}
+function dinoRestart(){typeReset();dinoReset();dinoModeUI();dinoBestUI();typeKeysUI()}
+(()=>{
+  const chip=(host,text,key,val,fn)=>{const b=document.createElement("button");b.textContent=text;b.dataset[key]=val;b.onclick=()=>{b.blur();fn();save();dinoRestart()};$(host).appendChild(b)};
+  chip("dinoModes","👆 Chạm nhảy","m","tap",()=>{st.dinoMode="tap"});
+  chip("dinoModes","⌨️ Gõ phím","m","type",()=>{st.dinoMode="type"});
+  TYPE_LV.forEach((L,i)=>chip("typeLevels",L.name,"lv",i,()=>{st.dinoLv=i}));
+  ["qwertyuiop","asdfghjkl","zxcvbnm"].forEach(row=>{const d=document.createElement("div");
+    for(const k of row){const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.addEventListener("pointerdown",e=>{e.preventDefault();typeKey(k)});d.appendChild(b)}
+    $("typeKeys").appendChild(d)});
+  document.addEventListener("keydown",e=>{
+    if(!typing()||!$("dino").classList.contains("on")||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+    if(/^[a-z]$/i.test(e.key)){e.preventDefault();typeKey(e.key.toLowerCase())}});
+})();
 </script>
 </body>
 </html>
