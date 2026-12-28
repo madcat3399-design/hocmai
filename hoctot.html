@@ -248,6 +248,77 @@ body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:2
  body.sc-home #musicBtn{top:auto;bottom:22px;right:auto;left:30px}
 }
 .dlToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;background:#3b2f2a;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;white-space:nowrap}
+
+/* ================= trang con: gọn, vừa màn hình dọc và ngang ================= */
+.screen:not(#home){max-width:1100px;padding:10px 14px 14px}
+.screen .top h2{font-size:23px;line-height:1.15}
+.screen .sub{font-size:16px}
+#engSel .unitGrid,#sgkSel .unitGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+#gradeTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px;margin-bottom:4px}
+#gradeTabs .mode b{font-size:16px}
+.startBar{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 0 10px;background:linear-gradient(transparent,var(--bg) 35%)}
+.startBar .big{font-size:23px;padding:10px 30px}
+.funGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.funGrid .sbig{min-height:120px}
+.album{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}
+#pStats{columns:300px;column-gap:24px}#pStats .row,#pStats .mh{break-inside:avoid}
+details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
+#sat{max-width:760px!important}
+/* thư viện sơ đồ */
+.mmSearch{width:100%;margin:10px 0 6px;font-family:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chips[hidden]{display:none}
+.chips.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+.chip{background:var(--card);border-radius:999px;padding:5px 12px;font-size:15px;font-weight:800;box-shadow:0 2px 0 var(--line)}
+.chips.grades .chip{padding:5px 0}
+.chip.sel{background:var(--accent);color:#fff;box-shadow:0 2px 0 #d96a22}
+.libGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:8px 0}
+.libCard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border-radius:18px;border-top:6px solid var(--accent);padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+.libCard small{font-size:12px;font-weight:800}.libCard b{font-size:17px;font-weight:800;line-height:1.15}
+.libCard span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#mmMineWrap h3{margin:12px 0 0}
+/* cô bé quàng khăn đỏ: ô và hình co theo bề rộng lưới */
+.rrBoard{container-type:inline-size}
+#rrGrid{width:min(100%,420px)}
+.rc{font-size:clamp(18px,calc(min(100cqw,420px) / var(--cols,5) * .6),44px)}
+/* ---- màn ngang: chia 2 cột để đỡ phải kéo ---- */
+@media (orientation:landscape) and (min-width:600px){
+ #gradeTabs{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}
+ #mmView .mmBody{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+ #mmView .mmLeft{position:sticky;top:6px}
+ #mmView .mmRight{max-height:calc(100dvh - 70px);overflow:auto}
+ #mmView .mmBody:has(#mmForm:empty){grid-template-columns:minmax(0,1fr)}
+ #mmView .mmBody:has(#mmForm:empty) .mmRight{display:none}
+ #mmMap{max-height:calc(100dvh - 150px)}
+ #mmMap svg{max-height:calc(100dvh - 165px)}
+ #dino.on{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto 1fr;column-gap:14px;align-content:start}
+ #dino .top,#dino>.sub{grid-column:1/-1}
+ #dinoCv{max-height:calc(100dvh - 100px);object-fit:contain}
+ #dino .dinoSide .sub{font-size:14px}
+ #rrh .rrBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:14px}
+ #rrh .rrInfo{grid-column:1;grid-row:1}#rrh .rrMore{grid-column:1;grid-row:2}
+ #rrh .rrBoard{grid-column:2;grid-row:1/3;align-self:start}
+ #rrGrid{width:min(100%,calc((100dvh - 90px) * var(--cols,5) / var(--rows,3)))}
+ .rc{font-size:clamp(18px,calc(min(100cqw,(100dvh - 90px) * var(--cols,5) / var(--rows,3)) / var(--cols,5) * .6),48px)}
+ #game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:18px;align-content:start}
+ #game .top{grid-column:1/-1}
+ #game .qhead,#game .engLine,#game .lvl,#game .tools,#game .hintBox,#game .stage{grid-column:1}
+ #game .qhead{margin-top:6px}#game .prompt{font-size:22px}
+ #game .stage{min-height:0}
+ #game .choices{grid-column:2;grid-row:2/8;align-self:center;flex-wrap:wrap;margin:0!important}
+ #game .ch{min-height:72px}#game .ch.sg.txt{min-height:48px;font-size:18px}
+ #game .kp .key{min-height:38px}#game .kpAns{min-height:48px;font-size:30px}
+ #end{padding-top:8px;gap:4px}#end .mascot{font-size:44px}#end h2{font-size:28px}#end .gift{font-size:72px}#end .starsBig{font-size:34px}
+}
+.screen .top .tool{white-space:nowrap}
+.chips.grades{grid-template-columns:repeat(auto-fit,minmax(50px,1fr))}
+@media (orientation:landscape) and (min-width:600px){
+ /* đang làm bài: nút nổi xuống góc dưới để không che đáp án */
+ body.sc-game #musicBtn{top:auto;bottom:10px}body.sc-game #usePill{top:auto;bottom:16px}
+ #rrh .rrInfo .modes{margin:4px 0!important}#rrh .rrInfo .mode{padding:2px}
+ #rrh #rrMsg{font-size:13px;line-height:1.3;min-height:0;margin:2px 0!important}
+ #rrh .rrLeg{font-size:11px;margin-top:2px}#rrh .rrMore .link{padding:2px 6px;font-size:15px}
+}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -287,13 +358,12 @@ body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:2
   <div class="top"><button class="icon" id="engBack" aria-label="Quay lại">←</button><h2 style="margin:0">Chọn bài ôn</h2></div>
   <p class="sub" style="margin-top:8px">Chạm để chọn một hoặc nhiều bài.</p>
   <div class="unitGrid" id="unitGrid"></div>
-  <button class="link" id="allUnits">Chọn tất cả</button>
-  <div style="display:flex;justify-content:center"><button class="big" id="engStart">▶ Bắt đầu</button></div>
+  <div class="startBar"><button class="link" id="allUnits">Chọn tất cả</button><button class="big" id="engStart">▶ Bắt đầu</button></div>
 </section>
 
 <section id="fun" class="screen">
   <div class="top"><button class="icon" id="funBack" aria-label="Quay lại">←</button><h2 style="margin:0">Giải trí</h2></div>
-  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+  <div class="funGrid">
     <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
     <button class="sbig" id="rrhBtn"><span class="e">👧</span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
   </div>
@@ -302,19 +372,21 @@ body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:2
   <div class="top"><button class="icon" id="dinoBack" aria-label="Quay lại">←</button><h2 style="margin:0">Khủng long nhảy</h2><span class="starC" id="dinoLives">❤️ 0</span><span class="starC" id="dinoScore">0</span></div>
   <p class="sub" style="margin:8px 0">Chạm vào màn hình hoặc bấm phím cách để nhảy.</p>
   <canvas id="dinoCv" width="360" height="200" style="width:100%;border-radius:22px;background:#fff8e6;box-shadow:inset 0 0 0 3px var(--line);touch-action:manipulation"></canvas>
-  <div style="text-align:center;margin-top:14px"><button class="big" id="dinoJump" style="font-size:26px">⬆ Nhảy</button></div>
+  <div class="dinoSide"><div style="text-align:center;margin-top:14px"><button class="big" id="dinoJump" style="font-size:26px">⬆ Nhảy</button></div>
   <p class="sub" id="dinoBest" style="text-align:center;margin-top:10px"></p>
   <p class="sub" style="text-align:center;margin:4px 0">Mỗi ⭐ là 1 mạng. Đụng xương rồng mất 1 ⭐.</p>
-  <div style="text-align:center"><button class="link" id="dinoEarn">⭐ Đi kiếm sao</button></div>
+  <div style="text-align:center"><button class="link" id="dinoEarn">⭐ Đi kiếm sao</button></div></div>
 </section>
 <section id="rrh" class="screen">
   <div class="top"><button class="icon" id="rrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Cô bé quàng khăn đỏ</h2></div>
-  <div class="modes" id="rrLv" style="margin:8px 0"></div>
+  <div class="rrBody"><div class="rrInfo"><div class="modes" id="rrLv" style="margin:8px 0"></div>
   <div id="rrWallet"></div><div id="rrFound"></div>
   <p class="sub" id="rrMsg" style="margin:4px 0 8px;text-align:center;min-height:2.6em"></p>
-  <div id="rrGrid"></div>
+  </div>
+  <div class="rrBoard"><div id="rrGrid"></div></div>
+  <div class="rrMore">
   <div class="rrLeg">👧 cô bé &nbsp; 🏡 nhà bà &nbsp; 🌊 sông (đi vòng) &nbsp; 🌲 rừng &nbsp; 🐺 sói (chạm để thả bướm 🦋)<br>Mỗi ô đường tốn 1 ⭐, thả bươm bướm tốn 2 ⭐</div>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;white-space:nowrap"><button class="link" id="rrReset">Xếp lại</button><button class="link" id="rrSay">🔊 Nghe lại</button><button class="link" id="rrEarn">⭐ Đi kiếm sao</button></div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;white-space:nowrap"><button class="link" id="rrReset">Xếp lại</button><button class="link" id="rrSay">🔊 Nghe lại</button><button class="link" id="rrEarn">⭐ Đi kiếm sao</button></div></div></div>
   <div id="rrWin"><div class="box"><div class="em">🏡</div><h2 id="rrWt">Đến nhà bà rồi!</h2><p id="rrWp">Cô bé quàng khăn đỏ đã đến nhà bà an toàn. Con giỏi quá!</p><button id="rrAgain">🔄 Tìm đường khác</button><button class="alt" id="rrNext">Màn tiếp theo ▶</button></div></div>
 </section>
 
@@ -323,23 +395,24 @@ body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:2
   <p class="sub" style="margin-top:8px" id="sgkSub">Sách giáo khoa Kết nối tri thức. Chọn lớp, rồi chọn chủ đề muốn ôn.</p>
   <div class="modes" id="gradeTabs" style="margin-top:0"></div>
   <div class="unitGrid" id="topicGrid"></div>
-  <button class="link" id="allTopics">Chọn tất cả</button>
-  <div style="display:flex;justify-content:center"><button class="big" id="sgkStart">▶ Bắt đầu</button></div>
+  <div class="startBar"><button class="link" id="allTopics">Chọn tất cả</button><button class="big" id="sgkStart">▶ Bắt đầu</button></div>
 </section>
 
 <section id="mmSel" class="screen">
-  <div class="top"><button class="icon" id="mmBack" aria-label="Quay lại">←</button><h2 style="margin:0">Sơ đồ tư duy</h2></div>
-  <div style="display:flex;justify-content:center;margin-top:12px"><button class="big" id="mmNew">+ Tạo sơ đồ mới</button></div>
-  <h3>Sơ đồ của con</h3><div class="unitGrid" id="mmMine"></div>
-  <h3>Sơ đồ mẫu</h3><div class="unitGrid" id="mmSamples"></div>
+  <div class="top"><button class="icon" id="mmBack" aria-label="Quay lại">←</button><h2 style="margin:0">Thư viện</h2><button class="tool" id="mmNew" style="margin-left:auto">+ Tạo mới</button></div>
+  <input id="mmSearch" class="mmSearch" type="search" placeholder="🔎 Tìm chủ đề, ví dụ: phân số, tế bào...">
+  <div class="chips grades" id="mmGrades"></div>
+  <div class="chips" id="mmSubjects"></div>
+  <div class="libGrid" id="mmSamples"></div>
+  <div id="mmMineWrap"><h3>✏️ Sơ đồ của con</h3><div class="libGrid" id="mmMine"></div></div>
 </section>
 <section id="mmView" class="screen">
   <div class="top"><button class="icon" id="mmViewBack" aria-label="Quay lại">←</button><h2 style="margin:0">Sơ đồ tư duy</h2></div>
-  <div class="mmTools"><button class="tool" id="mmQuiz">🙈 Ôn nhớ</button><button class="tool" id="mmZoom">🔍 Phóng to</button><button class="tool" id="mmSave">⬇ Tải ảnh</button><button class="tool hint" id="mmCopy">📋 Chép về để sửa</button></div>
+  <div class="mmBody"><div class="mmLeft"><div class="mmTools"><button class="tool" id="mmQuiz">🙈 Ôn nhớ</button><button class="tool" id="mmZoom">🔍 Phóng to</button><button class="tool" id="mmSave">⬇ Tải ảnh</button><button class="tool hint" id="mmCopy">📋 Chép về để sửa</button></div>
   <p class="sub" id="mmTip" style="text-align:center;margin:4px 0"></p>
-  <div id="mmMap"></div>
-  <div id="mmForm"></div>
-  <div style="text-align:center"><button class="link" id="mmDel">🗑 Xoá sơ đồ</button></div>
+  <div id="mmMap"></div></div>
+  <div class="mmRight"><div id="mmForm"></div>
+  <div style="text-align:center"><button class="link" id="mmDel">🗑 Xoá sơ đồ</button></div></div></div>
 </section>
 
 <section id="game" class="screen">
@@ -394,13 +467,13 @@ body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:2
 <section id="parent" class="screen">
   <div class="top"><button class="icon" id="pBack" aria-label="Quay lại">←</button><h2 style="margin:0">Tiến độ của bé</h2></div>
   <div class="card" id="pStats"></div>
-  <div class="card note">
+  <details class="card note"><summary>ℹ️ Hướng dẫn và ghi chú cho ba mẹ</summary>
     <b>Toán:</b> Dễ dùng số 1–10 với hình vật; Khó 1 đến 20; Khó 2 đến 50 với thanh chục (thanh cam = 10 ô, ô xanh = 1). Có 8 dạng bài xen kẽ, mỗi dạng 3 cấp: đúng ngay 3 câu liền thì lên cấp, sai 2 câu liền thì xuống.<br><br>
     <b>Toán lớp 1–5:</b> chủ đề theo chương trình GDPT 2018, bộ sách Kết nối tri thức. Lớp 1–2 và phần ôn kiến thức chọn đáp án; từ lớp 3 trở lên bé gõ số bằng bàn phím trên màn hình. Gợi ý tự hiện sau 3 lần trả lời sai, sau 5 lần app hiện đáp án rồi sang câu mới.<br><br><b>Gợi ý:</b> gạch bớt 1 đáp án sai và nhắc cách làm. Câu dùng gợi ý vẫn được sao nhưng không tính để lên cấp.<br><br>
     <b>Tiếng Anh:</b> bám theo 10 bài của Fingerprints 1. Từ vựng được soạn theo tiêu đề từng bài, có thể khác vài từ so với sách của bé.<br><br>
     <b>Không nghe tiếng?</b> Vào Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói, chọn Google, tải giọng Tiếng Việt và Tiếng Anh (Mỹ).<br><br>
     Dữ liệu chỉ lưu trên trình duyệt của máy này.
-  </div>
+  </details>
   <button class="danger" id="resetBtn">Xoá tiến độ</button>
 </section>
 
@@ -1576,7 +1649,7 @@ function rrWalletUI(){const av=(st.wallet||0)-rrReserved(),min=Math.min(...rr.ro
 function rrFoundUI(){rrWalletUI();const f=(st.rr&&st.rr.found&&st.rr.found[rr.lv])||[];$("rrFound").innerHTML="Đường đã tìm: "+rr.routes.map((_,i)=>`<span class="${f.includes(i)?"on":""}">⭐</span>`).join("")+` <small style="font-size:14px;color:var(--muted)">${f.length}/${rr.routes.length}</small>`;
   $("rrLv").querySelectorAll(".mode").forEach((b,i)=>{const ff=(st.rr&&st.rr.found&&st.rr.found[i])||[];const tot=rrRoutes(RRH[i]).length;b.innerHTML=`<b>Màn ${i+1}${ff.length>=tot?" ⭐":""}</b>`})}
 function rrOpen(lv){clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;rr.routes=rrRoutes(L);
-  const g=$("rrGrid");g.style.gridTemplateColumns=`repeat(${rr.w},minmax(0,1fr))`;g.innerHTML="";
+  const g=$("rrGrid");g.style.setProperty("--cols",rr.w);g.style.setProperty("--rows",rr.h);g.style.gridTemplateColumns=`repeat(${rr.w},minmax(0,1fr))`;g.innerHTML="";
   L.t.forEach((row,y)=>row.split("").forEach((ch,x)=>{const d=document.createElement("div");d.className="rc "+ch;d.dataset.x=x;d.dataset.y=y;g.appendChild(d)}));
   rrDraw();$("rrLv").innerHTML=RRH.map((_,i)=>`<button class="mode${i===rr.lv?" sel":""}" data-l="${i}"><b>Màn ${i+1}</b></button>`).join("");
   $("rrLv").querySelectorAll(".mode").forEach(b=>b.onclick=()=>rrOpen(+b.dataset.l));
@@ -1597,7 +1670,7 @@ function rrPath(){const L=RRH[rr.lv].t;let sx,sy,hx,hy;L.forEach((r,y)=>r.split(
   const prev={},q=[[sx,sy]];prev[sx+","+sy]=null;while(q.length){const [x,y]=q.shift();if(x===hx&&y===hy){const out=[];let k=x+","+y;while(k){const [a,b]=k.split(",").map(Number);out.unshift([a,b]);k=prev[k]}return out}
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+","+ny;if(ok(nx,ny)&&!(k in prev)){prev[k]=x+","+y;q.push([nx,ny])}}}return null}
 function rrCheck(){if(rr.busy)return;const p=rrPath();if(!p)return;rr.busy=true;rrWalk(p)}
-function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.textContent="👧";girl.style.cssText="position:absolute;font-size:clamp(20px,calc((100vw - 56px) / 7.6),40px);transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
+function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.textContent="👧";girl.style.cssText=`font-size:${Math.round(g.firstElementChild.offsetWidth*.7)}px;`+"position:absolute;transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
   g.style.position="relative";g.appendChild(girl);const cell=(x,y)=>g.children[y*rr.w+x];let i=0;
   const place=()=>{const c=cell(p[i][0],p[i][1]);girl.style.left=(c.offsetLeft+c.offsetWidth*.12)+"px";girl.style.top=(c.offsetTop+c.offsetHeight*.1)+"px"};
   place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin(p);return}place();blip(300+i*30,.08,"triangle")},380)}
@@ -1796,84 +1869,330 @@ $("satBtn").onclick=satStart;$("satNext").onclick=satNextQ;$("satQuit").onclick=
 checkDay();$("todayStars").textContent=st.today;$("walletN").textContent=st.wallet;$("stkCount").textContent=STICKERS.filter(x=>st.stickers[x[0]]).length;renderModes();
 
 /* ---- js/11-mindmap-data.js ---- */
-/* ================= sơ đồ tư duy mẫu =================
-   Dòng đầu là chủ đề giữa; mỗi dòng sau là "nhánh: ý; ý; ý" */
-const MM_SAMPLES=[
-["Tiếng Việt",`Từ loại
-Danh từ: người (bác sĩ); vật (cái bàn); hiện tượng (mưa); khái niệm (tình bạn)
-Động từ: hoạt động (chạy, viết); trạng thái (ngủ, lo)
-Tính từ: màu sắc (đỏ); hình dáng (tròn); tính chất (ngoan)
-Đại từ: xưng hô (tôi, bạn); thay thế (thế, vậy)`],
-["Tiếng Việt",`Bài văn tả
-Mở bài: giới thiệu đối tượng; cảm xúc ban đầu
-Thân bài: tả bao quát; tả chi tiết; hoạt động, công dụng
-Kết bài: tình cảm của em; mong muốn
-Mẹo hay: dùng so sánh; dùng nhân hóa; quan sát bằng 5 giác quan`],
-["Toán",`Chu vi và diện tích
-Hình vuông: P = a × 4; S = a × a
-Hình chữ nhật: P = (a + b) × 2; S = a × b
-Hình tam giác: P = a + b + c; S = a × h : 2
-Hình tròn: C = d × 3,14; S = r × r × 3,14
-Hình thang: S = (a + b) × h : 2`],
-["Toán",`Đơn vị đo
-Độ dài: 1 km = 1000 m; 1 m = 10 dm; 1 dm = 10 cm; 1 cm = 10 mm
-Khối lượng: 1 tấn = 1000 kg; 1 tạ = 100 kg; 1 kg = 1000 g
-Thời gian: 1 giờ = 60 phút; 1 phút = 60 giây; 1 ngày = 24 giờ
-Diện tích: 1 m² = 100 dm²; 1 ha = 10 000 m²; 1 km² = 100 ha`],
-["Toán",`Bốn phép tính
+/* ================= thư viện sơ đồ tư duy theo lớp =================
+   Mỗi mục: [lớp, môn, "Chủ đề\nnhánh: ý; ý\n..."]. Tối đa 8 nhánh một sơ đồ. */
+const MM_SRC=[
+/* ---------- lớp 1 ---------- */
+[1,"Toán",`Hình em biết
+Hình tròn: không có cạnh; bánh xe
+Hình vuông: 4 cạnh bằng nhau; viên gạch
+Hình tam giác: 3 cạnh; biển báo
+Hình chữ nhật: 2 cạnh dài, 2 cạnh ngắn; cửa ra vào`],
+[1,"Toán",`Các số đến 10
+Đếm xuôi: 1, 2, 3, 4, 5; 6, 7, 8, 9, 10
+So sánh: lớn hơn >; bé hơn <; bằng =
+Tách 10: 1 và 9; 2 và 8; 5 và 5`],
+[1,"Tiếng Việt",`Dấu thanh
+Thanh ngang: không dấu; ba
+Huyền, sắc: bà; bá
+Hỏi, ngã: bả; bã
+Nặng: bạ`],
+[1,"Tự nhiên và Xã hội",`Năm giác quan
+Mắt: nhìn
+Tai: nghe
+Mũi: ngửi
+Lưỡi: nếm
+Da: sờ, cảm nhận`],
+[1,"Tiếng Anh",`Colors
+Warm: red (đỏ); orange (cam); yellow (vàng)
+Cool: blue (xanh dương); green (xanh lá); purple (tím)
+Other: black (đen); white (trắng); pink (hồng)`],
+/* ---------- lớp 2 ---------- */
+[2,"Toán",`Phép cộng, phép trừ
+Cộng: số hạng; tổng
+Trừ: số bị trừ; số trừ; hiệu
+Có nhớ: cộng đơn vị trước; nhớ sang chục`],
+[2,"Toán",`Xem giờ, xem lịch
+Đồng hồ: kim ngắn chỉ giờ; kim dài chỉ phút
+Một ngày: 24 giờ; sáng, trưa, chiều, tối
+Một tuần: 7 ngày; thứ hai đến chủ nhật
+Một năm: 12 tháng; 365 hoặc 366 ngày`],
+[2,"Tiếng Việt",`Ba kiểu câu
+Câu giới thiệu: Ai là gì?; Em là học sinh
+Câu hoạt động: Ai làm gì?; Mẹ nấu cơm
+Câu đặc điểm: Ai thế nào?; Trời trong xanh`],
+[2,"Tự nhiên và Xã hội",`Gia đình em
+Thành viên: ông bà; bố mẹ; anh chị em
+Việc nhà: quét nhà; rửa bát; gấp quần áo
+An toàn: tránh xa ổ điện; không nghịch lửa
+Yêu thương: chào hỏi; giúp đỡ`],
+[2,"Tiếng Anh",`My family
+Parents: mother (mẹ); father (bố)
+Children: brother (anh, em trai); sister (chị, em gái)
+Grandparents: grandmother (bà); grandfather (ông)`],
+/* ---------- lớp 3 ---------- */
+[3,"Toán",`Bốn phép tính
 Cộng: số hạng; tổng
 Trừ: số bị trừ; số trừ; hiệu
 Nhân: thừa số; tích
 Chia: số bị chia; số chia; thương; số dư
 Thứ tự: trong ngoặc trước; nhân chia trước; cộng trừ sau`],
-["Khoa học",`Vòng tuần hoàn của nước
-Bay hơi: mặt trời làm nóng; nước thành hơi
-Ngưng tụ: hơi gặp lạnh; tạo thành mây
-Mưa: giọt nước nặng; rơi xuống đất
-Chảy về: sông suối; biển hồ; ngấm xuống đất`],
-["Khoa học",`Cây xanh
+[3,"Tự nhiên và Xã hội",`Cây xanh
 Rễ: hút nước; hút khoáng; giữ cây
 Thân: vận chuyển; nâng đỡ
 Lá: quang hợp; hô hấp; thoát hơi nước
 Hoa, quả: sinh sản; tạo hạt`],
-["Khoa học",`Cơ thể người
+[3,"Tự nhiên và Xã hội",`Cơ thể người
 Tuần hoàn: tim; mạch máu
 Hô hấp: mũi; khí quản; phổi
 Tiêu hóa: miệng; dạ dày; ruột
 Thần kinh: não; tủy sống; dây thần kinh
 Vận động: xương; cơ`],
-["KHTN",`Tế bào
+[3,"Tiếng Việt",`So sánh và nhân hóa
+So sánh: có từ như, là, tựa; trăng tròn như cái đĩa
+Nhân hóa: gọi vật như người; tả vật như người; chị gió
+Tác dụng: câu văn sinh động; dễ hình dung`],
+[3,"Tiếng Anh",`School things
+Writing: pen; pencil; crayon
+Reading: book; notebook
+Tools: ruler; eraser; scissors
+Carry: school bag; pencil case`],
+/* ---------- lớp 4 ---------- */
+[4,"Toán",`Đơn vị đo
+Độ dài: 1 km = 1000 m; 1 m = 10 dm; 1 dm = 10 cm; 1 cm = 10 mm
+Khối lượng: 1 tấn = 1000 kg; 1 tạ = 100 kg; 1 kg = 1000 g
+Thời gian: 1 giờ = 60 phút; 1 phút = 60 giây; 1 thế kỉ = 100 năm
+Diện tích: 1 m² = 100 dm²; 1 km² = 1 000 000 m²`],
+[4,"Tiếng Việt",`Từ loại
+Danh từ: người (bác sĩ); vật (cái bàn); hiện tượng (mưa); khái niệm (tình bạn)
+Động từ: hoạt động (chạy, viết); trạng thái (ngủ, lo)
+Tính từ: màu sắc (đỏ); hình dáng (tròn); tính chất (ngoan)`],
+[4,"Khoa học",`Vòng tuần hoàn của nước
+Bay hơi: mặt trời làm nóng; nước thành hơi
+Ngưng tụ: hơi gặp lạnh; tạo thành mây
+Mưa: giọt nước nặng; rơi xuống đất
+Chảy về: sông suối; biển hồ; ngấm xuống đất`],
+[4,"Lịch sử và Địa lí",`Các vùng nước ta
+Bắc Bộ: trung du và miền núi; đồng bằng sông Hồng
+Miền Trung: duyên hải; nhiều bão lũ
+Tây Nguyên: đất đỏ ba-dan; cà phê
+Nam Bộ: đồng bằng sông Cửu Long; vựa lúa`],
+[4,"Tiếng Anh",`Daily routine
+Morning: get up; brush teeth; have breakfast
+Noon: have lunch; take a nap
+Afternoon: play sports; do homework
+Evening: have dinner; go to bed`],
+/* ---------- lớp 5 ---------- */
+[5,"Toán",`Chu vi và diện tích
+Hình vuông: P = a × 4; S = a × a
+Hình chữ nhật: P = (a + b) × 2; S = a × b
+Hình tam giác: P = a + b + c; S = a × h : 2
+Hình tròn: C = d × 3,14; S = r × r × 3,14
+Hình thang: S = (a + b) × h : 2`],
+[5,"Toán",`Chuyển động đều
+Vận tốc: v = s : t; km/giờ
+Quãng đường: s = v × t; km
+Thời gian: t = s : v; giờ
+Lưu ý: đổi cùng đơn vị trước khi tính`],
+[5,"Tiếng Việt",`Bài văn tả
+Mở bài: giới thiệu đối tượng; cảm xúc ban đầu
+Thân bài: tả bao quát; tả chi tiết; hoạt động, công dụng
+Kết bài: tình cảm của em; mong muốn
+Mẹo hay: dùng so sánh; dùng nhân hóa; quan sát bằng 5 giác quan`],
+[5,"Khoa học",`Năng lượng
+Mặt trời: ánh sáng; nhiệt
+Gió, nước: quay tua-bin; phát điện
+Chất đốt: than; dầu; khí
+Tiết kiệm: tắt điện; đi xe đạp`],
+[5,"Tiếng Anh",`Jobs
+Health: doctor (bác sĩ); nurse (y tá)
+School: teacher (giáo viên); librarian (thủ thư)
+Others: farmer (nông dân); pilot (phi công); engineer (kĩ sư)`],
+/* ---------- lớp 6 ---------- */
+[6,"Toán",`Số nguyên
+Gồm: số âm; số 0; số dương
+Cộng: cùng dấu cộng phần số; khác dấu lấy hiệu
+Nhân: cùng dấu ra dương; khác dấu ra âm
+So sánh: số âm bé hơn 0; càng xa 0 bên trái càng bé`],
+[6,"Ngữ văn",`Thể loại truyện
+Truyền thuyết: gắn với lịch sử; yếu tố kì ảo
+Cổ tích: thiện thắng ác; nhân vật bất hạnh
+Ngụ ngôn: mượn chuyện loài vật; bài học
+Đồng thoại: loài vật biết nói; viết cho trẻ em`],
+[6,"Khoa học tự nhiên",`Tế bào
 Màng tế bào: bao bọc; trao đổi chất
 Tế bào chất: chứa bào quan; ti thể hô hấp
 Nhân: chứa DNA; điều khiển
 Thực vật có thêm: thành cellulose; lục lạp; không bào lớn`],
-["KHTN",`Ba thể của chất
+[6,"Khoa học tự nhiên",`Ba thể của chất
 Rắn: hình dạng cố định; thể tích cố định
 Lỏng: theo bình chứa; thể tích cố định
 Khí: lan khắp bình; nén được
 Chuyển thể: nóng chảy; đông đặc; bay hơi; ngưng tụ`],
-["Hóa học",`Hợp chất vô cơ
-Oxide: oxide acid (CO₂); oxide base (CaO)
-Acid: HCl; H₂SO₄; quỳ hóa đỏ
-Base: NaOH; Ca(OH)₂; quỳ hóa xanh
-Muối: NaCl; CaCO₃; acid + base`],
-["Vật lí",`Ba định luật Newton
-Định luật 1: quán tính; không lực thì giữ nguyên trạng thái
-Định luật 2: F = m × a; lực gây gia tốc
-Định luật 3: lực và phản lực; ngược chiều; đặt vào 2 vật`],
-["Tiếng Anh",`Tenses
+[6,"Lịch sử và Địa lí",`Trái Đất
+Hình dạng: hình cầu
+Cấu tạo: vỏ; manti; nhân
+Tự quay: 24 giờ; ngày và đêm
+Quay quanh Mặt Trời: 365 ngày 6 giờ; sinh ra các mùa`],
+/* ---------- lớp 7 ---------- */
+[7,"Toán",`Tam giác
+Tổng góc: 180°
+Bằng nhau: c.c.c; c.g.c; g.c.g
+Đặc biệt: cân; đều; vuông
+Đường đồng quy: trung tuyến; phân giác; trung trực; đường cao`],
+[7,"Khoa học tự nhiên",`Nguyên tử
+Hạt nhân: proton (+); neutron (không điện)
+Vỏ: electron (−)
+Trung hòa điện: số p = số e
+Nguyên tố: cùng số proton; kí hiệu hóa học`],
+[7,"Khoa học tự nhiên",`Quang hợp và hô hấp
+Quang hợp: ở lục lạp; cần ánh sáng; tạo glucose, O₂
+Hô hấp: ở ti thể; dùng glucose, O₂; giải phóng năng lượng
+Liên hệ: sản phẩm của cái này là nguyên liệu của cái kia`],
+[7,"Ngữ văn",`Văn nghị luận
+Vấn đề: điều cần bàn
+Ý kiến: quan điểm của người viết
+Lí lẽ: vì sao đúng
+Bằng chứng: số liệu; ví dụ thực tế`],
+[7,"Tiếng Anh",`Tenses
 Present simple: thói quen; V(s/es); every day
 Present continuous: đang xảy ra; am/is/are + V-ing; now
 Past simple: đã xong; V2/ed; yesterday
 Future: sẽ làm; will + V; tomorrow`],
-["Kỹ năng",`Tóm tắt bài học
+/* ---------- lớp 8 ---------- */
+[8,"Toán",`Hằng đẳng thức
+Bình phương tổng: (A+B)² = A² + 2AB + B²
+Bình phương hiệu: (A−B)² = A² − 2AB + B²
+Hiệu hai bình phương: A² − B² = (A−B)(A+B)
+Lập phương: (A+B)³; (A−B)³
+Tổng, hiệu lập phương: A³ + B³; A³ − B³`],
+[8,"Hóa học",`Hợp chất vô cơ
+Oxide: oxide acid (CO₂); oxide base (CaO)
+Acid: HCl; H₂SO₄; quỳ hóa đỏ
+Base: NaOH; Ca(OH)₂; quỳ hóa xanh
+Muối: NaCl; CaCO₃; acid + base`],
+[8,"Vật lí",`Áp suất, lực đẩy
+Áp suất: p = F : S; đơn vị Pa
+Chất lỏng: càng sâu áp suất càng lớn
+Khí quyển: tác dụng theo mọi phương
+Archimedes: đẩy lên; bằng trọng lượng chất bị chiếm chỗ`],
+[8,"Sinh học",`Hệ tuần hoàn
+Tim: 4 ngăn; bơm máu
+Mạch: động mạch; tĩnh mạch; mao mạch
+Máu: hồng cầu; bạch cầu; tiểu cầu; huyết tương
+Nhóm máu: A; B; AB; O`],
+[8,"Ngữ văn",`Thơ Đường luật
+Thất ngôn bát cú: 8 câu; mỗi câu 7 chữ
+Bố cục: đề; thực; luận; kết
+Vần: thường vần bằng cuối câu 1, 2, 4, 6, 8
+Đối: câu 3-4; câu 5-6`],
+/* ---------- lớp 9 ---------- */
+[9,"Toán",`Phương trình bậc hai
+Dạng: ax² + bx + c = 0; a ≠ 0
+Biệt thức: Δ = b² − 4ac
+Nghiệm: Δ > 0 có 2 nghiệm; Δ = 0 nghiệm kép; Δ < 0 vô nghiệm
+Viète: tổng = −b/a; tích = c/a`],
+[9,"Vật lí",`Điện học
+Định luật Ohm: I = U : R
+Nối tiếp: I bằng nhau; R = R1 + R2
+Song song: U bằng nhau; 1/R = 1/R1 + 1/R2
+Công suất: P = U × I; đơn vị W`],
+[9,"Hóa học",`Hợp chất hữu cơ
+Hydrocarbon: methane CH₄; ethylene C₂H₄
+Alcohol: C₂H₅OH; cháy; tác dụng Na
+Acid: CH₃COOH; giấm ăn
+Carbohydrate: glucose; tinh bột; cellulose`],
+[9,"Sinh học",`Di truyền
+DNA: xoắn kép; A-T, G-C
+Gene: đoạn DNA mang thông tin
+Nhiễm sắc thể: người có 46; giới tính XX, XY
+Mendel: tính trội, lặn; tỉ lệ 3 : 1`],
+[9,"Tiếng Anh",`Conditionals
+Type 0: sự thật; If + V, V
+Type 1: có thể xảy ra; If + V, will + V
+Type 2: không thật hiện tại; If + V2, would + V`],
+/* ---------- lớp 10 ---------- */
+[10,"Toán",`Vectơ
+Khái niệm: có hướng; có độ dài
+Phép toán: cộng; trừ; nhân với số
+Tọa độ: u = (x; y); độ dài √(x² + y²)
+Tích vô hướng: |a|·|b|·cos; vuông góc thì bằng 0`],
+[10,"Vật lí",`Ba định luật Newton
+Định luật 1: quán tính; không lực thì giữ nguyên trạng thái
+Định luật 2: F = m × a; lực gây gia tốc
+Định luật 3: lực và phản lực; ngược chiều; đặt vào 2 vật`],
+[10,"Hóa học",`Bảng tuần hoàn
+Ô: số hiệu nguyên tử
+Chu kì: số lớp electron
+Nhóm: số electron hóa trị
+Xu hướng trong chu kì: bán kính giảm; độ âm điện tăng
+Nhóm nổi bật: kim loại kiềm; halogen; khí hiếm`],
+[10,"Sinh học",`Bào quan
+Nhân: vật chất di truyền
+Ribosome: tổng hợp protein
+Ti thể: hô hấp, ATP
+Lục lạp: quang hợp
+Golgi: đóng gói, phân phối
+Lysosome: tiêu hóa nội bào`],
+[10,"Tiếng Anh",`Passive voice
+Công thức: be + V3
+Present: am/is/are + V3
+Past: was/were + V3
+Future: will be + V3
+Modal: can/must + be + V3`],
+/* ---------- lớp 11 ---------- */
+[11,"Toán",`Cấp số
+Cấp số cộng: uₙ = u₁ + (n−1)d; Sₙ = n(u₁ + uₙ)/2
+Cấp số nhân: uₙ = u₁·qⁿ⁻¹; Sₙ = u₁(1−qⁿ)/(1−q), q ≠ 1
+Nhận biết: hiệu không đổi; thương không đổi`],
+[11,"Vật lí",`Dao động và sóng
+Dao động điều hòa: x = A cos(ωt + φ); T = 1/f
+Con lắc: lò xo T = 2π√(m/k); đơn T = 2π√(l/g)
+Sóng: λ = v/f; sóng ngang, sóng dọc
+Hiện tượng: cộng hưởng; giao thoa; sóng dừng`],
+[11,"Hóa học",`Hydrocarbon
+Alkane: CₙH₂ₙ₊₂; phản ứng thế
+Alkene: CₙH₂ₙ; phản ứng cộng; trùng hợp
+Alkyne: CₙH₂ₙ₋₂; liên kết ba
+Arene: benzene C₆H₆; thế dễ hơn cộng`],
+[11,"Sinh học",`Trao đổi chất ở thực vật
+Hút nước: lông hút; mạch gỗ
+Thoát hơi nước: khí khổng; cutin
+Khoáng: đa lượng; vi lượng
+Quang hợp: pha sáng; pha tối; C₃, C₄, CAM`],
+[11,"Ngữ văn",`Phân tích tác phẩm
+Tác giả: cuộc đời; phong cách
+Hoàn cảnh: thời đại; xuất xứ
+Nội dung: đề tài; chủ đề; tư tưởng
+Nghệ thuật: ngôn ngữ; hình ảnh; giọng điệu
+Đánh giá: giá trị; liên hệ`],
+/* ---------- lớp 12 ---------- */
+[12,"Toán",`Khảo sát hàm số
+Tập xác định: tìm x
+Đạo hàm: y′ = 0
+Biến thiên: đồng biến; nghịch biến; cực trị
+Tiệm cận: đứng; ngang; xiên
+Đồ thị: điểm đặc biệt; tính đối xứng`],
+[12,"Toán",`Nguyên hàm, tích phân
+Nguyên hàm: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C; ∫eˣ dx = eˣ + C
+Tích phân: F(b) − F(a)
+Phương pháp: đổi biến; từng phần
+Ứng dụng: diện tích; thể tích tròn xoay`],
+[12,"Vật lí",`Hạt nhân nguyên tử
+Cấu tạo: proton; neutron
+Năng lượng: E = mc²; năng lượng liên kết
+Phóng xạ: α; β; γ; chu kì bán rã
+Phản ứng: phân hạch; nhiệt hạch`],
+[12,"Hóa học",`Kim loại
+Tính chất vật lí: dẻo; dẫn điện; dẫn nhiệt; ánh kim
+Tính chất hóa học: tính khử
+Điều chế: nhiệt luyện; thủy luyện; điện phân
+Ăn mòn: hóa học; điện hóa`],
+[12,"Sinh học",`Tiến hóa
+Nhân tố: đột biến; chọn lọc tự nhiên; di nhập gene; phiêu bạt
+Chọn lọc: giữ kiểu hình thích nghi
+Loài mới: cách li địa lí; cách li sinh sản
+Bằng chứng: hóa thạch; giải phẫu; phân tử`],
+/* ---------- kỹ năng, dùng cho mọi lớp (lớp 0) ---------- */
+[0,"Kỹ năng",`Tóm tắt bài học
 Ai, cái gì: ý chính
 Khi nào, ở đâu: ...
 Tại sao: ...
 Như thế nào: ...
 Em nhớ nhất: ...`]
-].map(([subj,src])=>{const [title,...rows]=src.split("\n");
-  return{subj,title,b:rows.map(r=>{const i=r.indexOf(": ");return{t:r.slice(0,i),c:r.slice(i+2).split("; ")}})}});
+];
+const MM_SAMPLES=MM_SRC.map(([grade,subj,src])=>{const [title,...rows]=src.split("\n");
+  return{grade,subj,title,b:rows.map(r=>{const i=r.indexOf(": ");return{t:r.slice(0,i),c:r.slice(i+2).split("; ")}})}});
 
 /* ---- js/12-mindmap.js ---- */
 /* ================= sơ đồ tư duy: xem mẫu, tự điền, ôn nhớ ================= */
@@ -1883,14 +2202,31 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const myMaps=()=>Array.isArray(st.maps)?st.maps:[];
 const copyMap=m=>({title:m.title,b:m.b.map(x=>({t:x.t,c:[...x.c]}))});
 
-/* ---- danh sách ---- */
+/* ---- thư viện: chọn lớp, chọn môn hoặc tìm theo chữ ---- */
+let mmSubj="";
+const mmGrade=()=>st.mmGrade||1;
+const mmPlain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
+function mmCard(m,attr){
+  const col=MM_COLORS[[...(m.subj||"")].reduce((n,c)=>n+c.charCodeAt(0),0)%MM_COLORS.length];
+  return`<button class="libCard" ${attr} style="border-top-color:${col}"><small style="color:${col}">${esc(m.subj||"Của con")}${m.grade?" · Lớp "+m.grade:""}</small><b>${esc(m.title||"Chưa đặt tên")}</b><span>${esc(m.b.map(x=>x.t).filter(Boolean).join(" · "))}</span></button>`}
+function mmShelf(){
+  const q=mmPlain($("mmSearch").value.trim()),g=mmGrade();
+  const inGrade=MM_SAMPLES.filter(m=>m.grade===g||m.grade===0);
+  const subjects=[...new Set(inGrade.map(m=>m.subj))];if(!subjects.includes(mmSubj))mmSubj="";
+  const found=q?MM_SAMPLES.filter(m=>mmPlain([m.title,m.subj,...m.b.flatMap(x=>[x.t,...x.c])].join(" ")).includes(q))
+    :inGrade.filter(m=>!mmSubj||m.subj===mmSubj);
+  $("mmGrades").hidden=$("mmSubjects").hidden=!!q;
+  $("mmGrades").innerHTML=Array.from({length:12},(_,i)=>`<button class="chip${g===i+1?" sel":""}" data-g="${i+1}">Lớp ${i+1}</button>`).join("");
+  $("mmSubjects").innerHTML=["",...subjects].map(s=>`<button class="chip${mmSubj===s?" sel":""}" data-subj="${esc(s)}">${s?esc(s):"Tất cả môn"}</button>`).join("");
+  $("mmSamples").innerHTML=found.map(m=>mmCard(m,`data-s="${MM_SAMPLES.indexOf(m)}"`)).join("")||`<p class="sub">Không tìm thấy. Thử từ khác nhé!</p>`;
+  $("mmGrades").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{st.mmGrade=+b.dataset.g;save();mmShelf()});
+  $("mmSubjects").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{mmSubj=b.dataset.subj;mmShelf()});
+  $("mmSamples").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>mmOpen(MM_SAMPLES[+b.dataset.s],-1))}
 function mmList(){
-  const card=(m,attr,icon)=>`<button class="unit" ${attr}><span class="e">${icon}</span><span><small>${esc(m.subj||"Của con")}</small><b>${esc(m.title||"Chưa đặt tên")}</b></span></button>`;
-  $("mmMine").innerHTML=myMaps().map((m,i)=>card(m,`data-own="${i}"`,"✏️")).join("")||`<p class="sub">Chưa có sơ đồ nào. Bấm "Tạo sơ đồ mới" nhé!</p>`;
-  $("mmSamples").innerHTML=MM_SAMPLES.map((m,i)=>card(m,`data-s="${i}"`,"🧠")).join("");
+  $("mmMine").innerHTML=myMaps().map((m,i)=>mmCard(m,`data-own="${i}"`)).join("");
+  $("mmMineWrap").hidden=!myMaps().length;
   $("mmMine").querySelectorAll("[data-own]").forEach(b=>b.onclick=()=>mmOpen(myMaps()[+b.dataset.own],+b.dataset.own));
-  $("mmSamples").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>mmOpen(MM_SAMPLES[+b.dataset.s],-1));
-  show("mmSel")}
+  mmShelf();show("mmSel")}
 function mmAdd(m){st.maps=[...myMaps(),m];save();mmOpen(m,st.maps.length-1)}
 function mmNew(){mmAdd({title:"Chủ đề của con",b:[1,2,3].map(n=>({t:`Nhánh ${n}`,c:[""]}))})}
 
@@ -1959,6 +2295,7 @@ function mmFocus(key){const el=$("mmForm").querySelector(`[data-f="${key}"]`);if
 /* ---- nút bấm ---- */
 addEventListener("resize",()=>{if(mm.map&&$("mmView").classList.contains("on"))mmDraw()});   // xoay máy thì vẽ lại
 $("mmBtn").onclick=mmList;$("mmBack").onclick=goHome;$("mmViewBack").onclick=mmList;$("mmNew").onclick=mmNew;
+$("mmSearch").oninput=mmShelf;
 $("mmCopy").onclick=()=>mmAdd(copyMap(mm.map));
 $("mmQuiz").onclick=()=>{mm.quiz=!mm.quiz;mm.open={};mmDraw()};
 $("mmZoom").onclick=()=>{mm.zoom=!mm.zoom;mmDraw()};
