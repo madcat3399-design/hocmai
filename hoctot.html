@@ -318,6 +318,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 .t-math{--c:#e0600f}
 .modes.levels{flex-wrap:wrap;gap:14px}
 .modes.levels .mode{flex:1 1 180px;padding:22px 8px}.modes.levels .mode b{font-size:30px}.modes.levels .mode small{font-size:18px}
+.t-brown{--c:#9a5b34}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -328,7 +329,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 <body class="sc-home">
 
 <button id="musicBtn" aria-label="Nhạc nền">🎵</button>
-<div id="usePill" title="Thời gian đã dùng hôm nay">⏱ 0:00</div>
+<div id="usePill" title="Thời gian học liên tục, đủ 30 phút sẽ nhắc nghỉ">⏱ 0:00 / 30′</div>
 <div id="restOv"><div class="box"><div class="em">😴</div><h2>Đã học 30 phút rồi!</h2><p>Con nghỉ mắt một chút nhé. Nhìn ra xa, uống nước, đứng dậy vận động.</p><button id="restGo">Nghỉ ngơi thôi</button><button class="alt" id="restMore">Học tiếp</button></div></div>
 <section id="home" class="screen on">
   <header class="hero">
@@ -346,6 +347,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     <div class="tiles">
         <button class="tile t-blue" id="sgkBtn"><span class="e">📚</span><b>Toán lớp 1–12</b><small>Ôn theo chủ đề</small></button>
         <button class="tile t-teal" id="natBtn"><span class="e">🔬</span><b>Trắc nghiệm tự nhiên</b><small>Toán và khoa học, lớp 1–12</small></button>
+        <button class="tile t-brown" id="socBtn"><span class="e">🌏</span><b>Trắc nghiệm xã hội</b><small>Văn, Anh, Sử, Địa, lớp 1–12</small></button>
         <button class="tile t-purple" id="mmBtn"><span class="e">🧠</span><b>Sơ đồ tư duy</b><small>Thư viện theo lớp</small></button>
     </div>
     <h3 class="zone">🎈 Vui chơi</h3>
@@ -539,13 +541,13 @@ const UNITS=[
 /* ================= state ================= */
 const KEY="betoan.v3";
 const freshMode=()=>({lv:{},stats:{},streak:{},miss:{}});
-function fresh(){return{mode:"de",m:{de:freshMode(),k1:freshMode(),k2:freshMode()},eng:{units:[1,2,3],stats:{}},sgk:{grade:1,sel:{},stats:{}},nat:{grade:1,sel:{},stats:{}},stickers:{},wallet:0,today:0,day:""}}
+function fresh(){return{mode:"de",m:{de:freshMode(),k1:freshMode(),k2:freshMode()},eng:{units:[1,2,3],stats:{}},sgk:{grade:1,sel:{},stats:{}},nat:{grade:1,sel:{},stats:{}},soc:{grade:1,sel:{},stats:{}},stickers:{},wallet:0,today:0,day:""}}
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));
   if(s&&s.m)st=Object.assign(fresh(),s);
   else{const o=JSON.parse(localStorage.getItem("betoan.v2"));if(o&&o.m){st.m=Object.assign(st.m,o.m);st.mode=o.mode||"de";st.today=o.today||0;st.day=o.day||""}}}catch(e){}
 for(const k in MODES)if(!st.m[k])st.m[k]=freshMode();
-if(!st.sgk)st.sgk={grade:1,sel:{},stats:{}};if(!st.nat)st.nat={grade:1,sel:{},stats:{}};if(typeof st.wallet!=="number")st.wallet=0;if(!st.eng)st.eng={units:[1,2,3],stats:{}};if(!st.stickers)st.stickers={};
+if(!st.sgk)st.sgk={grade:1,sel:{},stats:{}};if(!st.nat)st.nat={grade:1,sel:{},stats:{}};if(!st.soc)st.soc={grade:1,sel:{},stats:{}};if(typeof st.wallet!=="number")st.wallet=0;if(!st.eng)st.eng={units:[1,2,3],stats:{}};if(!st.stickers)st.stickers={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function checkDay(){const d=new Date().toDateString();if(st.day!==d){st.day=d;st.today=0;save()}}
 function T(mode,type){const m=st.m[mode];if(m.lv[type]==null){m.lv[type]=1;m.stats[type]=[0,0];m.streak[type]=0;m.miss[type]=0}return m}
@@ -1394,6 +1396,495 @@ Năng lượng qua mỗi bậc dinh dưỡng thường giữ lại khoảng bao 
 Quan hệ hai loài cùng có lợi bắt buộc gọi là gì?|Cộng sinh|Kí sinh|Cạnh tranh|Hội sinh
 Khí nào góp phần lớn gây hiệu ứng nhà kính do đốt nhiên liệu?|CO₂|N₂|O₂|Ar`;
 
+/* ---- js/04g-bank-soc-1-5.js ---- */
+/* ================= xã hội và ngôn ngữ lớp 1-5 (câu hỏi|đúng|sai|sai|sai) ================= */
+BANK["1:tv"]=`Chữ nào đứng đầu bảng chữ cái tiếng Việt?|a|b|c|d
+Tiếng "bà" có dấu gì?|Dấu huyền|Dấu sắc|Dấu hỏi|Dấu nặng
+Tiếng "cá" có dấu gì?|Dấu sắc|Dấu huyền|Dấu ngã|Dấu nặng
+Từ nào chỉ con vật?|con mèo|cái bàn|quyển vở|bông hoa
+Từ nào chỉ đồ dùng học tập?|bút chì|quả cam|con gà|đám mây
+Chữ cái đầu của từ "mẹ" là gì?|m|n|e|h
+Con gì sống dưới nước, bơi bằng vây?|con cá|con gà|con chó|con bò
+Từ nào bắt đầu bằng chữ "b"?|bé|cá|gà|lá
+Câu "Bé đi học." kết thúc bằng dấu gì?|Dấu chấm|Dấu hỏi|Dấu phẩy|Dấu hai chấm
+Trái nghĩa với "to" là gì?|nhỏ|lớn|cao|dài`;
+BANK["2:tv"]=`Từ nào chỉ hoạt động?|chạy|bàn|đỏ|cây
+Từ nào chỉ đặc điểm?|xanh|ăn|sách|ngủ
+Từ nào chỉ sự vật?|quyển vở|viết|đẹp|hát
+Câu "Em là học sinh." thuộc kiểu câu nào?|Câu giới thiệu|Câu hoạt động|Câu đặc điểm|Câu hỏi
+Cuối câu hỏi dùng dấu gì?|Dấu chấm hỏi|Dấu chấm|Dấu phẩy|Dấu gạch ngang
+Trái nghĩa với "chăm chỉ" là gì?|lười biếng|siêng năng|cần cù|ngoan ngoãn
+Từ nào viết đúng chính tả?|nghỉ ngơi|ngỉ ngơi|nghỉ nghơi|ngỉ nghơi
+Từ nào viết đúng chính tả?|con kiến|con ciến|con qiến|con kyến
+Chữ đầu câu viết thế nào?|Viết hoa|Viết thường|Viết nhỏ|Gạch chân
+Tên riêng "hà nội" viết đúng là gì?|Hà Nội|hà Nội|Hà nội|hà nội`;
+BANK["3:tv"]=`Câu nào có hình ảnh so sánh?|Trăng tròn như cái đĩa.|Trăng đã lên.|Em ngắm trăng.|Đêm nay có trăng.
+Câu nào dùng nhân hóa?|Chị gió đang hát.|Gió thổi mạnh.|Trời nhiều gió.|Em thích gió mát.
+Từ cùng nghĩa với "đất nước" là gì?|non sông|làng nhỏ|cánh đồng|ngôi nhà
+Trái nghĩa với "dũng cảm" là gì?|nhút nhát|gan dạ|can đảm|anh hùng
+Câu "Đàn chim bay về tổ." trả lời câu hỏi nào?|Ai làm gì?|Ai là gì?|Ai thế nào?|Khi nào?
+Bộ phận trả lời câu hỏi "Ở đâu?" trong câu "Em học bài ở nhà." là gì?|ở nhà|Em|học bài|Em học
+Dấu hai chấm thường dùng để làm gì?|Báo hiệu lời nói hoặc liệt kê|Kết thúc câu hỏi|Kết thúc đoạn văn|Thay dấu chấm
+Từ nào viết đúng?|sắp xếp|sắp sếp|xắp xếp|xắp sếp
+Câu cảm thường kết thúc bằng dấu gì?|Dấu chấm than|Dấu phẩy|Dấu chấm hỏi|Dấu hai chấm
+"Uống nước nhớ nguồn" khuyên điều gì?|Biết ơn người đi trước|Uống nhiều nước|Tìm nguồn nước|Tiết kiệm nước`;
+BANK["4:tv"]=`Từ nào là danh từ?|học sinh|chạy|đẹp|rất
+Từ nào là động từ?|suy nghĩ|bông hoa|xanh biếc|cái ghế
+Từ nào là tính từ?|hiền lành|ngôi trường|đọc|bay
+Chủ ngữ trong câu "Những bông hoa nở rộ." là gì?|Những bông hoa|nở rộ|hoa nở|rộ
+Vị ngữ trong câu "Bạn Lan hát rất hay." là gì?|hát rất hay|Bạn Lan|Lan|rất
+Trạng ngữ trong câu "Sáng nay, em đi học." là gì?|Sáng nay|em|đi học|em đi
+Từ nào là từ láy?|long lanh|xe đạp|bàn ghế|sách vở
+Từ nào là từ ghép?|quần áo|lung linh|xinh xắn|rì rào
+Dấu gạch ngang có thể dùng để làm gì?|Đánh dấu lời thoại|Kết thúc câu|Hỏi người khác|Bộc lộ cảm xúc
+Câu "Có chí thì nên" nói về điều gì?|Ý chí, nghị lực|Sự tiết kiệm|Lòng hiếu thảo|Tình bạn`;
+BANK["5:tv"]=`Cặp từ nào đồng nghĩa?|chăm chỉ - siêng năng|cao - thấp|đen - trắng|vui - buồn
+Cặp từ nào trái nghĩa?|đoàn kết - chia rẽ|to - lớn|xinh - đẹp|nhanh - mau
+Từ "chân" trong "chân núi" được dùng theo nghĩa nào?|Nghĩa chuyển|Nghĩa gốc|Từ trái nghĩa|Từ láy
+"Đường" trong "đường đi" và "đường ăn" là gì?|Từ đồng âm|Từ đồng nghĩa|Từ nhiều nghĩa|Từ trái nghĩa
+Cặp quan hệ từ chỉ nguyên nhân - kết quả là gì?|Vì ... nên ...|Tuy ... nhưng ...|Nếu ... thì ...|Không những ... mà còn ...
+Cặp quan hệ từ chỉ sự tương phản là gì?|Tuy ... nhưng ...|Vì ... nên ...|Nếu ... thì ...|Nhờ ... mà ...
+Đại từ trong câu "Tôi thích đọc sách." là gì?|Tôi|thích|đọc|sách
+Câu ghép là câu có đặc điểm gì?|Có từ hai cụm chủ - vị trở lên ghép lại|Chỉ có một từ|Không có vị ngữ|Luôn là câu hỏi
+Mở bài gián tiếp là gì?|Dẫn dắt chuyện khác rồi vào đề|Giới thiệu ngay đối tượng|Nêu cảm nghĩ cuối bài|Liệt kê chi tiết
+"Một cây làm chẳng nên non" khuyên điều gì?|Đoàn kết|Trồng nhiều cây|Leo núi|Tiết kiệm`;
+BANK["1:anh"]=`"Quả táo" tiếng Anh là gì?|apple|banana|orange|grape
+"Con mèo" tiếng Anh là gì?|cat|dog|fish|bird
+"Con chó" tiếng Anh là gì?|dog|cat|duck|pig
+What color is the sun in pictures?|yellow|black|purple|brown
+"Số 3" tiếng Anh là gì?|three|two|four|five
+"Mẹ" tiếng Anh là gì?|mother|father|sister|brother
+"Quyển sách" tiếng Anh là gì?|book|pen|bag|desk
+"Xin chào" tiếng Anh là gì?|Hello|Goodbye|Thank you|Sorry
+"Màu đỏ" tiếng Anh là gì?|red|blue|green|pink
+"Con cá" tiếng Anh là gì?|fish|frog|lion|bear`;
+BANK["2:anh"]=`"Ông" tiếng Anh là gì?|grandfather|grandmother|uncle|father
+"Trường học" tiếng Anh là gì?|school|house|park|zoo
+I ___ a student.|am|is|are|be
+This ___ my pen.|is|am|are|be
+"Cái ghế" tiếng Anh là gì?|chair|table|door|window
+How old are you?|I'm seven.|I'm fine.|I'm Lan.|I'm here.
+What is your name?|My name is Nam.|I am eight.|It is red.|Yes, I do.
+"Bánh mì" tiếng Anh là gì?|bread|rice|milk|egg
+"Con voi" tiếng Anh là gì?|elephant|tiger|monkey|giraffe
+"Cảm ơn" tiếng Anh là gì?|Thank you|Please|Sorry|Hello`;
+BANK["3:anh"]=`They ___ my friends.|are|is|am|be
+There ___ two books on the desk.|are|is|am|be
+"Thư viện" tiếng Anh là gì?|library|classroom|canteen|gym
+Do you like milk?|Yes, I do.|Yes, I am.|Yes, it is.|Yes, she does.
+What's this?|It's a ruler.|I'm ten.|She's my mum.|Yes, I can.
+I can ___ a bike.|ride|riding|rides|to ride
+"Thứ hai" tiếng Anh là gì?|Monday|Sunday|Tuesday|Friday
+Where is the cat?|It's under the table.|It's Monday.|It's a cat.|I like cats.
+"Phòng bếp" tiếng Anh là gì?|kitchen|bedroom|bathroom|garden
+She ___ long hair.|has|have|is|are`;
+BANK["4:anh"]=`He ___ football every Sunday.|plays|play|playing|is play
+What time is it?|It's seven o'clock.|It's Monday.|It's sunny.|It's my book.
+I ___ TV now.|am watching|watch|watches|watched
+"Bác sĩ" tiếng Anh là gì?|doctor|teacher|farmer|driver
+What's the weather like?|It's rainy.|It's five.|I like it.|It's a pen.
+___ you swim? - Yes, I can.|Can|Do|Are|Is
+I was at home ___.|yesterday|tomorrow|now|next week
+"Bơi lội" tiếng Anh là gì?|swimming|running|cooking|drawing
+There isn't ___ milk.|any|some|a|many
+My birthday is ___ May.|in|at|on|of`;
+BANK["5:anh"]=`Past tense of "go" is ___.|went|goed|gone|going
+I ___ to Da Nang last summer.|went|go|goes|will go
+She will ___ a doctor in the future.|be|is|being|was
+This bag is ___ than that one.|bigger|big|biggest|more big
+You ___ brush your teeth every day.|should|shouldn't|can't|mustn't
+How ___ do you go swimming? - Twice a week.|often|much|many|old
+"Bảo tàng" tiếng Anh là gì?|museum|cinema|market|station
+What did you do yesterday?|I played chess.|I play chess.|I will play chess.|I am playing.
+Why do you like English? - ___ it's useful.|Because|But|So|Or
+He has a headache. He should ___.|take a rest|play football|eat ice cream|stay up late`;
+BANK["1:dd"]=`Gặp thầy cô con nên làm gì?|Chào lễ phép|Chạy trốn|Quay đi|Hét to
+Được cho quà con nói gì?|Con cảm ơn|Không nói gì|Đưa đây|Tạm biệt
+Làm vỡ đồ con nên làm gì?|Nhận lỗi và xin lỗi|Giấu đi|Đổ cho bạn|Bỏ chạy
+Đồ chơi chơi xong nên làm gì?|Cất gọn gàng|Vứt khắp nhà|Ném đi|Để giữa lối đi
+Bạn bị ngã con nên làm gì?|Đỡ bạn dậy|Cười bạn|Bỏ đi|Đẩy thêm
+Trước khi đi học con nên làm gì?|Chào ông bà, bố mẹ|Đi luôn không nói|Khóc ăn vạ|Trốn đi
+Nhặt được của rơi con nên làm gì?|Trả lại người mất|Giữ làm của mình|Vứt đi|Đem bán
+Con nên giữ vệ sinh thế nào?|Tắm rửa sạch sẽ|Ít rửa tay|Để móng tay bẩn|Mặc đồ bẩn
+Giờ học con nên làm gì?|Chú ý nghe giảng|Nói chuyện riêng|Chạy quanh lớp|Ngủ gật
+Em bé đang ngủ con nên làm gì?|Đi nhẹ, nói khẽ|Bật nhạc to|Nhảy trên giường|Gọi em dậy`;
+BANK["2:dd"]=`Muốn mượn đồ của bạn con nên làm gì?|Hỏi xin phép|Tự lấy|Giật lấy|Lấy lúc bạn đi vắng
+Bảo quản đồ dùng cá nhân là gì?|Giữ gìn, để đúng chỗ|Vứt lung tung|Vẽ bẩn lên|Làm mất rồi mua mới
+Kính trọng thầy cô thể hiện ở việc nào?|Lắng nghe và vâng lời|Nói trống không|Làm việc riêng|Cãi lại
+Khi bạn gặp khó khăn con nên làm gì?|Giúp đỡ bạn|Trêu chọc|Làm ngơ|Kể xấu bạn
+Khi bị lạc con nên làm gì?|Nhờ chú công an, bảo vệ|Đi theo người lạ|Chạy ra đường lớn|Trốn vào góc tối
+Cảm xúc tức giận nên xử lý thế nào?|Hít thở sâu, bình tĩnh|Đánh bạn|Ném đồ|La hét
+Yêu quê hương là làm gì?|Giữ gìn cảnh đẹp nơi mình sống|Bẻ cây công viên|Xả rác|Vẽ bậy lên tường
+Người lạ cho kẹo con nên làm gì?|Từ chối|Nhận ngay|Đi theo họ|Ăn luôn
+Giờ nào việc nấy giúp con điều gì?|Sắp xếp thời gian hợp lí|Quên bài vở|Đi học muộn|Mệt hơn
+Nhận lỗi và sửa lỗi là người thế nào?|Trung thực, dũng cảm|Yếu đuối|Ngốc nghếch|Lười biếng`;
+BANK["3:dd"]=`Quốc kì Việt Nam có hình gì ở giữa?|Ngôi sao vàng năm cánh|Mặt trăng|Bông sen|Con rồng
+Khi chào cờ con phải làm gì?|Đứng nghiêm, hướng về lá cờ|Ngồi nói chuyện|Chạy nhảy|Ăn quà
+Quốc ca Việt Nam là bài nào?|Tiến quân ca|Đội ca|Trái đất này là của chúng em|Lớp chúng ta đoàn kết
+Giữ lời hứa là thế nào?|Làm đúng điều đã nói|Hứa cho vui|Hứa rồi quên|Đổ lỗi cho người khác
+Quan tâm hàng xóm là làm gì?|Chào hỏi, giúp việc vừa sức|Làm ồn lúc nghỉ trưa|Ném rác sang|Không bao giờ nói chuyện
+Ham học hỏi thể hiện ở việc nào?|Mạnh dạn hỏi điều chưa hiểu|Giấu dốt|Chép bài bạn|Bỏ qua bài khó
+Tích cực hoàn thành nhiệm vụ là gì?|Làm hết sức, đúng hạn|Làm cho xong|Đợi người khác làm|Bỏ dở
+Xử lí bất hòa với bạn nên làm gì?|Bình tĩnh nói chuyện, lắng nghe|Đánh nhau|Nghỉ chơi mãi|Nói xấu
+Đi xe đạp qua ngã tư con phải làm gì?|Tuân theo đèn tín hiệu|Phóng thật nhanh|Thả tay lái|Đi ngược chiều
+Tôn trọng thư từ của người khác là gì?|Không tự ý mở xem|Đọc lén|Xé đi|Kể cho mọi người`;
+BANK["4:dd"]=`Biết ơn người lao động là làm gì?|Quý trọng sản phẩm họ làm ra|Chê nghề vất vả|Làm bẩn đường vừa quét|Lãng phí thức ăn
+Tôn trọng tài sản người khác là gì?|Không tự ý lấy, làm hỏng|Mượn không trả|Vẽ lên đồ của bạn|Giấu đồ để trêu
+Yêu lao động thể hiện ở việc nào?|Tự giác làm việc nhà vừa sức|Nhờ bố mẹ làm hết|Trốn trực nhật|Chê việc nặng
+Bảo vệ của công là gì?|Không phá ghế đá, cây xanh|Khắc tên lên bàn|Bẻ cành hoa|Ngắt điện bừa bãi
+Thiết lập quan hệ bạn bè tốt bằng cách nào?|Chân thành, tôn trọng nhau|Nói dối bạn|Chỉ chơi khi cần nhờ|Ganh ghét
+Duy trì quan hệ bạn bè nên làm gì?|Quan tâm, giúp đỡ nhau|Lờ bạn đi|Cãi nhau luôn|Tiết lộ bí mật của bạn
+Quý trọng đồng tiền là làm gì?|Tiêu hợp lí, biết tiết kiệm|Mua mọi thứ thích|Vứt tiền lẻ|Vay để mua đồ chơi
+Trẻ em có quyền nào?|Được đi học|Lái ô tô|Đi bầu cử|Ký hợp đồng lao động
+Bổn phận của trẻ em là gì?|Lễ phép, chăm học|Muốn gì được nấy|Không làm việc nhà|Cãi người lớn
+Cảm thông giúp đỡ người khó khăn bằng cách nào?|Góp sách vở, quần áo|Chế giễu|Tránh xa|Chụp ảnh đăng mạng`;
+BANK["5:dd"]=`Người có công với đất nước ta nên thế nào?|Biết ơn, tưởng nhớ|Quên đi|Chê bai|Không quan tâm
+Ngày Thương binh - Liệt sĩ là ngày nào?|27/7|20/11|1/6|8/3
+Tôn trọng sự khác biệt là gì?|Không chê bai người khác mình|Bắt mọi người giống mình|Cô lập bạn mới|Trêu giọng địa phương
+Bảo vệ cái đúng, cái tốt là làm gì?|Ủng hộ việc làm đúng|Im lặng trước việc sai|Hùa theo đám đông|Bênh bạn thân dù sai
+Vượt qua khó khăn nghĩa là gì?|Kiên trì tìm cách giải quyết|Bỏ cuộc|Khóc rồi thôi|Đổ cho số phận
+Bảo vệ môi trường sống bằng cách nào?|Hạn chế đồ nhựa dùng một lần|Đốt rác|Đổ dầu xuống cống|Chặt cây
+Lập kế hoạch cá nhân giúp gì?|Chủ động thời gian, đạt mục tiêu|Làm việc tùy hứng|Quên việc|Mất thời gian chơi
+Phòng tránh bị xâm hại, con nên làm gì?|Nói không và báo người lớn tin cậy|Giữ bí mật|Đi một mình nơi vắng|Nhận quà người lạ
+Sử dụng tiền hợp lí là gì?|Mua thứ cần trước thứ muốn|Tiêu hết ngay|Mua theo bạn bè|Không bao giờ tiết kiệm
+Ngày Nhà giáo Việt Nam là ngày nào?|20/11|20/10|2/9|30/4`;
+BANK["4:sudia"]=`Thủ đô của Việt Nam là thành phố nào?|Hà Nội|Huế|Đà Nẵng|Cần Thơ
+Đỉnh núi cao nhất Việt Nam là đỉnh nào?|Phan Xi Păng|Bà Đen|Tam Đảo|Ngọc Linh
+Đền Hùng nằm ở tỉnh nào?|Phú Thọ|Nghệ An|Bắc Ninh|Ninh Bình
+Giỗ Tổ Hùng Vương là ngày nào âm lịch?|10/3|15/8|5/5|23/12
+Sông nào bồi đắp đồng bằng Bắc Bộ?|Sông Hồng|Sông Tiền|Sông Hương|Sông Đồng Nai
+Cà phê được trồng nhiều nhất ở vùng nào?|Tây Nguyên|Đồng bằng sông Hồng|Duyên hải miền Trung|Đồng bằng sông Cửu Long
+Vựa lúa lớn nhất nước ta là vùng nào?|Đồng bằng sông Cửu Long|Tây Nguyên|Trung du Bắc Bộ|Duyên hải miền Trung
+Cố đô Huế gắn với triều đại nào?|Nhà Nguyễn|Nhà Lý|Nhà Trần|Nhà Đinh
+Ai dời đô về Thăng Long năm 1010?|Lý Công Uẩn|Ngô Quyền|Trần Hưng Đạo|Lê Lợi
+Biển nằm ở phía đông nước ta là biển nào?|Biển Đông|Biển Đỏ|Biển Đen|Biển Chết`;
+BANK["5:sudia"]=`Bác Hồ đọc Tuyên ngôn Độc lập ngày nào?|2/9/1945|30/4/1975|7/5/1954|19/8/1945
+Chiến thắng Điện Biên Phủ diễn ra năm nào?|1954|1945|1975|1930
+Đất nước thống nhất, giải phóng miền Nam ngày nào?|30/4/1975|2/9/1945|7/5/1954|27/1/1973
+Ai chỉ huy trận Bạch Đằng năm 938?|Ngô Quyền|Lý Thường Kiệt|Quang Trung|Lê Hoàn
+Việt Nam nằm ở châu lục nào?|Châu Á|Châu Âu|Châu Phi|Châu Mỹ
+Châu lục rộng nhất là châu nào?|Châu Á|Châu Phi|Châu Âu|Châu Đại Dương
+Đại dương lớn nhất là đại dương nào?|Thái Bình Dương|Đại Tây Dương|Ấn Độ Dương|Bắc Băng Dương
+Quần đảo Hoàng Sa và Trường Sa thuộc nước nào?|Việt Nam|Lào|Campuchia|Thái Lan
+Nước nào sau đây giáp Việt Nam ở phía bắc?|Trung Quốc|Lào|Campuchia|Thái Lan
+Khí hậu nước ta là kiểu nào?|Nhiệt đới gió mùa|Ôn đới|Hàn đới|Hoang mạc`;
+
+/* ---- js/04h-bank-soc-6-9.js ---- */
+/* ================= xã hội và ngôn ngữ lớp 6-9 (câu hỏi|đúng|sai|sai|sai) ================= */
+BANK["6:van"]=`"Thánh Gióng" thuộc thể loại nào?|Truyền thuyết|Truyện ngụ ngôn|Truyện cười|Thơ lục bát
+"Thạch Sanh" thuộc thể loại nào?|Truyện cổ tích|Truyền thuyết|Kí|Thơ tự do
+Thể thơ lục bát có số chữ mỗi cặp câu là gì?|6 và 8|7 và 7|5 và 5|8 và 8
+Tác giả "Dế Mèn phiêu lưu kí" là ai?|Tô Hoài|Nguyễn Nhật Ánh|Nam Cao|Ngô Tất Tố
+Ẩn dụ là gì?|Gọi sự vật bằng tên sự vật khác có nét tương đồng|So sánh có từ "như"|Nói quá sự thật|Lặp lại một từ
+Người kể chuyện xưng "tôi" là ngôi thứ mấy?|Ngôi thứ nhất|Ngôi thứ hai|Ngôi thứ ba|Không có ngôi
+Cụm từ "những bông hoa đỏ" là cụm gì?|Cụm danh từ|Cụm động từ|Cụm tính từ|Câu ghép
+"Thuyền về có nhớ bến chăng" dùng biện pháp nào?|Ẩn dụ|Liệt kê|Nói giảm nói tránh|Đảo ngữ
+Văn bản kí thường ghi lại điều gì?|Người thật, việc thật|Chuyện thần tiên|Loài vật biết nói|Phép màu
+Bài học của truyện "Ếch ngồi đáy giếng" là gì?|Không nên chủ quan, kiêu ngạo|Phải tiết kiệm nước|Nên ở yên một chỗ|Không nên kết bạn`;
+BANK["7:van"]=`Tục ngữ là gì?|Câu nói ngắn gọn đúc kết kinh nghiệm|Bài thơ dài|Truyện kể dân gian|Lời bài hát
+"Tấc đất tấc vàng" đề cao điều gì?|Giá trị của đất|Giá vàng|Sự giàu sang|Nghề buôn
+Văn nghị luận cần có yếu tố nào?|Lí lẽ và bằng chứng|Cốt truyện|Vần điệu|Lời thoại
+Nói quá là biện pháp gì?|Phóng đại mức độ để nhấn mạnh|Nói tránh cho nhẹ|Gọi vật như người|Lặp cấu trúc
+Phó từ trong "đang học" là từ nào?|đang|học|đang học|không có
+"Tiếng gà trưa" là thơ của ai?|Xuân Quỳnh|Huy Cận|Tố Hữu|Trần Đăng Khoa
+Truyện khoa học viễn tưởng có đặc điểm gì?|Tưởng tượng dựa trên khoa học|Chỉ kể chuyện thật|Toàn thần tiên|Viết bằng thơ lục bát
+Dấu chấm lửng có thể dùng để làm gì?|Tỏ ý còn nhiều điều chưa liệt kê hết|Kết thúc câu hỏi|Mở đầu đoạn|Thay dấu hai chấm
+Mở rộng thành phần câu thường dùng gì?|Cụm từ|Dấu câu|Số đếm|Tên riêng
+Bốn câu thơ 5 chữ thuộc thể thơ nào?|Thơ năm chữ|Lục bát|Thất ngôn|Song thất lục bát`;
+BANK["8:van"]=`"Lão Hạc" là truyện ngắn của ai?|Nam Cao|Kim Lân|Thạch Lam|Nguyễn Tuân
+Đoạn trích "Tức nước vỡ bờ" trích từ tác phẩm nào?|Tắt đèn|Số đỏ|Bỉ vỏ|Chí Phèo
+"Hịch tướng sĩ" do ai viết?|Trần Quốc Tuấn|Lý Công Uẩn|Nguyễn Trãi|Lê Thánh Tông
+Bài "Qua Đèo Ngang" của ai?|Bà Huyện Thanh Quan|Hồ Xuân Hương|Đoàn Thị Điểm|Xuân Quỳnh
+Thơ thất ngôn bát cú Đường luật có mấy câu?|8|4|6|16
+Đoạn văn diễn dịch đặt câu chủ đề ở đâu?|Đầu đoạn|Cuối đoạn|Giữa đoạn|Không có
+Đoạn văn quy nạp đặt câu chủ đề ở đâu?|Cuối đoạn|Đầu đoạn|Ngoài đoạn|Ở tiêu đề
+Từ tượng thanh là từ nào?|róc rách|lom khom|đỏ rực|cao vút
+Từ tượng hình là từ nào?|lom khom|ầm ầm|tí tách|ríu rít
+Đảo ngữ là gì?|Đổi trật tự thông thường để nhấn mạnh|Bỏ chủ ngữ|Lặp từ|Hỏi mà không cần trả lời`;
+BANK["9:van"]=`"Truyện Kiều" là tác phẩm của ai?|Nguyễn Du|Nguyễn Trãi|Nguyễn Khuyến|Nguyễn Đình Chiểu
+"Truyện Kiều" viết bằng thể thơ nào?|Lục bát|Thất ngôn|Song thất lục bát|Tự do
+"Chuyện người con gái Nam Xương" của ai?|Nguyễn Dữ|Nguyễn Du|Ngô Gia văn phái|Phạm Đình Hổ
+"Đồng chí" là bài thơ của ai?|Chính Hữu|Phạm Tiến Duật|Huy Cận|Bằng Việt
+"Lặng lẽ Sa Pa" của tác giả nào?|Nguyễn Thành Long|Kim Lân|Lê Minh Khuê|Nguyễn Quang Sáng
+"Làng" là truyện ngắn của ai?|Kim Lân|Nam Cao|Tô Hoài|Nguyễn Khải
+"Chiếc lược ngà" nói về tình cảm gì?|Tình cha con|Tình bạn|Tình thầy trò|Tình yêu đôi lứa
+Truyện Nôm "Lục Vân Tiên" của ai?|Nguyễn Đình Chiểu|Nguyễn Du|Hồ Xuân Hương|Cao Bá Quát
+Lời dẫn trực tiếp được đặt trong dấu gì?|Dấu ngoặc kép|Dấu ngoặc đơn|Dấu gạch chéo|Dấu chấm phẩy
+Phương châm về lượng trong hội thoại yêu cầu gì?|Nói đủ, không thừa không thiếu|Nói thật|Nói lịch sự|Nói vòng vo`;
+BANK["6:anh"]=`She ___ to school by bike every day.|goes|go|going|is go
+We ___ English at the moment.|are studying|study|studies|studied
+There is ___ orange on the table.|an|a|some|any
+My house is ___ the bank and the park.|between|in|on|at
+He is ___ than his brother.|taller|tall|tallest|more tall
+___ is your favourite subject?|What|Who|Where|When
+I'd like some water. I'm ___.|thirsty|hungry|tired|cold
+You ___ be quiet in the library.|must|mustn't|needn't|don't
+I will ___ my grandparents next week.|visit|visited|visiting|visits
+"Hàng xóm" in English is ___.|neighbour|relative|classmate|stranger`;
+BANK["7:anh"]=`I enjoy ___ books.|reading|read|to reading|reads
+She ___ in Hanoi since 2020.|has lived|lives|lived|is living
+We ___ a film last night.|watched|watch|have watch|watching
+There isn't ___ sugar left.|much|many|a|few
+It's ___ 5 km from my house to school.|about|since|for|of
+You should ___ more vegetables.|eat|eating|to eat|ate
+The museum is ___ than the library.|more interesting|interestinger|most interesting|interest
+___ water do you drink a day?|How much|How many|How often|How long
+"Tình nguyện viên" in English is ___.|volunteer|visitor|villager|vendor
+Music and arts: I'm interested ___ painting.|in|on|at|of`;
+BANK["8:anh"]=`If it rains, we ___ at home.|will stay|stayed|would stay|stay yesterday
+I used to ___ marbles when I was small.|play|playing|played|plays
+While I ___ TV, the phone rang.|was watching|watched|am watching|watch
+She said she ___ tired.|was|is being|be|were being
+The book ___ by millions of people.|is read|reads|is reading|read by
+He asked me where I ___.|lived|live did|do live|living
+I'm looking forward to ___ you.|seeing|see|saw|seen
+They have been friends ___ ten years.|for|since|from|in
+"Ô nhiễm" in English is ___.|pollution|population|solution|protection
+You'd better ___ now.|leave|to leave|leaving|left`;
+BANK["9:anh"]=`I wish I ___ more free time.|had|have|will have|has
+The man ___ lives next door is a pilot.|who|which|whose|where
+This is the house ___ I was born.|where|which|who|whom
+If I were you, I ___ harder.|would study|will study|study|studied
+He suggested ___ camping.|going|to go|go|went
+The bridge ___ in 2010.|was built|built|has build|is building
+Although it was late, ___ kept working.|they|but they|so they|and they
+She is the girl ___ father is a doctor.|whose|who|which|that's
+I'm not used to ___ up early.|getting|get|got|gets
+"Di sản" in English is ___.|heritage|habitat|harvest|hardship`;
+BANK["6:sudia"]=`Nhà nước đầu tiên của người Việt là gì?|Văn Lang|Âu Lạc|Đại Việt|Vạn Xuân
+Nhà nước Âu Lạc do ai đứng đầu?|An Dương Vương|Hùng Vương|Lý Bí|Triệu Quang Phục
+Cuộc khởi nghĩa Hai Bà Trưng nổ ra năm nào?|Năm 40|Năm 248|Năm 542|Năm 938
+Kim tự tháp là công trình của nền văn minh nào?|Ai Cập|Hy Lạp|La Mã|Ấn Độ
+Công lịch lấy mốc đầu tiên là gì?|Năm chúa Giê-su được cho là ra đời|Năm lập nước La Mã|Năm phát minh chữ viết|Năm 1000
+Đường vĩ tuyến lớn nhất là đường nào?|Xích đạo|Chí tuyến Bắc|Vòng cực Bắc|Kinh tuyến gốc
+Kinh tuyến gốc đi qua đâu?|Grin-uých (London)|Hà Nội|Paris|New York
+Tầng khí quyển sát mặt đất là tầng nào?|Đối lưu|Bình lưu|Tầng cao khí quyển|Ngoại quyển
+Nội lực gây ra hiện tượng nào?|Động đất, núi lửa|Gió mài mòn|Sông bồi phù sa|Sóng vỗ bờ
+Trên bản đồ, hướng phía trên thường là hướng nào?|Bắc|Nam|Đông|Tây`;
+BANK["7:sudia"]=`Phong trào Văn hóa Phục hưng bắt đầu ở đâu?|I-ta-li-a|Anh|Nga|Ai Cập
+Ai phát hiện ra châu Mỹ năm 1492?|Cô-lôm-bô|Ma-gien-lăng|Ga-ma|Cúc
+Chiến thắng sông Như Nguyệt gắn với ai?|Lý Thường Kiệt|Trần Quốc Tuấn|Lê Lợi|Quang Trung
+Nhà Trần mấy lần đánh thắng quân Mông - Nguyên?|3 lần|1 lần|2 lần|4 lần
+Khởi nghĩa Lam Sơn do ai lãnh đạo?|Lê Lợi|Nguyễn Huệ|Hồ Quý Ly|Ngô Quyền
+Dãy núi ngăn châu Âu và châu Á là dãy nào?|U-ran|An-pơ|Hi-ma-lay-a|An-đét
+Hoang mạc lớn nhất châu Phi là gì?|Xa-ha-ra|Gô-bi|Na-míp|Ca-la-ha-ri
+Sông nào dài nhất châu Phi?|Sông Nin|Sông Công-gô|Sông A-ma-dôn|Sông Mê Công
+Rừng nhiệt đới A-ma-dôn ở châu nào?|Nam Mỹ|Châu Phi|Châu Á|Châu Âu
+Châu lục lạnh nhất là châu nào?|Châu Nam Cực|Châu Âu|Châu Á|Bắc Mỹ`;
+BANK["8:sudia"]=`Cách mạng tư sản Pháp nổ ra năm nào?|1789|1640|1776|1917
+Cách mạng công nghiệp bắt đầu ở nước nào?|Anh|Pháp|Đức|Mỹ
+Phong trào Tây Sơn do ai lãnh đạo?|Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ|Trịnh Kiểm|Nguyễn Ánh|Mạc Đăng Dung
+Vua Quang Trung đại phá quân Thanh năm nào?|1789|1771|1802|1858
+Thực dân Pháp nổ súng xâm lược nước ta năm nào?|1858|1884|1930|1802
+Chiến tranh thế giới thứ nhất diễn ra khi nào?|1914 - 1918|1939 - 1945|1904 - 1905|1950 - 1953
+Địa hình nước ta chủ yếu là gì?|Đồi núi|Đồng bằng|Cao nguyên đá vôi|Hoang mạc
+Mùa bão ở Biển Đông tác động nhiều nhất tới vùng nào?|Miền Trung|Tây Nguyên|Tây Bắc|Đông Nam Bộ
+Đất feralit phân bố chủ yếu ở đâu?|Vùng đồi núi thấp|Ven biển ngập mặn|Đồng bằng châu thổ|Đỉnh núi rất cao
+Gió mùa đông ở miền Bắc thổi theo hướng nào?|Đông bắc|Tây nam|Đông nam|Tây bắc`;
+BANK["9:sudia"]=`Đảng Cộng sản Việt Nam thành lập năm nào?|1930|1925|1941|1945
+Cách mạng tháng Tám thành công năm nào?|1945|1930|1954|1975
+Hiệp định Giơ-ne-vơ được kí năm nào?|1954|1973|1946|1968
+Hiệp định Pa-ri về Việt Nam được kí năm nào?|1973|1954|1968|1975
+Công cuộc Đổi mới bắt đầu từ năm nào?|1986|1975|1995|2000
+Việt Nam gia nhập ASEAN năm nào?|1995|1986|2007|1977
+Liên hợp quốc thành lập năm nào?|1945|1919|1954|1991
+Nước ta có bao nhiêu dân tộc anh em?|54|45|63|34
+Dân tộc đông nhất ở Việt Nam là gì?|Kinh|Tày|Thái|Mường
+Khai thác dầu khí thuộc nhóm ngành nào?|Công nghiệp|Nông nghiệp|Dịch vụ du lịch|Lâm nghiệp`;
+BANK["6:gdcd"]=`Tự hào về truyền thống gia đình là gì?|Giữ gìn và phát huy điều tốt đẹp|Khoe của|Coi thường nhà khác|Giấu nghề của bố mẹ
+Tôn trọng sự thật là gì?|Nói đúng điều đã xảy ra|Nói theo ý mình|Che giấu lỗi|Thêm bớt cho hay
+Tự lập là gì?|Tự làm lấy việc của mình|Luôn nhờ người khác|Không nghe ai|Sống một mình
+Công dân Việt Nam là người thế nào?|Có quốc tịch Việt Nam|Đang du lịch ở Việt Nam|Biết nói tiếng Việt|Thích món Việt
+Gặp hỏa hoạn nên gọi số nào?|114|113|115|111
+Cấp cứu y tế gọi số nào?|115|113|114|111
+Tổng đài bảo vệ trẻ em là số nào?|111|115|119|113
+Tiết kiệm là gì?|Sử dụng hợp lí, không lãng phí|Không mua gì cả|Giữ hết cho mình|Dùng đồ người khác
+Quyền trẻ em gồm nhóm nào?|Sống còn, bảo vệ, phát triển, tham gia|Bầu cử, ứng cử|Kinh doanh, nộp thuế|Lái xe, kết hôn
+Yêu thương con người là gì?|Quan tâm, giúp đỡ người khác|Chỉ lo cho mình|Thương hại để khoe|Giúp để được trả ơn`;
+BANK["7:gdcd"]=`Giữ chữ tín là gì?|Giữ lời hứa, đáng tin cậy|Hứa thật nhiều|Chỉ giữ lời với sếp|Nói rồi đổi
+Di sản văn hóa vật thể là gì?|Di tích, cổ vật|Dân ca|Lễ hội truyền miệng|Kinh nghiệm chữa bệnh
+Di sản văn hóa phi vật thể là gì?|Dân ca quan họ|Tượng đá cổ|Thành cổ|Trống đồng
+Khi căng thẳng nên làm gì?|Chia sẻ với người tin cậy, vận động|Thức khuya chơi game|Trút giận lên bạn|Giữ kín mãi
+Bạo lực học đường gồm hành vi nào?|Đánh, lăng mạ, cô lập bạn|Cùng học nhóm|Góp ý lịch sự|Thi đua học tập
+Quản lí tiền hiệu quả là gì?|Lập kế hoạch thu chi|Tiêu theo cảm hứng|Vay bạn để tiêu|Không ghi chép
+Tệ nạn xã hội nào sau đây cần tránh?|Cờ bạc, ma túy|Đá bóng|Đọc sách|Tình nguyện
+Tích cực, tự giác học tập là gì?|Chủ động học không cần nhắc|Học để đối phó|Đợi bố mẹ ép|Chép bài
+Cảm thông và chia sẻ là gì?|Đặt mình vào vị trí người khác|Thương hại mỉa mai|Dạy đời|Làm ngơ
+Quyền và nghĩa vụ trong gia đình: con cháu cần làm gì?|Kính trọng, chăm sóc ông bà cha mẹ|Đòi hỏi mọi thứ|Không giúp việc nhà|Tự quyết mọi việc`;
+BANK["8:gdcd"]=`Tôn trọng sự đa dạng của các dân tộc là gì?|Tôn trọng văn hóa dân tộc khác|Chê phong tục lạ|Chỉ dùng hàng ngoại|Ép mọi người giống nhau
+Lao động cần cù, sáng tạo là gì?|Chăm chỉ và tìm cách làm tốt hơn|Làm máy móc|Làm cho có|Chỉ nghĩ không làm
+Bảo vệ lẽ phải là gì?|Ủng hộ, bảo vệ điều đúng|Theo số đông dù sai|Im lặng cho yên|Bênh người thân
+Văn bản pháp luật cao nhất của nước ta là gì?|Hiến pháp|Nghị định|Thông tư|Nội quy
+Lập kế hoạch chi tiêu giúp gì?|Cân đối thu chi, đạt mục tiêu|Tiêu nhanh hơn|Không cần kiếm tiền|Tăng nợ
+Bảo vệ môi trường là trách nhiệm của ai?|Mọi người|Riêng công nhân vệ sinh|Chỉ Nhà nước|Chỉ người lớn
+Phòng chống bạo lực gia đình: nạn nhân có thể làm gì?|Tìm người hỗ trợ, báo cơ quan chức năng|Chịu đựng|Đánh trả nguy hiểm|Giấu kín
+Xác định mục tiêu cá nhân nên thế nào?|Cụ thể, có thời hạn, khả thi|Càng mơ hồ càng tốt|Theo bạn bè|Không cần kế hoạch
+Người lao động chưa thành niên có được làm việc độc hại không?|Không được|Được nếu lương cao|Được nếu thích|Được vào ban đêm
+Quyền khiếu nại dùng khi nào?|Khi quyết định hành chính xâm phạm quyền lợi của mình|Khi ghét hàng xóm|Khi thi điểm thấp do lười|Khi muốn khoe`;
+BANK["9:gdcd"]=`Sống có lí tưởng là gì?|Có mục tiêu cao đẹp và nỗ lực|Sống tùy hứng|Chỉ lo hưởng thụ|Làm theo người khác
+Khoan dung là gì?|Rộng lòng tha thứ khi người khác biết lỗi|Dung túng cái sai|Không quan tâm|Nhẫn nhục mọi điều
+Chí công vô tư là gì?|Công bằng, đặt lợi ích chung|Thiên vị người thân|Chỉ lo lợi riêng|Không làm gì
+Hòa bình là gì?|Không có chiến tranh, xung đột vũ trang|Không ai nói chuyện|Một nước mạnh nhất|Không buôn bán
+Tiêu dùng thông minh là gì?|Mua có cân nhắc nhu cầu và chất lượng|Mua theo quảng cáo|Mua hàng giả cho rẻ|Mua thật nhiều khi giảm giá
+Vi phạm quy định giao thông là vi phạm gì?|Vi phạm hành chính|Không vi phạm|Vi phạm kỉ luật lớp|Chỉ vi phạm đạo đức
+Người chịu trách nhiệm hình sự về mọi tội phạm từ đủ bao nhiêu tuổi?|16|12|14|21
+Tuổi được kết hôn của nữ theo luật là từ đủ bao nhiêu?|18|16|20|15
+Công dân đủ bao nhiêu tuổi được bầu cử?|18|16|21|20
+Quản lí thời gian hiệu quả bắt đầu bằng gì?|Xếp việc theo mức ưu tiên|Làm việc dễ mãi|Đợi sát hạn|Làm nhiều việc cùng lúc`;
+
+/* ---- js/04i-bank-soc-10-12.js ---- */
+/* ================= xã hội và ngôn ngữ lớp 10-12 (câu hỏi|đúng|sai|sai|sai) ================= */
+BANK["10:van"]=`Sử thi "Đăm Săn" là của dân tộc nào?|Ê-đê|Kinh|Tày|Khmer
+Sử thi "I-li-át" gắn với tác giả nào?|Hô-me-rơ|Sếch-xpia|Đỗ Phủ|Ta-go
+"Bình Ngô đại cáo" do ai soạn?|Nguyễn Trãi|Lê Lợi|Trần Quốc Tuấn|Ngô Thì Nhậm
+Thần thoại thường giải thích điều gì?|Nguồn gốc vũ trụ và con người|Chuyện buôn bán|Đời sống công sở|Luật lệ hiện đại
+Chèo là loại hình gì?|Sân khấu dân gian|Tranh vẽ|Truyện ngắn|Thể thơ
+Thơ Hai-cư là của nước nào?|Nhật Bản|Trung Quốc|Hàn Quốc|Ấn Độ
+"Chữ người tử tù" của ai?|Nguyễn Tuân|Thạch Lam|Nam Cao|Vũ Trọng Phụng
+Nhân vật Huấn Cao nổi bật ở tài gì?|Viết chữ đẹp|Đánh cờ|Vẽ tranh|Làm thơ Nôm
+Lỗi "liên kết" trong đoạn văn là gì?|Các câu rời rạc, không gắn ý|Sai chính tả một từ|Thiếu tiêu đề|Viết quá ngắn
+Nguyễn Trãi là tác giả tập thơ Nôm nào?|Quốc âm thi tập|Lục Vân Tiên|Nhật kí trong tù|Truyền kì mạn lục`;
+BANK["11:van"]=`"Chí Phèo" là tác phẩm của ai?|Nam Cao|Ngô Tất Tố|Nguyên Hồng|Vũ Trọng Phụng
+"Vội vàng" là bài thơ của ai?|Xuân Diệu|Hàn Mặc Tử|Huy Cận|Chế Lan Viên
+"Đây thôn Vĩ Dạ" của ai?|Hàn Mặc Tử|Xuân Diệu|Nguyễn Bính|Tế Hanh
+"Tràng giang" của tác giả nào?|Huy Cận|Lưu Trọng Lư|Thế Lữ|Quang Dũng
+"Hai đứa trẻ" là truyện của ai?|Thạch Lam|Nhất Linh|Khái Hưng|Kim Lân
+Kịch "Vũ Như Tô" của ai?|Nguyễn Huy Tưởng|Lưu Quang Vũ|Nguyễn Đình Thi|Học Phi
+Đoạn "Trao duyên" trích từ đâu?|Truyện Kiều|Chinh phụ ngâm|Cung oán ngâm khúc|Lục Vân Tiên
+Thơ Mới xuất hiện chủ yếu vào giai đoạn nào?|1932 - 1945|1900 - 1915|1954 - 1960|1975 - 1985
+Văn nghị luận xã hội bàn về điều gì?|Vấn đề, hiện tượng đời sống|Chỉ tác phẩm thơ|Công thức toán|Cách nấu ăn
+"Thương vợ" là bài thơ của ai?|Trần Tế Xương|Nguyễn Khuyến|Cao Bá Quát|Tản Đà`;
+BANK["12:van"]=`"Tây Tiến" là bài thơ của ai?|Quang Dũng|Chính Hữu|Hoàng Cầm|Nguyễn Đình Thi
+"Việt Bắc" là bài thơ của ai?|Tố Hữu|Chế Lan Viên|Huy Cận|Xuân Quỳnh
+"Sóng" là bài thơ của ai?|Xuân Quỳnh|Anh Thơ|Lâm Thị Mỹ Dạ|Đoàn Thị Lam Luyến
+"Đất Nước" trích trường ca "Mặt đường khát vọng" của ai?|Nguyễn Khoa Điềm|Thanh Thảo|Hữu Thỉnh|Nguyễn Duy
+"Người lái đò sông Đà" của ai?|Nguyễn Tuân|Hoàng Phủ Ngọc Tường|Tô Hoài|Nguyên Ngọc
+"Vợ chồng A Phủ" của ai?|Tô Hoài|Kim Lân|Nguyễn Trung Thành|Nguyễn Thi
+"Vợ nhặt" lấy bối cảnh nào?|Nạn đói năm 1945|Kháng chiến chống Mỹ|Thời Đổi mới|Thời phong kiến xa xưa
+"Rừng xà nu" của tác giả nào?|Nguyễn Trung Thành|Nguyễn Minh Châu|Anh Đức|Sơn Nam
+"Chiếc thuyền ngoài xa" của ai?|Nguyễn Minh Châu|Ma Văn Kháng|Nguyễn Khải|Lê Lựu
+Kịch "Hồn Trương Ba, da hàng thịt" của ai?|Lưu Quang Vũ|Nguyễn Huy Tưởng|Xuân Trình|Đoàn Phú Tứ`;
+BANK["10:anh"]=`My mother ___ dinner when I got home.|was cooking|cooks|has cooked|is cooking
+This is the best film I ___.|have ever seen|ever see|saw ever|am seeing
+We are going to ___ money for charity.|raise|rise|arise|lift
+The more you practise, ___ you become.|the better|better|the best|the more good
+She told me ___ late.|not to be|to not being|don't be|not be
+The house ___ now.|is being painted|is painting|paints|has painting
+He apologised for ___ the window.|breaking|break|to break|broke
+I've got used to ___ by bus.|travelling|travel|travelled|travels
+"Bình đẳng giới" in English is ___.|gender equality|gender identity|general quality|human rights
+Unless you hurry, you ___ the bus.|will miss|would miss|missed|miss not`;
+BANK["11:anh"]=`___ finished his work, he went home.|Having|Have|Had|To have
+It was Tom ___ helped me.|who|which|whom|whose
+She admitted ___ the money.|taking|to take|take|took
+The boy ___ over there is my cousin.|standing|stands|stood|is standing
+I regret ___ you that the flight is cancelled.|to inform|informing|inform|informed
+He made me ___ for an hour.|wait|to wait|waiting|waited
+If you had called, I ___.|would have come|will come|would come|came
+"Đô thị hóa" in English is ___.|urbanisation|globalisation|modernisation|industry
+You must ___ your decision by Friday.|make|do|take up|give
+The number of students ___ increasing.|is|are|were|have`;
+BANK["12:anh"]=`By the time we arrived, the train ___.|had left|has left|leaves|was leave
+If she had studied, she ___ the exam now.|wouldn't be worrying about|won't worry|didn't worry|hasn't worried
+Not only ___ sing, but she also dances.|does she|she does|she|is she
+I'd rather you ___ here.|didn't smoke|don't smoke|not smoke|won't smoke
+It's high time we ___ home.|went|go|will go|have gone
+He is said ___ abroad for years.|to have lived|to living|that he lived|living
+Hardly had I sat down ___ the phone rang.|when|than|then|while
+The plan was called ___ because of rain.|off|up|in|on
+"Trí tuệ nhân tạo" in English is ___.|artificial intelligence|natural language|virtual reality|digital literacy
+We need to cut ___ on plastic.|down|up|off with|out of`;
+BANK["10:su"]=`Sử học là khoa học nghiên cứu về gì?|Quá khứ của loài người|Các hành tinh|Cơ thể người|Khí hậu tương lai
+Nguồn sử liệu trực tiếp nhất thường là gì?|Hiện vật, tư liệu gốc|Phim hư cấu|Lời đồn|Truyện tranh
+Văn minh Ấn Độ cổ đại sinh ra tôn giáo nào?|Phật giáo|Hồi giáo|Thiên Chúa giáo|Đạo giáo
+Bốn phát minh lớn thời cổ - trung đại Trung Quốc gồm cái nào?|Giấy, in, la bàn, thuốc súng|Điện, radio|Bánh xe, chữ La-tinh|Máy hơi nước
+Cách mạng công nghiệp lần thứ nhất gắn với phát minh nào?|Máy hơi nước|Máy tính|Internet|Điện hạt nhân
+Cách mạng công nghiệp lần thứ tư nổi bật bởi gì?|Trí tuệ nhân tạo, internet vạn vật|Máy kéo sợi|Đầu máy xe lửa|Đèn sợi đốt
+ASEAN thành lập năm nào?|1967|1945|1976|1995
+Văn minh Văn Lang - Âu Lạc còn gọi là văn minh gì?|Văn minh sông Hồng|Văn minh Óc Eo|Văn minh Chăm-pa|Văn minh sông Nin
+Vương quốc Phù Nam gắn với văn hóa khảo cổ nào?|Óc Eo|Đông Sơn|Sa Huỳnh|Hòa Bình
+Văn Miếu - Quốc Tử Giám được coi là gì?|Trường đại học đầu tiên của nước ta|Cung điện nhà Nguyễn|Thành quân sự|Chợ cổ`;
+BANK["11:su"]=`Cách mạng tháng Mười Nga thành công năm nào?|1917|1905|1922|1945
+Liên Xô được thành lập năm nào?|1922|1917|1945|1991
+Liên Xô tan rã năm nào?|1991|1975|1985|2001
+Cuộc Duy tân Minh Trị diễn ra ở nước nào?|Nhật Bản|Trung Quốc|Xiêm|Triều Tiên
+Nước Đông Nam Á nào giữ được độc lập tương đối thời thực dân?|Xiêm (Thái Lan)|Việt Nam|Mi-an-ma|In-đô-nê-xi-a
+Cải cách của Hồ Quý Ly diễn ra cuối thế kỉ nào?|Thế kỉ XIV|Thế kỉ X|Thế kỉ XVII|Thế kỉ XIX
+Ai tiến hành cải cách lớn thời Lê sơ ở thế kỉ XV?|Lê Thánh Tông|Lê Lợi|Lê Chiêu Thống|Lê Đại Hành
+Minh Mạng nổi bật với cải cách nào?|Cải cách hành chính, chia tỉnh|Phát hành tiền giấy|Mở cửa thông thương|Bỏ thi cử
+Rạch Gầm - Xoài Mút là chiến thắng trước quân nào?|Quân Xiêm|Quân Thanh|Quân Minh|Quân Tống
+Trận Bạch Đằng 1288 đánh bại quân nào?|Quân Nguyên|Quân Nam Hán|Quân Tống|Quân Minh`;
+BANK["12:su"]=`Trật tự thế giới sau 1945 thường gọi là gì?|Trật tự hai cực I-an-ta|Trật tự Véc-xai|Trật tự đa cực hiện nay|Trật tự Viên
+Chiến tranh lạnh kết thúc được tuyên bố năm nào?|1989|1975|1962|2001
+Cộng đồng ASEAN chính thức hình thành năm nào?|2015|1967|1995|2007
+Chiến dịch Điện Biên Phủ do ai làm Tư lệnh?|Võ Nguyên Giáp|Văn Tiến Dũng|Nguyễn Chí Thanh|Hoàng Văn Thái
+Phong trào Đồng khởi tiêu biểu ở đâu năm 1960?|Bến Tre|Huế|Đà Lạt|Lạng Sơn
+Tổng tiến công và nổi dậy Tết Mậu Thân năm nào?|1968|1972|1975|1965
+Chiến dịch giải phóng Sài Gòn mang tên gì?|Chiến dịch Hồ Chí Minh|Chiến dịch Biên giới|Chiến dịch Việt Bắc|Chiến dịch Tây Nguyên
+Đại hội nào đề ra đường lối Đổi mới?|Đại hội VI|Đại hội IV|Đại hội VIII|Đại hội III
+Việt Nam gia nhập WTO năm nào?|2007|1995|2000|2015
+Hồ Chí Minh ra đi tìm đường cứu nước năm nào?|1911|1920|1930|1905`;
+BANK["10:dia"]=`Hiện tượng ngày đêm luân phiên do đâu?|Trái Đất tự quay|Trái Đất quay quanh Mặt Trời|Mặt Trăng che|Mây che
+Các mùa trong năm sinh ra chủ yếu do đâu?|Trục nghiêng khi quay quanh Mặt Trời|Khoảng cách tới Mặt Trăng|Tự quay nhanh chậm|Thủy triều
+Thạch quyển gồm gì?|Vỏ Trái Đất và phần trên cùng của manti|Chỉ đại dương|Chỉ khí quyển|Nhân Trái Đất
+Thủy triều chủ yếu do đâu?|Lực hút của Mặt Trăng và Mặt Trời|Gió|Động đất|Mưa
+Nhiệt độ không khí thay đổi thế nào khi lên cao ở tầng đối lưu?|Giảm dần|Tăng dần|Không đổi|Tăng rồi bằng 0
+Phong hóa lí học làm đá thế nào?|Vỡ vụn, không đổi thành phần|Đổi thành phần hóa học|Nóng chảy|Biến thành khí
+Tỉ suất gia tăng dân số tự nhiên bằng gì?|Tỉ suất sinh trừ tỉ suất tử|Nhập cư trừ xuất cư|Tổng dân chia diện tích|Sinh cộng tử
+Mật độ dân số tính bằng đơn vị nào?|người/km²|người/năm|km²/người|phần nghìn
+Ngành nào thuộc khu vực dịch vụ?|Du lịch|Trồng lúa|Khai thác than|Chăn nuôi
+GPS là hệ thống dùng để làm gì?|Định vị vị trí|Đo nhiệt độ|Dự báo giá|Lọc nước`;
+BANK["11:dia"]=`Toàn cầu hóa kinh tế biểu hiện ở điểm nào?|Thương mại quốc tế phát triển mạnh|Các nước đóng cửa|Cấm đầu tư|Bỏ tiền tệ
+Trụ sở chính của Liên minh châu Âu đặt ở đâu?|Brúc-xen|Luân Đôn|Rô-ma|Mát-xcơ-va
+Đồng tiền chung châu Âu là gì?|Euro|Bảng Anh|Đô la|Yên
+Khu vực Tây Nam Á giàu tài nguyên nào nhất?|Dầu mỏ|Than đá|Rừng|Băng tuyết
+Quốc gia có diện tích lớn nhất thế giới là nước nào?|Liên bang Nga|Ca-na-đa|Trung Quốc|Hoa Kỳ
+Thủ đô của Nhật Bản là gì?|Tô-ky-ô|Ô-xa-ca|Ky-ô-tô|Xơ-un
+Thủ đô của Ô-xtrây-li-a là gì?|Can-be-ra|Xít-ni|Men-bơn|Pớt
+Sông nào chảy qua nhiều nước Đông Nam Á lục địa?|Mê Công|Hoàng Hà|Dương Tử|Hằng
+Nhật Bản gặp khó khăn lớn nào về dân số?|Già hóa dân số|Tăng quá nhanh|Thiếu người già|Đa số mù chữ
+Nước nào đông dân trong nhóm Đông Nam Á nhất?|In-đô-nê-xi-a|Phi-líp-pin|Việt Nam|Thái Lan`;
+BANK["12:dia"]=`Lãnh thổ Việt Nam gồm những bộ phận nào?|Vùng đất, vùng biển, vùng trời|Chỉ đất liền|Đất liền và sông|Chỉ biển đảo
+Đường bờ biển nước ta dài khoảng bao nhiêu?|3260 km|1000 km|5000 km|2000 km
+Vùng biển chủ quyền kinh tế rộng tới bao nhiêu hải lí từ đường cơ sở?|200|12|24|350
+Gió mùa mùa hạ mang mưa cho cả nước thổi chủ yếu hướng nào?|Tây nam|Đông bắc|Tây bắc|Chính bắc
+Ranh giới khí hậu tự nhiên Bắc - Nam là dãy nào?|Bạch Mã|Hoàng Liên Sơn|Con Voi|Tam Đảo
+Vùng nào có mùa đông lạnh rõ nhất?|Trung du và miền núi phía Bắc|Đông Nam Bộ|Tây Nguyên|Đồng bằng sông Cửu Long
+Thế mạnh nổi bật của Tây Nguyên là gì?|Cây công nghiệp lâu năm|Đánh bắt hải sản|Khai thác than|Trồng lúa mì
+Vùng than lớn nhất nước ta ở đâu?|Quảng Ninh|Cà Mau|Bình Dương|Kon Tum
+Trung tâm kinh tế lớn nhất phía Nam là đâu?|TP. Hồ Chí Minh|Đà Lạt|Huế|Vinh
+Vấn đề lớn ở Đồng bằng sông Cửu Long mùa khô là gì?|Xâm nhập mặn|Bão tuyết|Núi lửa|Sương muối`;
+BANK["10:ktpl"]=`Hoạt động nào là sản xuất?|Làm ra hàng hóa, dịch vụ|Ăn cơm|Xem phim|Ngủ nghỉ
+Chủ thể tiêu dùng là ai?|Người mua để sử dụng|Người in tiền|Người làm luật|Chỉ doanh nghiệp
+Thị trường là nơi diễn ra gì?|Trao đổi, mua bán|Chỉ sản xuất|Xét xử|Bầu cử
+Ngân sách nhà nước là gì?|Toàn bộ khoản thu chi của Nhà nước trong thời gian nhất định|Tiền tiết kiệm của dân|Vốn một công ty|Quỹ lớp
+Thuế là gì?|Khoản nộp bắt buộc cho ngân sách|Tiền quyên góp tự nguyện|Tiền lãi ngân hàng|Tiền thưởng
+Tín dụng là quan hệ gì?|Vay và cho vay có hoàn trả|Tặng cho|Mua đứt bán đoạn|Trao đổi quà
+Pháp luật có đặc điểm nào?|Tính bắt buộc chung|Chỉ áp dụng cho người nghèo|Tự nguyện tuân theo|Thay đổi theo từng người
+Cơ quan lập pháp của nước ta là gì?|Quốc hội|Chính phủ|Tòa án|Viện kiểm sát
+Cơ quan hành chính cao nhất là gì?|Chính phủ|Quốc hội|Mặt trận Tổ quốc|Tòa án tối cao
+Cơ quan thực hiện quyền tư pháp là gì?|Tòa án|Chính phủ|Ủy ban nhân dân|Đoàn Thanh niên`;
+BANK["11:ktpl"]=`Cạnh tranh là gì?|Sự ganh đua giữa các chủ thể kinh tế|Sự hợp tác hoàn toàn|Việc Nhà nước định giá|Trao đổi không dùng tiền
+Cung là gì?|Lượng hàng người bán sẵn sàng bán ở mỗi mức giá|Lượng người muốn mua|Số tiền trong dân|Lượng hàng đã hỏng
+Khi cung lớn hơn cầu, giá thường thế nào?|Giảm|Tăng|Không bao giờ đổi|Tăng gấp đôi
+Lạm phát là gì?|Mức giá chung tăng liên tục|Giá một món giảm|Lương tăng|Xuất khẩu tăng
+Thất nghiệp là gì?|Muốn làm việc nhưng không tìm được việc|Đang đi học nên chưa làm|Đã nghỉ hưu|Không muốn làm
+Đạo đức kinh doanh thể hiện ở đâu?|Trung thực, giữ chữ tín|Bán hàng giả|Trốn thuế|Quảng cáo sai sự thật
+Công dân bình đẳng trước pháp luật nghĩa là gì?|Mọi người được đối xử như nhau theo luật|Ai cũng giàu như nhau|Không ai phải chịu trách nhiệm|Người có chức được miễn
+Quyền bất khả xâm phạm về chỗ ở nghĩa là gì?|Không ai tự ý vào nhà người khác trái luật|Nhà không được sửa|Không được mời khách|Được vào mọi nhà
+Quyền tự do ngôn luận phải thế nào?|Đúng pháp luật|Nói gì cũng được|Được vu khống|Được tung tin giả
+Bí mật thư tín được pháp luật thế nào?|Bảo đảm an toàn|Ai cũng được đọc|Không quy định|Chỉ bảo vệ thư giấy của sếp`;
+BANK["12:ktpl"]=`GDP là gì?|Tổng giá trị hàng hóa, dịch vụ cuối cùng trong lãnh thổ một năm|Tổng tiền tiết kiệm|Số dân|Nợ công
+Hội nhập kinh tế quốc tế là gì?|Gắn kết kinh tế với thế giới|Đóng cửa biên giới|Chỉ dùng hàng nội|Cấm xuất khẩu
+Bảo hiểm có vai trò gì?|Chia sẻ rủi ro|Làm tăng rủi ro|Thay thuế|Cho vay nặng lãi
+An sinh xã hội nhằm mục đích gì?|Bảo vệ, hỗ trợ người dân khi khó khăn|Tăng giá hàng|Giảm việc làm|Phân biệt đối xử
+Lập kế hoạch kinh doanh giúp gì?|Định hướng mục tiêu, lường rủi ro|Chắc chắn không lỗ|Không cần vốn|Khỏi nộp thuế
+Trách nhiệm xã hội của doanh nghiệp gồm gì?|Bảo vệ môi trường, người lao động|Chỉ kiếm lãi|Xả thải tự do|Giấu thông tin
+Quyền sở hữu gồm những quyền nào?|Chiếm hữu, sử dụng, định đoạt|Chỉ sử dụng|Mượn và trả|Bầu cử, ứng cử
+Người học tập có quyền gì?|Học không hạn chế, học suốt đời|Chỉ học đến lớp 9|Chỉ người giàu được học|Không được chọn ngành
+Luật quốc tế điều chỉnh quan hệ chủ yếu giữa ai?|Các quốc gia|Hai người hàng xóm|Học sinh trong lớp|Nội bộ một công ty
+Nguyên tắc của WTO gồm điều nào?|Không phân biệt đối xử|Ưu tiên tuyệt đối nước lớn|Cấm đàm phán|Tăng rào cản`;
+
 /* ---- js/04e-math-6-12.js ---- */
 /* ================= Toán 6-12 trắc nghiệm, số sinh ngẫu nhiên =================
    Mỗi hàm trả về {q: đề, a: đáp án số hoặc chuỗi, w: các đáp án nhiễu, h: gợi ý} */
@@ -1507,13 +1998,29 @@ const NAT={};
 [6,7,8,9].forEach(g=>NAT[g]=[mathT(g),bankT(g,"khtn","Khoa học tự nhiên","🔬")]);
 [10,11,12].forEach(g=>NAT[g]=[mathT(g),bankT(g,"ly","Vật lí","🧲"),bankT(g,"hoa","Hóa học","⚗️"),bankT(g,"sinh","Sinh học","🧬")]);
 
+/* ---- mục "Trắc nghiệm xã hội": Văn, Anh, Đạo đức/GDCD, Sử, Địa ---- */
+function fromSoc(key){
+  const q=fromBank(key),text=q.speak;
+  if(/:anh$/.test(key)&&!/[à-ỹđ]/i.test(q.stage.replace(/<[^>]+>/g,"")))return Object.assign(q,{lang:"en",speak:text.replace(/_+/g," blank ")});
+  return q;
+}
+const socT=(g,id,name,icon)=>natT(id,name,icon,()=>fromSoc(`${g}:${id}`));
+const SOC={};
+for(let g=1;g<=12;g++){
+  const eng=socT(g,"anh","Tiếng Anh","🔤");
+  if(g<=5)SOC[g]=[socT(g,"tv","Tiếng Việt","📖"),eng,...(g>=4?[socT(g,"sudia","Lịch sử và Địa lí","🗺️")]:[]),socT(g,"dd","Đạo đức","💛")];
+  else if(g<=9)SOC[g]=[socT(g,"van","Ngữ văn","📖"),eng,socT(g,"sudia","Lịch sử và Địa lí","🗺️"),socT(g,"gdcd","Giáo dục công dân","⚖️")];
+  else SOC[g]=[socT(g,"van","Ngữ văn","📖"),eng,socT(g,"su","Lịch sử","🏛️"),socT(g,"dia","Địa lí","🌏"),socT(g,"ktpl","Kinh tế và Pháp luật","⚖️")];
+}
+
 /* ---- js/05-session-flow.js ---- */
 /* ================= session flow ================= */
 let sess=null,cur=null,locked=false;
 /* hai "bộ sách" dùng chung màn chọn lớp và luồng chơi */
 const BOOKS={
  sgk:{state:()=>st.sgk,topics:SGK,title:"Toán lớp 1–12",sub:"Chọn lớp, rồi chọn chủ đề muốn ôn."},
- nat:{state:()=>st.nat,topics:NAT,title:"Trắc nghiệm tự nhiên",sub:"Toán và khoa học lớp 1–12. Chọn lớp, rồi chọn môn."}};
+ nat:{state:()=>st.nat,topics:NAT,title:"Trắc nghiệm tự nhiên",sub:"Toán và khoa học lớp 1–12. Chọn lớp, rồi chọn môn."},
+ soc:{state:()=>st.soc,topics:SOC,title:"Trắc nghiệm xã hội",sub:"Văn, Anh, Đạo đức, Sử, Địa lớp 1–12. Chọn lớp, rồi chọn môn."}};
 let book="sgk";
 function show(id){document.body.className=document.body.className.replace(/\bsc-\S+/g,"").trim()+" sc-"+id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
 const dark=()=>{try{return matchMedia("(prefers-color-scheme:dark)").matches}catch(e){return false}};
@@ -1522,7 +2029,7 @@ function startSession(subject){
   sess={subject,total:subject==="math"?15:10,i:0,stars:0,combo:0,order:[],mascot:pick(MASCOTS)};
   if(!dark())document.body.style.background=pick(BGS);
   show("game");$("starC").textContent="0 ⭐";
-  say(subject==="eng"?"Let's learn English!":subject==="nat"?"Mình cùng làm trắc nghiệm nào!":"Mình cùng học toán nào!",subject==="eng"?"en":"vi");setTimeout(next,1300);
+  say(subject==="eng"?"Let's learn English!":subject==="nat"||subject==="soc"?"Mình cùng làm trắc nghiệm nào!":"Mình cùng học toán nào!",subject==="eng"?"en":"vi");setTimeout(next,1300);
 }
 function nextMathType(){const types=MODES[st.mode].types;if(!sess.order.length)sess.order=shuffle(types);let t=sess.order.pop();if(t===sess.last&&sess.order.length)t=sess.order.pop();sess.last=t;return t}
 function next(){
@@ -1530,7 +2037,7 @@ function next(){
   locked=false;let q;
   if(sess.subject==="math"){const type=nextMathType();const lv=T(st.mode,type).lv[type];q=GEN[type](lv,st.mode);q.type=type;q.label=`${MODES[st.mode].name} · ${TYPES[type]} · Cấp ${lv}`;q.lang="vi"}
   else if(BOOKS[sess.subject]){const {state:s,topics}=BOOKS[sess.subject];const g=s().grade;const sel=s().sel[g]||topics[g].map(t=>t.id);const pool=topics[g].filter(t=>sel.includes(t.id));const tp=pool.length>1&&sess.lastT?pick(pool.filter(t=>t.id!==sess.lastT)):pick(pool.length?pool:topics[g]);sess.lastT=tp.id;
-    q=tp.gen();q.type=tp.id;q.sgkKey=`${g}:${tp.id}`;q.label=`Lớp ${g} · ${tp.name}`;q.lang="vi"}
+    q=tp.gen();q.type=tp.id;q.sgkKey=`${g}:${tp.id}`;q.label=`Lớp ${g} · ${tp.name}`;q.lang=q.lang||"vi"}
   else{const units=UNITS.filter(u=>st.eng.units.includes(u.n));let u=pick(units.length?units:UNITS);q=engQ(u);q.unit=u.n;q.label=`Unit ${u.n} · ${u.name}`;q.lang="en"}
   q.tried=false;q.hinted=false;cur=q;
   $("prog").style.width=(sess.i/sess.total*100)+"%";
@@ -1605,17 +2112,17 @@ musicUI();
 
 /* ---- js/07-usage-timer.js ---- */
 /* ================= đồng hồ thời gian sử dụng + nhắc nghỉ mỗi 30 phút ================= */
-const REST_SEC=30*60;
+const REST_SEC=30*60,BREAK_SEC=10*60;   // nghỉ đủ lâu thì tính lại từ đầu
 let lastAct=Date.now(),restOpen=false;
 ["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
 function ymd(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function useInit(){if(!st.use)st.use={days:{},acc:0};const keys=Object.keys(st.use.days).sort();while(keys.length>14)delete st.use.days[keys.shift()]}
 function fmtT(sec){const m=Math.floor(sec/60),s=sec%60;return m>=60?`${Math.floor(m/60)}g${String(m%60).padStart(2,"0")}`:`${m}:${String(s).padStart(2,"0")}`}
 function useTick(){try{useInit();const now=Date.now(),idle=(now-lastAct)/1000;
-  if(!document.hidden&&idle<90&&!restOpen){const k=ymd();st.use.days[k]=(st.use.days[k]||0)+1;st.use.acc=(st.use.acc||0)+1;
+  if(st.use.acc&&now-(st.use.at||0)>BREAK_SEC*1000){st.use.acc=0;save()}
+  if(!document.hidden&&idle<90&&!restOpen){const k=ymd();st.use.days[k]=(st.use.days[k]||0)+1;st.use.acc=(st.use.acc||0)+1;st.use.at=now;
     if(st.use.acc>=REST_SEC)showRest();if(st.use.days[k]%10===0)save()}
-  else if(idle>600&&st.use.acc){st.use.acc=0;save()}
-  $("usePill").textContent="⏱ "+fmtT(st.use.days[ymd()]||0)}catch(e){}}
+  $("usePill").textContent="⏱ "+fmtT(st.use.acc||0)+" / "+REST_SEC/60+"′"}catch(e){}}
 function showRest(){restOpen=true;$("restOv").classList.add("on");try{musicDuck(true)}catch(e){}say("Con đã học ba mươi phút rồi. Con nghỉ mắt một chút nhé!")}
 function closeRest(){restOpen=false;st.use.acc=0;save();$("restOv").classList.remove("on");try{musicDuck(false)}catch(e){}}
 $("restGo").onclick=()=>{closeRest();goHome()};
@@ -1809,6 +2316,7 @@ function renderParent(){
   const er=UNITS.filter(u=>st.eng.stats[u.n]).map(u=>{const [c,n]=st.eng.stats[u.n];return`<div class="row"><span>${u.icon} Unit ${u.n} · ${u.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
   for(let g=1;g<=12;g++){const rows=SGK[g].filter(t=>st.sgk.stats[g+":"+t.id]).map(t=>{const [c,n]=st.sgk.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Toán lớp ${g}</div>`+rows}
   for(const g in NAT){const rows=NAT[g].filter(t=>st.nat.stats[g+":"+t.id]).map(t=>{const [c,n]=st.nat.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Trắc nghiệm lớp ${g}</div>`+rows}
+  for(const g in SOC){const rows=SOC[g].filter(t=>st.soc.stats[g+":"+t.id]).map(t=>{const [c,n]=st.soc.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Xã hội lớp ${g}</div>`+rows}
   h+=`<div class="mh">Tiếng Anh</div>`+(er||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`);
   useInit();const ud=Object.entries(st.use.days).sort().slice(-7).reverse();
   h+=`<div class="mh">Thời gian sử dụng</div><div class="row"><span>Hôm nay</span><b>${Math.round((st.use.days[ymd()]||0)/60)} phút</b></div>`+ud.filter(([k])=>k!==ymd()).map(([k,v])=>`<div class="row"><span style="color:var(--muted)">${k.slice(8)}/${k.slice(5,7)}</span><b>${Math.round(v/60)} phút</b></div>`).join("")+`<div class="row"><span style="color:var(--muted)">Nhắc nghỉ mỗi 30 phút học liên tục</span></div>`;
@@ -1816,7 +2324,7 @@ function renderParent(){
   $("pStats").innerHTML=h;$("resetBtn").textContent="Xoá tiến độ";$("resetBtn").dataset.arm="";show("parent");
 }
 
-$("sgkBtn").onclick=()=>{book="sgk";renderSgk()};$("natBtn").onclick=()=>{book="nat";renderSgk()};$("sgkBack").onclick=goHome;$("allTopics").onclick=()=>{const s=BOOKS[book].state();delete s.sel[s.grade];save();renderSgk()};
+$("sgkBtn").onclick=()=>{book="sgk";renderSgk()};$("natBtn").onclick=()=>{book="nat";renderSgk()};$("socBtn").onclick=()=>{book="soc";renderSgk()};$("sgkBack").onclick=goHome;$("allTopics").onclick=()=>{const s=BOOKS[book].state();delete s.sel[s.grade];save();renderSgk()};
 $("sgkStart").onclick=()=>{const s=BOOKS[book].state(),g=s.grade;if(s.sel[g]&&!s.sel[g].length)delete s.sel[g];startSession(book)};
 $("mathBtn").onclick=()=>{renderModes();show("preMath")};$("preBack").onclick=goHome;
 $("engBtn").onclick=()=>{renderUnits();show("engSel")};
