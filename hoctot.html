@@ -374,9 +374,6 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 .atom{width:48px;height:48px;border-radius:50%;color:#2c2233;font-size:19px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 .atom:active{transform:scale(.92)}
 #labShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
-#labShelf .el{display:flex;flex-direction:column;align-items:center;text-align:center}
-#labShelf .atom{width:56px;height:56px;font-size:22px}
-#labShelf small{font-size:12px;line-height:1.1;color:var(--muted)}
 .labCard{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:10px 14px;border-radius:18px;background:#fff8d6;color:#3c285a;text-align:center;font-size:17px}
 .labCard b{font-size:22px}.labCard em{font-style:normal;font-weight:800;color:#2e9e5b}.labCard.no{background:#ffe3e0}
 #labCountTxt{margin:14px 0 6px;text-align:center}
@@ -384,8 +381,38 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 #labBook button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;padding:4px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
 #labBook span{font-size:22px}#labBook small{font-size:11px;line-height:1.15;color:var(--muted)}#labBook .lock{opacity:.45}
 @media (min-width:700px){.labBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-  #labShelf{margin-top:0;gap:12px}#labShelf .atom{width:72px;height:72px;font-size:28px}#labShelf small{font-size:14px}#labFlask{min-height:160px}}
+  #labShelf{margin-top:0;gap:8px}.ptile b{font-size:34px}.ptile small{font-size:13px}.ptile i,.ptile em{font-size:13px}#labFlask{min-height:160px}}
 #labMsg{min-height:92px}
+
+/* ô nguyên tố kiểu bảng tuần hoàn */
+.ptile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:78px;padding:14px 2px 3px;border-radius:10px;color:#2c2233;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.ptile:active{transform:scale(.94)}
+.ptile i{position:absolute;top:2px;left:6px;font-style:normal;font-size:12px;font-weight:800}
+.ptile b{font-size:26px;line-height:1.05}.ptile small{font-size:10.5px;line-height:1.1;text-align:center}
+.ptile em{font-style:normal;font-size:11px;font-weight:700}
+#labLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:8px;font-size:12px;color:var(--muted)}
+#labLegend i{display:inline-block;width:11px;height:11px;margin-right:4px;border-radius:3px}
+.labCard.el{background:#eef3ff}
+@media (min-width:700px){.ptile{min-height:104px}}
+
+/* bảng tuần hoàn đầy đủ */
+.ptBtn{margin-left:auto;padding:8px 12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:15px;font-weight:800}
+#ptable.screen{max-width:none}
+#ptLegend{display:flex;flex-wrap:wrap;gap:5px}
+#ptLegend button{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:13px;font-weight:700}
+#ptLegend button.sel{box-shadow:inset 0 0 0 3px var(--accent)}
+#ptLegend i{width:12px;height:12px;border-radius:3px}
+#ptInfo{min-height:96px}
+.ptScroll{overflow-x:auto;padding-bottom:8px}
+#ptGrid{display:grid;grid-template-columns:24px repeat(18,minmax(50px,1fr));grid-auto-rows:minmax(58px,auto);gap:3px;min-width:980px}
+#ptGrid .ptHead{font-size:12px;font-weight:800;color:var(--muted);align-self:end;justify-self:stretch;padding:4px 0}
+#ptGrid [data-p]{align-self:center}
+.ptCell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:10px 0 2px;border-radius:7px;color:#2c2233}
+.ptCell i{position:absolute;top:1px;left:4px;font-style:normal;font-size:10px;font-weight:800}
+.ptCell b{font-size:19px;line-height:1.05}
+.ptCell small{font-size:8px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap}
+.ptCell em{font-style:normal;font-size:9px}
+.ptCell.dim{opacity:.18}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -460,13 +487,20 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div style="text-align:center"><button class="link" id="dinoEarn">⭐ Đi kiếm sao</button></div></div>
 </section>
 <section id="lab" class="screen">
-  <div class="top"><button class="icon" id="labBack" aria-label="Quay lại">←</button><h2 style="margin:0">Phòng thí nghiệm</h2></div>
+  <div class="top"><button class="icon" id="labBack" aria-label="Quay lại">←</button><h2 style="margin:0">Phòng thí nghiệm</h2><button class="ptBtn" id="ptOpen">📋 Bảng tuần hoàn</button></div>
   <div class="labBody"><div class="labLeft"><p id="labGoal"></p>
   <div id="labFlask"></div><p id="labNow"></p>
   <div class="labBtns"><button class="big" id="labMix">⚗️ Ghép</button><button class="link" id="labClear">Đổ bình</button></div>
   <div id="labMsg"></div></div>
-  <div class="labRight"><div id="labShelf"></div></div></div>
+  <div class="labRight"><div id="labShelf"></div><div id="labLegend"></div></div></div>
   <p class="sub" id="labCountTxt"></p><div id="labBook"></div>
+</section>
+<section id="ptable" class="screen">
+  <div class="top"><button class="icon" id="ptBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bảng tuần hoàn</h2></div>
+  <p class="sub">Chạm nguyên tố để xem thông số; chạm tên loại, nhóm (IA…) hoặc chu kì (1–7) để lọc. Vuốt ngang để xem hết.</p>
+  <div id="ptLegend"></div>
+  <div id="ptInfo"></div>
+  <div class="ptScroll"><div id="ptGrid"></div></div>
 </section>
 <section id="rrh" class="screen">
   <div class="top"><button class="icon" id="rrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Cô bé quàng khăn đỏ</h2></div>
@@ -3282,7 +3316,12 @@ function dinoRestart(){DINO.started=false;$("dino").classList.add("ready");typeR
 /* ---- js/16-lab.js ---- */
 /* ================= phòng thí nghiệm: ghép nguyên tử thành chất =================
    Chất tìm được lưu ở st.lab (danh sách công thức). Không tốn và không cộng sao. */
-const LAB_EL={H:["hydrogen","#8ecdf7"],C:["carbon","#7c7c86"],N:["nitrogen","#9aa4ff"],O:["oxygen","#ff8a80"],Na:["sodium","#c9a2ff"],Mg:["magnesium","#8fd6a3"],Al:["aluminium","#bcc7d1"],Si:["silicon","#d3b48c"],S:["sulfur","#ffe066"],Cl:["chlorine","#b5e655"],K:["potassium","#e6a8d7"],Ca:["calcium","#ffc38a"],Fe:["iron (sắt)","#d98e73"],Cu:["copper (đồng)","#e8a15a"],Zn:["zinc (kẽm)","#a9c6d8"]};
+/* thông số như bảng tuần hoàn: tên, số hiệu Z, khối lượng nguyên tử (amu, làm tròn theo SGK), chu kì, nhóm, loại */
+const LAB_TYPE={pk:["Phi kim","#b8e986"],hal:["Halogen","#7fe0d0"],ak:["Á kim","#d9c49a"],kk:["Kim loại kiềm","#ffa8a0"],kt:["Kiềm thổ","#ffc98a"],ct:["Kim loại chuyển tiếp","#f5dd7a"],kl:["Kim loại khác","#c3d0dc"]};
+const LAB_EL=Object.fromEntries("H,hydrogen,1,1,1,IA,pk;C,carbon,6,12,2,IVA,pk;N,nitrogen,7,14,2,VA,pk;O,oxygen,8,16,2,VIA,pk;Na,sodium,11,23,3,IA,kk;Mg,magnesium,12,24,3,IIA,kt;Al,aluminium,13,27,3,IIIA,kl;Si,silicon,14,28,3,IVA,ak;S,sulfur,16,32,3,VIA,pk;Cl,chlorine,17,35.5,3,VIIA,hal;K,potassium,19,39,4,IA,kk;Ca,calcium,20,40,4,IIA,kt;Fe,iron (sắt),26,56,4,VIIIB,ct;Cu,copper (đồng),29,64,4,IB,ct;Zn,zinc (kẽm),30,65,4,IIB,ct"
+  .split(";").map(r=>{const [s,name,z,m,period,group,type]=r.split(",");return[s,{name,z:+z,m:+m,period,group,type,color:LAB_TYPE[type][1]}]}));
+const labNum=x=>String(x).replace(".",",");
+const labMass=n=>Object.keys(n).reduce((t,e)=>t+LAB_EL[e].m*n[e],0);
 /* công thức | tên | hình | loại | có ở đâu. Thứ tự từ dễ đến khó, dùng luôn làm thứ tự thử thách. */
 const LAB=`H2O|Nước|💧|Hợp chất|Nước uống, mưa, sông, biển
 O2|Khí oxygen|🌬️|Đơn chất|Khí ta hít vào để thở
@@ -3329,46 +3368,173 @@ CuSO4|Copper(II) sulfate|🔷|Hợp chất|Tinh thể ngậm nước màu xanh
 C2H4O2|Acetic acid|🥗|Hợp chất|Vị chua của giấm
 C2H6O|Ethanol|🧴|Hợp chất|Cồn sát khuẩn tay`.split("\n").map(r=>{const [f,name,icon,kind,use]=r.split("|"),n={};
   for(const [,el,k] of f.matchAll(/([A-Z][a-z]?)(\d*)/g))n[el]=(n[el]||0)+(+k||1);return{f,name,icon,kind,use,n}});
-const LAB_MAX=12;let flask=[],labHint=false;
+const LAB_MAX=24;let flask=[],labHint=false;
 const labKey=n=>Object.keys(n).sort().map(e=>e+n[e]).join(",");
 const labCount=list=>list.reduce((n,e)=>({...n,[e]:(n[e]||0)+1}),{});
 const sub=f=>f==="CaO2H2"?"Ca(OH)₂":f.replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]);
 const labFound=()=>st.lab||[];
 const labGoal=()=>LAB.find(c=>!labFound().includes(c.f));
-function labAtom(el,attr){return `<button class="atom" style="background:${LAB_EL[el][1]}" ${attr}><b>${el}</b></button>`}
+function labAtom(el,attr){return `<button class="atom" style="background:${LAB_EL[el].color}" ${attr}><b>${el}</b></button>`}
+function labTile(el){const x=LAB_EL[el];return `<button class="ptile" style="background:${x.color}" data-e="${el}" aria-label="${x.name}, số hiệu ${x.z}"><i>${x.z}</i><b>${el}</b><small>${x.name}</small><em>${labNum(x.m)}</em></button>`}
+function labElInfo(el){const x=LAB_EL[el];$("labMsg").innerHTML=`<div class="labCard el"><b>${el} — ${x.name}</b><span>Số hiệu nguyên tử ${x.z} · Khối lượng ${labNum(x.m)} amu</span><span>Chu kì ${x.period} · Nhóm ${x.group} · ${LAB_TYPE[x.type][0]}</span></div>`}
 function labDraw(){
   const goal=labGoal(),found=labFound(),n=labCount(flask);
   $("labGoal").innerHTML=goal?`Thử tạo: <b>${goal.icon} ${goal.name}</b> <button class="link" id="labHintBtn">${labHint?sub(goal.f):"💡 Gợi ý"}</button>`:"🏆 Con đã tìm ra tất cả các chất!";
   if(goal)$("labHintBtn").onclick=()=>{labHint=true;labDraw()};
-  $("labFlask").innerHTML=flask.length?flask.map((e,i)=>labAtom(e,`data-i="${i}" aria-label="Bỏ ${LAB_EL[e][0]} ra"`)).join(""):"<small>Chạm vào nguyên tử bên dưới để bỏ vào bình</small>";
+  $("labFlask").innerHTML=flask.length?flask.map((e,i)=>labAtom(e,`data-i="${i}" aria-label="Bỏ ${LAB_EL[e].name} ra"`)).join(""):"<small>Chạm vào nguyên tử bên dưới để bỏ vào bình</small>";
   $("labFlask").querySelectorAll(".atom").forEach(b=>b.onclick=()=>{flask=flask.filter((_,i)=>i!==+b.dataset.i);$("labMsg").innerHTML="";labDraw()});
   $("labNow").textContent=Object.keys(n).map(e=>e+(n[e]>1?sub(String(n[e])):"")).join(" ");
   $("labCountTxt").textContent=`Bộ sưu tập: ${found.length}/${LAB.length} chất`;
   $("labBook").innerHTML=LAB.map((c,i)=>found.includes(c.f)?`<button data-i="${i}"><span>${c.icon}</span><b>${sub(c.f)}</b><small>${c.name}</small></button>`:`<button class="lock" disabled><span>❓</span></button>`).join("");
   $("labBook").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const c=LAB[+b.dataset.i];labShow(c,"");say(c.name+". "+c.use);$("labMsg").scrollIntoView({block:"nearest"})})}
-function labShow(c,head){$("labMsg").innerHTML=`<div class="labCard">${head?`<em>${head}</em>`:""}<b>${c.icon} ${c.name} — ${sub(c.f)}</b><span>${c.kind} · ${c.use}</span></div>`}
-function labAdd(el){if(flask.length>=LAB_MAX){toast("Bình đầy rồi!");return}flask=[...flask,el];blip(420+flask.length*30,.06,"triangle");$("labMsg").innerHTML="";labDraw()}
+function labShow(c,head){$("labMsg").innerHTML=`<div class="labCard">${head?`<em>${head}</em>`:""}<b>${c.icon} ${c.name} — ${sub(c.f)}</b><span>${c.kind} · ${c.use}</span><span>Khối lượng phân tử: ${labNum(labMass(c.n))} amu</span></div>`}
+function labAdd(el){if(flask.length>=LAB_MAX){toast("Bình đầy rồi!");return}flask=[...flask,el];blip(420+flask.length*30,.06,"triangle");labDraw();labElInfo(el)}
 function labMix(){
   if(!flask.length)return;const n=labCount(flask),key=labKey(n),c=LAB.find(x=>labKey(x.n)===key);
-  if(!c){const more=LAB.some(x=>Object.keys(n).every(e=>(x.n[e]||0)>=n[e]));blip(180,.25,"sawtooth");
+  const other=c?null:labExtra(n);
+  if(other){flask=[];labDraw();labShow(other,"Đúng rồi! Chất này nằm ngoài bộ sưu tập");burst($("labMix"));blip(660,.2,"triangle");say("Con tạo được "+other.name+"!");return}
+  if(!c){const single=Object.keys(n).length===1&&Object.keys(n)[0];
+    if(single&&LAB_PAIR.includes(single)){const msg=`Nguyên tử ${LAB_EL[single].name} thường đi thành cặp, con thêm một nguyên tử nữa nhé!`;$("labMsg").innerHTML=`<div class="labCard no"><span>${msg}</span></div>`;say(msg);return}
+    const more=[...LAB,...LAB_EXTRA].some(x=>Object.keys(n).every(e=>(x.n[e]||0)>=n[e]));blip(180,.25,"sawtooth");
     const msg=more?"Gần được rồi, con thêm nguyên tử nữa xem!":"Mấy nguyên tử này chưa ghép được. Con thử cách khác nhé!";
     $("labMsg").innerHTML=`<div class="labCard no"><span>${msg}</span></div>`;say(msg);return}
   const isNew=!labFound().includes(c.f);if(isNew){st.lab=[...labFound(),c.f];save()}
   flask=[];labHint=false;labDraw();labShow(c,isNew?"Chất mới!":"Con đã tạo chất này rồi");
   burst($("labMix"));blip(660,.2,"triangle");setTimeout(()=>blip(880,.25,"triangle"),180);say("Con tạo được "+c.name+"!")}
 (()=>{
-  $("labShelf").innerHTML=Object.keys(LAB_EL).map(e=>`<div class="el">${labAtom(e,`data-e="${e}"`)}<small>${LAB_EL[e][0]}</small></div>`).join("");
-  $("labShelf").querySelectorAll(".atom").forEach(b=>b.onclick=()=>labAdd(b.dataset.e));
+  $("labShelf").innerHTML=Object.keys(LAB_EL).map(labTile).join("");
+  $("labLegend").innerHTML=Object.values(LAB_TYPE).map(([name,color])=>`<span><i style="background:${color}"></i>${name}</span>`).join("");
+  $("labShelf").querySelectorAll(".ptile").forEach(b=>b.onclick=()=>labAdd(b.dataset.e));
   $("labBtn").onclick=()=>{flask=[];labHint=false;$("labMsg").innerHTML="";labDraw();show("lab")};
   $("labBack").onclick=()=>show("fun");$("labMix").onclick=labMix;
   $("labClear").onclick=()=>{flask=[];$("labMsg").innerHTML="";labDraw()};
 })();
 
+/* ---- js/17-ptable.js ---- */
+/* ================= bảng tuần hoàn 118 nguyên tố ================= */
+/* kí hiệu,tên,khối lượng (số trong ngoặc vuông = số khối đồng vị bền nhất) — theo thứ tự số hiệu nguyên tử */
+const PT=("H,hydrogen,1.008;He,helium,4.003;Li,lithium,6.94;Be,beryllium,9.012;B,boron,10.81;C,carbon,12.011;N,nitrogen,14.007;O,oxygen,15.999;F,fluorine,18.998;Ne,neon,20.180;"
++"Na,sodium,22.990;Mg,magnesium,24.305;Al,aluminium,26.982;Si,silicon,28.085;P,phosphorus,30.974;S,sulfur,32.06;Cl,chlorine,35.45;Ar,argon,39.95;K,potassium,39.098;Ca,calcium,40.078;"
++"Sc,scandium,44.956;Ti,titanium,47.867;V,vanadium,50.942;Cr,chromium,51.996;Mn,manganese,54.938;Fe,iron,55.845;Co,cobalt,58.933;Ni,nickel,58.693;Cu,copper,63.546;Zn,zinc,65.38;"
++"Ga,gallium,69.723;Ge,germanium,72.630;As,arsenic,74.922;Se,selenium,78.971;Br,bromine,79.904;Kr,krypton,83.798;Rb,rubidium,85.468;Sr,strontium,87.62;Y,yttrium,88.906;Zr,zirconium,91.224;"
++"Nb,niobium,92.906;Mo,molybdenum,95.95;Tc,technetium,[98];Ru,ruthenium,101.07;Rh,rhodium,102.91;Pd,palladium,106.42;Ag,silver,107.87;Cd,cadmium,112.41;In,indium,114.82;Sn,tin,118.71;"
++"Sb,antimony,121.76;Te,tellurium,127.60;I,iodine,126.90;Xe,xenon,131.29;Cs,caesium,132.91;Ba,barium,137.33;La,lanthanum,138.91;Ce,cerium,140.12;Pr,praseodymium,140.91;Nd,neodymium,144.24;"
++"Pm,promethium,[145];Sm,samarium,150.36;Eu,europium,151.96;Gd,gadolinium,157.25;Tb,terbium,158.93;Dy,dysprosium,162.50;Ho,holmium,164.93;Er,erbium,167.26;Tm,thulium,168.93;Yb,ytterbium,173.05;"
++"Lu,lutetium,174.97;Hf,hafnium,178.49;Ta,tantalum,180.95;W,tungsten,183.84;Re,rhenium,186.21;Os,osmium,190.23;Ir,iridium,192.22;Pt,platinum,195.08;Au,gold,196.97;Hg,mercury,200.59;"
++"Tl,thallium,204.38;Pb,lead,207.2;Bi,bismuth,208.98;Po,polonium,[209];At,astatine,[210];Rn,radon,[222];Fr,francium,[223];Ra,radium,[226];Ac,actinium,[227];Th,thorium,232.04;"
++"Pa,protactinium,231.04;U,uranium,238.03;Np,neptunium,[237];Pu,plutonium,[244];Am,americium,[243];Cm,curium,[247];Bk,berkelium,[247];Cf,californium,[251];Es,einsteinium,[252];Fm,fermium,[257];"
++"Md,mendelevium,[258];No,nobelium,[259];Lr,lawrencium,[266];Rf,rutherfordium,[267];Db,dubnium,[268];Sg,seaborgium,[269];Bh,bohrium,[270];Hs,hassium,[269];Mt,meitnerium,[278];Ds,darmstadtium,[281];"
++"Rg,roentgenium,[282];Cn,copernicium,[285];Nh,nihonium,[286];Fl,flerovium,[289];Mc,moscovium,[290];Lv,livermorium,[293];Ts,tennessine,[294];Og,oganesson,[294]").split(";").map((r,i)=>{const [s,name,m]=r.split(",");return{z:i+1,s,name,m}});
+const PT_VI={Al:"nhôm",S:"lưu huỳnh",Fe:"sắt",Cu:"đồng",Zn:"kẽm",Ag:"bạc",Sn:"thiếc",Au:"vàng",Hg:"thủy ngân",Pb:"chì"};
+const PT_TYPE={...LAB_TYPE,kh:["Khí hiếm","#d9b8ff"],ln:["Lanthanide","#ffc4de"],an:["Actinide","#f0a8c0"]};
+const PT_GROUPS=["IA","IIA","IIIB","IVB","VB","VIB","VIIB","VIIIB","VIIIB","VIIIB","IB","IIB","IIIA","IVA","VA","VIA","VIIA","VIIIA"];
+const PT_GNAME={IA:"kim loại kiềm (trừ hydrogen)",IIA:"kim loại kiềm thổ",IIIA:"nhóm boron",IVA:"nhóm carbon",VA:"nhóm nitrogen",VIA:"nhóm oxygen",VIIA:"nhóm halogen",VIIIA:"nhóm khí hiếm"};
+/* vị trí trên bảng: chu kì, cột 1-18; f = hàng riêng của lanthanide/actinide */
+PT.forEach(e=>{const z=e.z,period=[2,10,18,36,54,86,118].findIndex(x=>z<=x)+1,start=[0,1,3,11,19,37,55,87][period],k=z-start;
+  const f=(z>=57&&z<=71)||(z>=89&&z<=103);
+  const col=f?0:z===1?1:z===2?18:period<=3?(k<2?k+1:k+11):period<=5?k+1:(k<2?k+1:k-13);
+  const type=z>=57&&z<=71?"ln":z>=89&&z<=103?"an":[2,10,18,36,54,86,118].includes(z)?"kh":[9,17,35,53,85,117].includes(z)?"hal":[5,14,32,33,51,52].includes(z)?"ak":[1,6,7,8,15,16,34].includes(z)?"pk":col===1?"kk":col===2?"kt":col>=3&&col<=12?"ct":"kl";
+  Object.assign(e,{period,col,f,type,group:f?"IIIB":PT_GROUPS[col-1]})});
+let ptSel={kind:null,val:null};
+function ptInfo(html){$("ptInfo").innerHTML=html}
+function ptCard(e){const vi=PT_VI[e.s];return `<div class="labCard el"><b>${e.z}. ${e.s} — ${e.name}${vi?` (${vi})`:""}</b><span>Khối lượng ${labNum(e.m)} amu · Chu kì ${e.period} · Nhóm ${e.group}${e.f?" (họ "+PT_TYPE[e.type][0]+")":""}</span><span>Loại: ${PT_TYPE[e.type][0]}</span></div>`}
+/* làm nổi một loại / một nhóm / một chu kì; bấm lại thì bỏ lọc */
+function ptFilter(kind,val){
+  ptSel=ptSel.kind===kind&&ptSel.val===val?{kind:null,val:null}:{kind,val};
+  const hit=e=>!ptSel.kind||(ptSel.kind==="type"?e.type===val:ptSel.kind==="group"?e.group===val:e.period===val);
+  $("ptGrid").querySelectorAll("[data-z]").forEach(b=>b.classList.toggle("dim",!hit(PT[b.dataset.z-1])));
+  $("ptLegend").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",ptSel.kind==="type"&&b.dataset.t===ptSel.val));
+  if(!ptSel.kind){ptInfo("");return}
+  const list=PT.filter(hit),title=kind==="type"?PT_TYPE[val][0]:kind==="group"?"Nhóm "+val+(PT_GNAME[val]?": "+PT_GNAME[val]:": kim loại chuyển tiếp"):"Chu kì "+val;
+  ptInfo(`<div class="labCard el"><b>${title}</b><span>${list.length} nguyên tố: ${list.map(e=>e.s).join(", ")}</span></div>`)}
+(()=>{
+  const at=(row,col,cls,attr,html)=>`<button class="${cls}" style="grid-row:${row};grid-column:${col}" ${attr}>${html}</button>`;
+  let h="";
+  PT_GROUPS.forEach((g,i)=>{h+=at(1,i+2,"ptHead",`data-g="${g}"`,g)});
+  for(let p=1;p<=7;p++)h+=at(p+1,1,"ptHead",`data-p="${p}"`,p);
+  for(const e of PT){const row=e.f?(e.z<=71?10:11):e.period+1,col=e.f?4+(e.z<=71?e.z-57:e.z-89):e.col+1;
+    h+=`<button class="ptCell" data-z="${e.z}" style="grid-row:${row};grid-column:${col};background:${PT_TYPE[e.type][1]}" aria-label="${e.name}"><i>${e.z}</i><b>${e.s}</b><small>${e.name}</small><em>${labNum(e.m)}</em></button>`}
+  h+=at(7,4,"ptHead","disabled","57–71")+at(8,4,"ptHead","disabled","89–103");
+  $("ptGrid").innerHTML=h;
+  $("ptLegend").innerHTML=Object.entries(PT_TYPE).map(([t,[name,color]])=>`<button data-t="${t}"><i style="background:${color}"></i>${name}</button>`).join("");
+  $("ptGrid").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const e=PT[b.dataset.z-1];ptInfo(ptCard(e));say(e.name,"en")});
+  $("ptGrid").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>ptFilter("group",b.dataset.g));
+  $("ptGrid").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>ptFilter("period",+b.dataset.p));
+  $("ptLegend").querySelectorAll("button").forEach(b=>b.onclick=()=>ptFilter("type",b.dataset.t));
+  $("ptOpen").onclick=()=>show("ptable");$("ptBack").onclick=()=>show("lab");
+})();
+
+/* ---- js/18-lab-more.js ---- */
+/* ================= chất đúng nhưng nằm ngoài bộ sưu tập =================
+   Muối, oxide, base... ghép theo hóa trị; thêm một số chất cộng hóa trị, hữu cơ và đơn chất. */
+/* kim loại: [kí hiệu, hóa trị, tên] */
+const CATIONS=[["Na",1,"sodium"],["K",1,"potassium"],["Mg",2,"magnesium"],["Ca",2,"calcium"],["Al",3,"aluminium"],["Zn",2,"zinc"],["Fe",2,"iron(II)"],["Fe",3,"iron(III)"],["Cu",1,"copper(I)"],["Cu",2,"copper(II)"]];
+/* gốc: [công thức, số nguyên tử, hóa trị, tên, loại chất, kim loại được ghép (bỏ trống = tất cả)] */
+const POLY_OK="Na K Mg Ca Al Zn Fe2 Fe3 Cu2";
+const ANIONS=[["Cl",{Cl:1},1,"chloride","Muối"],["O",{O:1},2,"oxide","Oxide"],["S",{S:1},2,"sulfide","Muối","Na K Mg Ca Al Zn Fe2 Cu1 Cu2"],
+  ["N",{N:1},3,"nitride","Hợp chất ion","Mg Ca Al"],["H",{H:1},1,"hydride","Hợp chất ion","Na K Mg Ca"],["OH",{O:1,H:1},1,"hydroxide","Base",POLY_OK],
+  ["NO3",{N:1,O:3},1,"nitrate","Muối",POLY_OK],["SO4",{S:1,O:4},2,"sulfate","Muối",POLY_OK],["CO3",{C:1,O:3},2,"carbonate","Muối","Na K Mg Ca Zn Fe2 Cu2"],
+  ["SO3",{S:1,O:3},2,"sulfite","Muối","Na K Mg Ca"],["HCO3",{H:1,C:1,O:3},1,"hydrogencarbonate","Muối","Na K Mg Ca"],["NO2",{N:1,O:2},1,"nitrite","Muối","Na K"]];
+const IONIC=CATIONS.flatMap(([m,v,mName])=>ANIONS.filter(a=>!a[5]||a[5].split(" ").includes(["Fe","Cu"].includes(m)?m+v:m)).map(([g,atoms,w,gName,cls])=>{
+  const d=v===w?v:1,x=w/d,y=v/d,n={[m]:x};
+  for(const [el,k] of Object.entries(atoms))n[el]=(n[el]||0)+k*y;
+  const part=y===1?g:/^[A-Z][a-z]?$/.test(g)?g+y:`(${g})${y}`;
+  return{f:m+(x>1?x:"")+part,name:`${mName} ${gName}`,icon:"🧪",kind:"Hợp chất",use:cls,n}}));
+/* công thức|tên|mô tả */
+const EXTRA=`N2O|Dinitrogen oxide|Khí gây cười, dùng gây mê
+N2O3|Dinitrogen trioxide|Oxide của nitrogen
+N2O4|Dinitrogen tetroxide|Oxide của nitrogen
+N2O5|Dinitrogen pentoxide|Oxide của nitrogen
+Cl2O|Dichlorine monoxide|Oxide của chlorine
+Cl2O7|Dichlorine heptoxide|Oxide của chlorine
+SiH4|Silane|Khí dễ cháy
+SiC|Silicon carbide|Rất cứng, dùng làm đá mài
+SiCl4|Silicon tetrachloride|Dùng sản xuất silicon tinh khiết
+CCl4|Carbon tetrachloride|Dung môi độc
+CS2|Carbon disulfide|Dung môi dễ cháy
+CaC2|Đất đèn (calcium carbide)|Gặp nước sinh ra acetylene
+Al4C3|Aluminium carbide|Gặp nước sinh ra methane
+Na2O2|Sodium peroxide|Chất oxi hóa mạnh
+C2H6|Ethane|Có trong khí thiên nhiên
+C3H8|Propane|Khí gas đun bếp
+C4H10|Butane|Khí trong bật lửa
+C3H6|Propene|Nguyên liệu làm nhựa
+C6H6|Benzene|Hydrocarbon thơm, độc
+CH4O|Methanol|Cồn công nghiệp, rất độc
+CH2O|Formaldehyde|Có trong formalin, độc
+CH2O2|Formic acid|Có trong nọc kiến
+C3H6O|Acetone|Dùng tẩy sơn móng tay
+C3H8O3|Glycerol|Có trong kem dưỡng ẩm
+C6H12O6|Glucose|Đường trong trái cây, nuôi cơ thể
+H2CO3|Carbonic acid|Acid yếu trong nước có ga
+H2SO3|Sulfurous acid|Sinh ra khi sulfur dioxide tan trong nước
+HNO2|Nitrous acid|Acid yếu, kém bền
+HClO|Hypochlorous acid|Có tính tẩy trắng, sát khuẩn
+HClO3|Chloric acid|Acid mạnh
+HClO4|Perchloric acid|Acid rất mạnh
+NaClO|Sodium hypochlorite|Thành phần nước Javel
+KClO3|Potassium chlorate|Dùng làm pháo hoa, diêm
+CaOCl2|Clorua vôi|Khử trùng, tẩy trắng
+HCN|Hydrogen cyanide|Chất cực độc
+N2H4|Hydrazine|Nhiên liệu tên lửa, độc
+N2H4O3|Ammonium nitrate|Phân đạm
+N2H8SO4|Ammonium sulfate|Phân đạm
+NH4Cl|Ammonium chloride|Phân đạm, có trong pin`.split("\n").map(r=>{const [f,name,use]=r.split("|"),n={};
+  for(const [,el,k] of f.matchAll(/([A-Z][a-z]?)(\d*)/g))n[el]=(n[el]||0)+(+k||1);
+  return{f:f==="N2H4O3"?"NH4NO3":f==="N2H8SO4"?"(NH4)2SO4":f,name,icon:"🧪",kind:"Hợp chất",use,n}});
+const LAB_EXTRA=[...EXTRA,...IONIC];
+/* chỉ một loại nguyên tố: đơn chất */
+const LAB_PAIR=["H","N","O","Cl"];
+function labSingle(n){const els=Object.keys(n);if(els.length!==1)return null;const e=els[0];if(LAB_PAIR.includes(e))return null;
+  const x=LAB_EL[e],metal=["kk","kt","ct","kl"].includes(x.type);
+  return{f:e,name:x.name,icon:metal?"🔩":"⬛",kind:"Đơn chất",use:metal?"Kim loại":e==="C"?"Có ở dạng than chì, kim cương":e==="S"?"Chất rắn màu vàng":"Á kim, dùng làm chip điện tử",n:{[e]:1}}}
+function labExtra(n){const key=labKey(n);return LAB_EXTRA.find(c=>labKey(c.n)===key)||labSingle(n)}
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261228062238";
+const BUILD="20261228062929";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
