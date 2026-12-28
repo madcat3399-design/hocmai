@@ -360,6 +360,10 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 @media (orientation:landscape) and (min-width:600px){#rrh #rrLv{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (orientation:portrait) and (min-width:700px){#rrh.screen{max-width:820px}#rrGrid{width:min(100%,760px,calc((100dvh - 420px) * var(--cols,5) / var(--rows,3)))}
   .rc{font-size:clamp(18px,calc(min(100cqw,760px) / var(--cols,5) * .6),56px)}}
+
+.girl{display:block;width:1.25em;height:1.25em}
+.rrLeg .girl{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle}
+.rrGirl .girl{margin:0 auto}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -417,7 +421,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div class="top"><button class="icon" id="funBack" aria-label="Quay lại">←</button><h2 style="margin:0">Giải trí</h2></div>
   <div class="funGrid">
     <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
-    <button class="sbig" id="rrhBtn"><span class="e">👧</span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
+    <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
   </div>
 </section>
 <section id="dino" class="screen">
@@ -440,7 +444,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   </div>
   <div class="rrBoard"><div id="rrGrid"></div></div>
   <div class="rrMore">
-  <div class="rrLeg">👧 cô bé &nbsp; 🏡 nhà bà &nbsp; 🌊 sông (đi vòng) &nbsp; 🌲 rừng &nbsp; 🐺 sói (chạm để thả bướm 🦋)<br>Mỗi ô đường tốn 1 ⭐, thả bươm bướm tốn 2 ⭐</div>
+  <div class="rrLeg"><span class="rrGirl"></span> cô bé &nbsp; 🏡 nhà bà &nbsp; 🌊 sông (đi vòng) &nbsp; 🌲 rừng &nbsp; 🐺 sói (chạm để thả bướm 🦋)<br>Mỗi ô đường tốn 1 ⭐, thả bươm bướm tốn 2 ⭐</div>
   <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;white-space:nowrap"><button class="link" id="rrReset">Xếp lại</button><button class="link" id="rrSay">🔊 Nghe lại</button><button class="link" id="rrEarn">⭐ Đi kiếm sao</button></div></div></div>
   <div id="rrWin"><div class="box"><div class="em">🏡</div><h2 id="rrWt">Đến nhà bà rồi!</h2><p id="rrWp">Cô bé quàng khăn đỏ đã đến nhà bà an toàn. Con giỏi quá!</p><button id="rrAgain">🔄 Tìm đường khác</button><button class="alt" id="rrNext">Màn tiếp theo ▶</button></div></div>
 </section>
@@ -2417,6 +2421,17 @@ function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on
   else if(idle){c.fillStyle="rgba(60,40,90,.7)";c.font="800 22px system-ui";c.textAlign="center";c.fillText("Làm bài để kiếm sao nhé!",W/2,80,W-24);c.textAlign="left"}
   DINO.raf=requestAnimationFrame(dinoLoop)}
 /* ---- cô bé quàng khăn đỏ ---- */
+/* hình cô bé tự vẽ: khăn trùm và áo choàng đỏ (emoji không có khăn) */
+const RR_GIRL='<svg class="girl" viewBox="0 0 64 64" width="1em" height="1em" role="img" aria-label="Cô bé quàng khăn đỏ">'
+ +'<path d="M32 30C17 34 10 48 9 60q23 7 46 0C54 48 47 34 32 30Z" fill="#e0262f"/>'
+ +'<path d="M32 2C17 2 9 14 10 28c.6 8 5 13 10 15h24c5-2 9.400-7 10-15C55 14 47 2 32 2Z" fill="#e0262f" stroke="#a5121c" stroke-width="2"/>'
+ +'<circle cx="32" cy="27" r="15" fill="#ffd9b8"/>'
+ +'<path d="M17.500 24C19 13 28 10 34 12c6 1 11 6 12.500 12-7 0-13-3-16-7-3 4-8 7-13 7Z" fill="#7a4321"/>'
+ +'<circle cx="26" cy="28" r="2.400" fill="#3b2a20"/><circle cx="38" cy="28" r="2.400" fill="#3b2a20"/>'
+ +'<circle cx="22" cy="33" r="2.600" fill="#ff9c96"/><circle cx="42" cy="33" r="2.600" fill="#ff9c96"/>'
+ +'<path d="M27 35q5 4 10 0" fill="none" stroke="#a5121c" stroke-width="2" stroke-linecap="round"/>'
+ +'<path d="M32 46l-9-4v9Zm0 0 9-4v9Z" fill="#ff5b62" stroke="#a5121c" stroke-width="1.500" stroke-linejoin="round"/><circle cx="32" cy="46" r="3" fill="#a5121c"/></svg>';
+document.querySelectorAll(".rrGirl").forEach(el=>{el.innerHTML=RR_GIRL});
 const RRH=[
  {t:["F...F","G.R.H","F...F"],say:"Cô bé quàng khăn đỏ muốn đến nhà bà. Giữa có dòng sông, con đi vòng bên trên hoặc bên dưới đều được. Có hai đường, con tìm hết nhé!"},
  {t:["F.....F","F.RRR.F","G.....H","F.FFF.F","F.....F"],say:"Có ba con đường đến nhà bà: đường giữa, đường trên và đường dưới. Con xếp đường nào cũng được, rồi thử tìm đường khác nhé!"},
@@ -2448,7 +2463,7 @@ function rrOpen(lv){rrMigrate();clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.r
   rrFoundUI();$("rrMsg").textContent=L.say;$("rrWin").classList.remove("on");show("rrh")}
 function rrCh(x,y){return RRH[rr.lv].t[y][x]}
 function rrDraw(){const g=$("rrGrid");g.querySelectorAll(".rc").forEach(d=>{const x=+d.dataset.x,y=+d.dataset.y,ch=rrCh(x,y),p=rr.placed[y][x];d.classList.toggle("p",p);
-  let h="";if(ch==="G")h="👧";else if(ch==="H")h="🏡";else if(ch==="F")h="🌲";else if(ch==="R")h="🌊";else if(ch==="W")h=p?"🦋<small>🐺</small>":"🐺";
+  let h="";if(ch==="G")h=RR_GIRL;else if(ch==="H")h="🏡";else if(ch==="F")h="🌲";else if(ch==="R")h="🌊";else if(ch==="W")h=p?"🦋<small>🐺</small>":"🐺";
   d.innerHTML=h?`<span>${h}</span>`:""})}
 function rrApply(d,mode){const x=+d.dataset.x,y=+d.dataset.y,ch=rrCh(x,y);
   if("GHFR".includes(ch)){d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad");if(ch==="F")say("Đây là khu rừng, đi đường khác nhé!");else if(ch==="R")say("Sông sâu lắm, mình đi đường vòng nhé!");return}
@@ -2462,7 +2477,7 @@ function rrPath(){const L=RRH[rr.lv].t;let sx,sy,hx,hy;L.forEach((r,y)=>r.split(
   const prev={},q=[[sx,sy]];prev[sx+","+sy]=null;while(q.length){const [x,y]=q.shift();if(x===hx&&y===hy){const out=[];let k=x+","+y;while(k){const [a,b]=k.split(",").map(Number);out.unshift([a,b]);k=prev[k]}return out}
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+","+ny;if(ok(nx,ny)&&!(k in prev)){prev[k]=x+","+y;q.push([nx,ny])}}}return null}
 function rrCheck(){if(rr.busy)return;const p=rrPath();if(!p)return;rr.busy=true;rrWalk(p)}
-function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.textContent="👧";girl.style.cssText=`font-size:${Math.round(g.firstElementChild.offsetWidth*.7)}px;`+"position:absolute;transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
+function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.innerHTML=RR_GIRL;girl.style.cssText=`font-size:${Math.round(g.firstElementChild.offsetWidth*.7)}px;`+"position:absolute;transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
   g.style.position="relative";g.appendChild(girl);const cell=(x,y)=>g.children[y*rr.w+x];let i=0;
   const place=()=>{const c=cell(p[i][0],p[i][1]);girl.style.left=(c.offsetLeft+c.offsetWidth*.12)+"px";girl.style.top=(c.offsetTop+c.offsetHeight*.1)+"px"};
   const ms=Math.max(170,Math.min(380,7000/p.length));girl.style.transitionDuration=(ms/1000)+"s";   // đường dài thì đi nhanh hơn
@@ -3236,7 +3251,7 @@ function dinoRestart(){DINO.started=false;$("dino").classList.add("ready");typeR
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261228061312";
+const BUILD="20261228061654";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
