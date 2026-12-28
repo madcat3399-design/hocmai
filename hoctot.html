@@ -344,7 +344,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     </div>
     <h3 class="zone">🎒 Học sinh lớp 1–12</h3>
     <div class="tiles">
-        <button class="tile t-blue" id="sgkBtn"><span class="e">📚</span><b>Toán lớp 1–5</b><small>Theo SGK Kết nối tri thức</small></button>
+        <button class="tile t-blue" id="sgkBtn"><span class="e">📚</span><b>Toán lớp 1–12</b><small>Ôn theo chủ đề</small></button>
         <button class="tile t-teal" id="natBtn"><span class="e">🔬</span><b>Trắc nghiệm tự nhiên</b><small>Toán và khoa học, lớp 1–12</small></button>
         <button class="tile t-purple" id="mmBtn"><span class="e">🧠</span><b>Sơ đồ tư duy</b><small>Thư viện theo lớp</small></button>
     </div>
@@ -400,7 +400,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 </section>
 
 <section id="sgkSel" class="screen">
-  <div class="top"><button class="icon" id="sgkBack" aria-label="Quay lại">←</button><h2 style="margin:0" id="sgkTitle">Toán lớp 1–5</h2></div>
+  <div class="top"><button class="icon" id="sgkBack" aria-label="Quay lại">←</button><h2 style="margin:0" id="sgkTitle">Toán lớp 1–12</h2></div>
   <p class="sub" style="margin-top:8px" id="sgkSub">Sách giáo khoa Kết nối tri thức. Chọn lớp, rồi chọn chủ đề muốn ôn.</p>
   <div class="modes" id="gradeTabs" style="margin-top:0"></div>
   <div class="unitGrid" id="topicGrid"></div>
@@ -478,7 +478,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div class="card" id="pStats"></div>
   <details class="card note"><summary>ℹ️ Hướng dẫn và ghi chú cho ba mẹ</summary>
     <b>Toán tiền tiểu học:</b> Dễ dùng số 1–10 với hình vật; Khó 1 đến 20; Khó 2 đến 50 với thanh chục (thanh cam = 10 ô, ô xanh = 1). Có 8 dạng bài xen kẽ, mỗi dạng 3 cấp: đúng ngay 3 câu liền thì lên cấp, sai 2 câu liền thì xuống.<br><br>
-    <b>Toán lớp 1–5:</b> chủ đề theo chương trình GDPT 2018, bộ sách Kết nối tri thức. Lớp 1–2 và phần ôn kiến thức chọn đáp án; từ lớp 3 trở lên bé gõ số bằng bàn phím trên màn hình. Gợi ý tự hiện sau 3 lần trả lời sai, sau 5 lần app hiện đáp án rồi sang câu mới.<br><br><b>Gợi ý:</b> gạch bớt 1 đáp án sai và nhắc cách làm. Câu dùng gợi ý vẫn được sao nhưng không tính để lên cấp.<br><br>
+    <b>Toán lớp 1–12:</b> chủ đề theo chương trình GDPT 2018 (lớp 1–5 bám bộ Kết nối tri thức; lớp 6–12 là trắc nghiệm). Lớp 1–2 và phần ôn kiến thức chọn đáp án; từ lớp 3 trở lên bé gõ số bằng bàn phím trên màn hình. Gợi ý tự hiện sau 3 lần trả lời sai, sau 5 lần app hiện đáp án rồi sang câu mới.<br><br><b>Gợi ý:</b> gạch bớt 1 đáp án sai và nhắc cách làm. Câu dùng gợi ý vẫn được sao nhưng không tính để lên cấp.<br><br>
     <b>Tiếng Anh:</b> bám theo 10 bài của Fingerprints 1. Từ vựng được soạn theo tiêu đề từng bài, có thể khác vài từ so với sách của bé.<br><br>
     <b>Không nghe tiếng?</b> Vào Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói, chọn Google, tải giọng Tiếng Việt và Tiếng Anh (Mỹ).<br><br>
     Dữ liệu chỉ lưu trên trình duyệt của máy này.
@@ -1469,20 +1469,41 @@ function fromBank(key){
   const [q,a,...w]=decks[key].pop().split("|");
   return Q({prompt:"Chọn đáp án đúng",stage:wp(q),speak:q,txt:true,choices:mcS(a,w),answer:a,hint:"Bỏ các đáp án chắc chắn sai trước, rồi chọn."});
 }
-function fromMath(grade){
-  const k="toan"+grade;
-  if(!decks[k]||!decks[k].length)decks[k]=shuffle(MATHX[grade]);
-  const o=decks[k].pop()();
-  const num=typeof o.a==="number";
-  const choices=num?mc(o.a,o.w,mn,-1e12):mcS(o.a,o.w);
+function mathQ(o){                                   // đề từ MATHX -> câu trắc nghiệm
+  const choices=typeof o.a==="number"?mc(o.a,o.w,mn,-1e12):mcS(o.a,o.w);
   return Q({prompt:"Chọn đáp án đúng",stage:wp(o.q),speak:strip(o.q),txt:true,choices,answer:o.a,hint:o.h});
 }
+/* câu gõ số của Toán 1-5 -> 4 đáp án để chọn */
+function toChoice(q){
+  if(!q.input)return q;
+  const a=q.answer,step=Number.isInteger(a)?1:0.1,r=v=>Math.round(v*1e6)/1e6;
+  const fmt=v=>(Number.isInteger(v)?fN(v):fD(v))+(q.unit?" "+q.unit:"");
+  const choices=mc(a,[1,-1,2,-2,10,-10].map(k=>r(a+k*step)),fmt,0);
+  return Object.assign({},q,{input:false,noHintRemove:false,sg:true,txt:true,choices});
+}
+function fromMath(grade){
+  const k="toan"+grade;
+  if(grade<=5){const t=pick(SGK[grade]);return toChoice(t.gen())}
+  if(!decks[k]||!decks[k].length)decks[k]=shuffle(MATHX[grade]);
+  return mathQ(decks[k].pop()());
+}
+/* Toán lớp 6-12 cho mục "Toán lớp 1-12": mỗi dạng là một chủ đề (đúng thứ tự trong MATHX) */
+const MATH_TOPICS={
+ 6:["Cộng số nguyên","Nhân số nguyên","Ước chung lớn nhất","Bội chung nhỏ nhất","Lũy thừa","Phần trăm"],
+ 7:["Tỉ lệ thức","Góc trong tam giác","Nhân lũy thừa","Tỉ lệ thuận","Trung bình cộng","Giá trị tuyệt đối"],
+ 8:["Bình phương của tổng","Phân tích đa thức","Phương trình bậc nhất","Định lí Pythagore","Hàm số bậc nhất","Xác suất"],
+ 9:["Hệ phương trình","Định lí Viète","Căn bậc hai","Biệt thức Δ","Hình tròn","Tỉ số lượng giác"],
+ 10:["Độ dài vectơ","Tích vô hướng","Parabol","Tổ hợp","Giao hai tập hợp","Khoảng cách đến đường thẳng"],
+ 11:["Cấp số cộng","Cấp số nhân","Lôgarit","Giới hạn","Đạo hàm","Hoán vị"],
+ 12:["Tích phân 2x","Tích phân 3x²","Cực trị","Tọa độ không gian","Khối cầu","Phương trình lôgarit"]};
+for(const g in MATH_TOPICS)SGK[g]=MATH_TOPICS[g].map((name,i)=>({id:"m"+i,name,icon:"📐",gen:()=>mathQ(MATHX[g][i]())}));
 const natT=(id,name,icon,gen)=>({id,name,icon,gen});
 const bankT=(g,id,name,icon)=>natT(id,name,icon,()=>fromBank(`${g}:${id}`));
 const mathT=g=>natT("toan","Toán","📐",()=>fromMath(g));
 const NAT={};
-[1,2,3].forEach(g=>NAT[g]=[bankT(g,"tnxh","Tự nhiên và Xã hội","🌱")]);
-[4,5].forEach(g=>NAT[g]=[bankT(g,"kh","Khoa học","🔬")]);
+[1,2,3,4,5].forEach(g=>NAT[g]=[mathT(g)]);
+[1,2,3].forEach(g=>NAT[g].push(bankT(g,"tnxh","Tự nhiên và Xã hội","🌱")));
+[4,5].forEach(g=>NAT[g].push(bankT(g,"kh","Khoa học","🔬")));
 [6,7,8,9].forEach(g=>NAT[g]=[mathT(g),bankT(g,"khtn","Khoa học tự nhiên","🔬")]);
 [10,11,12].forEach(g=>NAT[g]=[mathT(g),bankT(g,"ly","Vật lí","🧲"),bankT(g,"hoa","Hóa học","⚗️"),bankT(g,"sinh","Sinh học","🧬")]);
 
@@ -1491,7 +1512,7 @@ const NAT={};
 let sess=null,cur=null,locked=false;
 /* hai "bộ sách" dùng chung màn chọn lớp và luồng chơi */
 const BOOKS={
- sgk:{state:()=>st.sgk,topics:SGK,title:"Toán lớp 1–5",sub:"Sách giáo khoa Kết nối tri thức. Chọn lớp, rồi chọn chủ đề muốn ôn."},
+ sgk:{state:()=>st.sgk,topics:SGK,title:"Toán lớp 1–12",sub:"Chọn lớp, rồi chọn chủ đề muốn ôn."},
  nat:{state:()=>st.nat,topics:NAT,title:"Trắc nghiệm tự nhiên",sub:"Toán và khoa học lớp 1–12. Chọn lớp, rồi chọn môn."}};
 let book="sgk";
 function show(id){document.body.className=document.body.className.replace(/\bsc-\S+/g,"").trim()+" sc-"+id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
@@ -1786,7 +1807,7 @@ function renderParent(){
     return`<div class="row"><span>${TYPES[t]} <span class="tag2">Cấp ${st.m[k].lv[t]}/3</span></span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
     h+=`<div class="mh">Toán tiền tiểu học · ${v.name} (${v.range})</div>`+(rows||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`)}
   const er=UNITS.filter(u=>st.eng.stats[u.n]).map(u=>{const [c,n]=st.eng.stats[u.n];return`<div class="row"><span>${u.icon} Unit ${u.n} · ${u.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
-  for(let g=1;g<=5;g++){const rows=SGK[g].filter(t=>st.sgk.stats[g+":"+t.id]).map(t=>{const [c,n]=st.sgk.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Toán lớp ${g} (SGK)</div>`+rows}
+  for(let g=1;g<=12;g++){const rows=SGK[g].filter(t=>st.sgk.stats[g+":"+t.id]).map(t=>{const [c,n]=st.sgk.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Toán lớp ${g}</div>`+rows}
   for(const g in NAT){const rows=NAT[g].filter(t=>st.nat.stats[g+":"+t.id]).map(t=>{const [c,n]=st.nat.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Trắc nghiệm lớp ${g}</div>`+rows}
   h+=`<div class="mh">Tiếng Anh</div>`+(er||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`);
   useInit();const ud=Object.entries(st.use.days).sort().slice(-7).reverse();
