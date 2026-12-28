@@ -344,6 +344,22 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 #dinoStart{display:none;margin:12px auto 0;font-size:28px}
 #dino.ready #dinoStart{display:block}
 #dino.ready #dinoJump,#dino.ready #typeKeys{display:none}
+
+/* khủng long trên tablet: dùng hết bề ngang, khung cao gần hết màn hình, nút Nhảy nổi ở góc */
+#dino.screen{max-width:none}
+#dino.on:not(.typing){display:flex}
+#dino:not(.typing) #dinoCv{height:max(200px,calc(100dvh - 165px));flex:none}
+#dino:not(.typing):not(.ready) #dinoJump{position:fixed;right:24px;bottom:24px;z-index:6;opacity:.92}
+#dino.ready:not(.typing) #dinoCv{height:max(180px,calc(100dvh - 250px))}
+@media (min-width:700px){#typeKeys button{max-width:84px;padding:18px 0;font-size:28px}.chips button{font-size:20px;padding:10px 18px}
+  #dino.typing #dinoCv{height:max(220px,calc(100dvh - 430px))}}
+
+/* cô bé quàng khăn đỏ: 15 màn */
+#rrh #rrLv{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#rrh #rrLv .mode{padding:5px 0;min-width:0}
+@media (orientation:landscape) and (min-width:600px){#rrh #rrLv{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (orientation:portrait) and (min-width:700px){#rrh.screen{max-width:820px}#rrGrid{width:min(100%,760px,calc((100dvh - 420px) * var(--cols,5) / var(--rows,3)))}
+  .rc{font-size:clamp(18px,calc(min(100cqw,760px) / var(--cols,5) * .6),56px)}}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -2394,7 +2410,7 @@ function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on
   c.font="34px system-ui";c.textBaseline="alphabetic";DINO.clouds.forEach(cl=>{if(!DINO.over){cl.x-=.4*dt;if(cl.x<-40)cl.x=W+30}c.globalAlpha=.7;c.fillText("☁️",cl.x,cl.y+16);c.globalAlpha=1});
   c.fillStyle="#d8b57a";c.fillRect(0,G,W,3);c.fillStyle="#e8cf9f";for(let i=0,n=Math.ceil(W/53)+1;i<n;i++){const x=((i*53-DINO.dist)%(n*53)+n*53)%(n*53);c.fillRect(x,G+10+(i%3)*8,10,3)}
   DINO.obs.forEach(o=>{c.font=o.s+"px system-ui";for(let k=0;k<o.n;k++)c.fillText("🌵",o.x+k*o.s*.62,G+4)});
-  const bob=DINO.y===0&&!DINO.over?Math.abs(Math.sin(DINO.t/4))*2:0;c.font="46px system-ui";c.save();c.translate(78,G+DINO.y-bob+2);c.scale(-1,1);c.fillText(DINO.over?"😵":"🦖",0,0);c.restore();
+  const bob=DINO.y===0&&!DINO.over?Math.abs(Math.sin(DINO.t/4))*2:0;c.font="60px system-ui";c.save();c.translate(78,G+DINO.y-bob+2);c.scale(-1,1);c.fillText(DINO.over?"😵":"🦖",0,0);c.restore();
   if(typing()&&DINO.started&&!DINO.over&&!idle)typeDraw(c,G);
   if(DINO.over){c.fillStyle="rgba(60,40,90,.7)";c.font="800 26px system-ui";c.textAlign="center";c.fillText(dinoLives()>0?"Ôi! Chạm để chơi tiếp":"Hết mạng rồi!",W/2,80,W-24);c.textAlign="left"}
   else if(!DINO.started){c.fillStyle="rgba(60,40,90,.7)";c.font="800 18px system-ui";c.textAlign="center";c.fillText("Chọn cách chơi rồi bấm ▶ Chơi",W/2,60,W-24);c.textAlign="left"}
@@ -2421,13 +2437,13 @@ function rrRouteCost(key){return key.split(";").slice(1,-1).reduce((n,c)=>{const
 function rrWalletUI(){const av=(st.wallet||0)-rrReserved(),min=Math.min(...rr.routes.map(rrRouteCost));
   $("rrWallet").innerHTML=`Sao của bé: <b>${av} ⭐</b><small>Đường rẻ nhất cần ${min} ⭐${(st.wallet||0)<min?" · làm bài để kiếm thêm sao nhé!":""}</small>`}
 function rrFoundUI(){rrWalletUI();const f=(st.rr&&st.rr.found&&st.rr.found[rr.lv])||[];$("rrFound").innerHTML="Đường đã tìm: "+rr.routes.map((_,i)=>`<span class="${f.includes(i)?"on":""}">⭐</span>`).join("")+` <small style="font-size:14px;color:var(--muted)">${f.length}/${rr.routes.length}</small>`;
-  $("rrLv").querySelectorAll(".mode").forEach((b,i)=>{const ff=(st.rr&&st.rr.found&&st.rr.found[i])||[];const tot=rrRoutes(RRH[i]).length;b.innerHTML=`<b>Màn ${i+1}${ff.length>=tot?" ⭐":""}</b>`})}
+  $("rrLv").querySelectorAll(".mode").forEach((b,i)=>{const ff=(st.rr&&st.rr.found&&st.rr.found[i])||[];const tot=rrRoutes(RRH[i]).length;b.innerHTML=`<b>${i+1}${ff.length>=tot?"⭐":""}</b>`})}
 /* bản đồ màn 3-5 đổi (bản 2): bỏ các đường đã tìm trên bản đồ cũ */
 function rrMigrate(){if(!st.rr||st.rr.ver===2)return;const found=st.rr.found||{};st.rr={...st.rr,ver:2,found:{0:found[0]||[],1:found[1]||[]}};save()}
 function rrOpen(lv){rrMigrate();clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;rr.routes=rrRoutes(L);
   const g=$("rrGrid");g.style.setProperty("--cols",rr.w);g.style.setProperty("--rows",rr.h);g.style.gridTemplateColumns=`repeat(${rr.w},minmax(0,1fr))`;g.innerHTML="";
   L.t.forEach((row,y)=>row.split("").forEach((ch,x)=>{const d=document.createElement("div");d.className="rc "+ch;d.dataset.x=x;d.dataset.y=y;g.appendChild(d)}));
-  rrDraw();$("rrLv").innerHTML=RRH.map((_,i)=>`<button class="mode${i===rr.lv?" sel":""}" data-l="${i}"><b>Màn ${i+1}</b></button>`).join("");
+  rrDraw();$("rrLv").innerHTML=RRH.map((_,i)=>`<button class="mode${i===rr.lv?" sel":""}" data-l="${i}" aria-label="Màn ${i+1}"><b>${i+1}</b></button>`).join("");
   $("rrLv").querySelectorAll(".mode").forEach(b=>b.onclick=()=>rrOpen(+b.dataset.l));
   rrFoundUI();$("rrMsg").textContent=L.say;$("rrWin").classList.remove("on");show("rrh")}
 function rrCh(x,y){return RRH[rr.lv].t[y][x]}
@@ -2449,7 +2465,8 @@ function rrCheck(){if(rr.busy)return;const p=rrPath();if(!p)return;rr.busy=true;
 function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");girl.textContent="👧";girl.style.cssText=`font-size:${Math.round(g.firstElementChild.offsetWidth*.7)}px;`+"position:absolute;transition:left .35s linear,top .35s linear;z-index:5;pointer-events:none;line-height:1";
   g.style.position="relative";g.appendChild(girl);const cell=(x,y)=>g.children[y*rr.w+x];let i=0;
   const place=()=>{const c=cell(p[i][0],p[i][1]);girl.style.left=(c.offsetLeft+c.offsetWidth*.12)+"px";girl.style.top=(c.offsetTop+c.offsetHeight*.1)+"px"};
-  place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin(p);return}place();blip(300+i*30,.08,"triangle")},380)}
+  const ms=Math.max(170,Math.min(380,7000/p.length));girl.style.transitionDuration=(ms/1000)+"s";   // đường dài thì đi nhanh hơn
+  place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin(p);return}place();blip(300+(i%20)*30,.08,"triangle")},ms)}
 function rrWin(p){burst($("rrGrid"));blip(660,.25,"triangle");setTimeout(()=>blip(880,.3,"triangle"),200);
   if(!st.rr)st.rr={done:0,cur:0,ver:2};if(!st.rr.found)st.rr.found={};const f=st.rr.found[rr.lv]||(st.rr.found[rr.lv]=[]);
   const key=p.map(q=>q.join(",")).join(";");let idx=rr.routes.indexOf(key);const isNew=idx>=0&&!f.includes(idx);if(isNew)f.push(idx);
@@ -2505,6 +2522,19 @@ function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<5;i++){const
   s.style.left=(r.left+r.width/2-22)+"px";s.style.top=(r.top)+"px";s.style.setProperty("--dx",(ri(-90,90))+"px");s.style.animationDelay=(i*60)+"ms";
   document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1400)}
+
+/* ---- js/08b-rrh-levels.js ---- */
+/* ================= Cô bé quàng khăn đỏ: màn 6-15 (mê cung có ngõ cụt, sinh bằng chương trình) ================= */
+RRH.push({t:["F.F.....F","F.F.FFF.F","F...F.W.F","F.F.F.FFF","G...F...H","FRFFF.R.F","F...F.F.F","F.F.FFF.F","F.F.....F"],say:"Màn 6. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có hai đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.F...F.F","F.FRF.F.F","F.....F.F","F.FFFFF.F","G.F.....H","F.F.FRFWF","F.F.F...F","F.F.F.F.F","F.F.....F","F.F.FFR.F","F...F...F"],say:"Màn 7. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có ba đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.F.....F","F.F.FFF.F","F.F...F.F","F.RRF.F.F","G...F.F.H","F.F.FRF.F","FW....F.F","FFF.RFF.F","F...F...F","FWFFF.FFF","F.......F"],say:"Màn 8. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có hai đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F...FW....F","F.F.F.FWF.F","F.F.F...F.F","F.FFR.FFF.F","G...F.F...H","F.F.F.F.RRF","F.R.F.F...F","F.R.F.FRF.F","F.F.....F.F","F.FFFRFFF.F","F.........F"],say:"Màn 9. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có ba đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.......F.F","FFFFF.F.F.F","F...F.F...F","F.FFF.FFFFF","G...F.F...H","FFF.F.F.F.F","F..WF...F.F","F.F.FFFFF.F","F...F.W.F.F","F.RFF.F.F.F","F....WF...F"],say:"Màn 10. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có hai đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F...F.....F","F.R.FFRRF.F","F.F......WF","F.FFF.FFF.F","F.F...F...F","F.FWF.F.FFF","G.F...F.F.H","F.F.FFF.F.F","F.F...W...F","F.FFFFFFR.F","F.F...F...F","F.F.R.F.FFF","F...F.F...F"],say:"Màn 11. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có ba đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.....F...F","F.F.FFF.F.F","F.F.F...F.F","FFF.F.FFF.F","F...F.F.R.F","F.FFFFF.F.F","G...F.....H","F.F.F.FFFFF","F.FWF.....F","F.F.FFRFFWF","F.F.....F.F","F.F.F.FFR.F","F.FW......F"],say:"Màn 12. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có hai đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F...F.....F","F.F.F.F.FRF","F.F...F.F.F","F.F.R.F.F.F","F.F..WF.R.F","F.F.R.FFF.F","G.F.F..WF.H","F.F.F.R.F.F","F.F.R.F.F.F","FWFRR.F.F.F","F...F.F.FWF","F.F.F.F.F.F","F.F...F...F"],say:"Màn 13. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có ba đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.F.F.....F","F.R.F.F.F.F","F...R.F.F.F","F.FRRFF.FFF","F.....F...F","FRFFF.FFR.F","G.....F...H","F.RFFFF.F.F","F...F...F.F","FFF.F.FWFFF","F...F.F...F","F.FFFFR.F.F","F.R.W.F..WF","F.F.F.FFF.F","FW..F.....F"],say:"Màn 14. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có hai đường đến nhà bà, con tìm hết nhé!"});
+RRH.push({t:["F.W....W..F","F.RFRFF.FRF","F...F.F...F","F.F.F.FFF.F","F...F.F...F","FFF.F.F.F.F","G.F...F.F.H","F.F.FWF.FFF","F.R.F.F...F","F.F.F.FFF.F","F.F.FW....F","F.F.FFFFFFF","F...F.....F","F.FFFFFFR.F","F.........F"],say:"Màn 15. Đường quanh co hơn, có ngõ cụt. Gặp sói thì chạm để thả bươm bướm. Có ba đường đến nhà bà, con tìm hết nhé!"});
 
 /* ---- js/09-end-stickers.js ---- */
 /* ================= end + stickers ================= */
@@ -3206,7 +3236,7 @@ function dinoRestart(){DINO.started=false;$("dino").classList.add("ready");typeR
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261228060713";
+const BUILD="20261228061312";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
