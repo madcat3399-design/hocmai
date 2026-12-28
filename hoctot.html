@@ -288,7 +288,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
  #mmMap svg{max-height:calc(100dvh - 165px)}
  #dino.on{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto 1fr;column-gap:14px;align-content:start}
  #dino .top,#dino>.sub{grid-column:1/-1}
- #dinoCv{max-height:calc(100dvh - 100px);object-fit:contain}
+ #dino #dinoCv{height:calc(100dvh - 130px)}
  #dino .dinoSide .sub{font-size:14px}
  #rrh .rrBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:14px}
  #rrh .rrInfo{grid-column:1;grid-row:1}#rrh .rrMore{grid-column:1;grid-row:2}
@@ -333,11 +333,17 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 #typeKeys button.next{background:var(--accent);color:#fff}
 #dino.typing #dinoJump{display:none}
 #dino.on.typing{display:block}
-#dino.typing #dinoCv{display:block;margin:0 auto;max-height:max(140px,calc(100dvh - 330px))}
+#dino.typing #dinoCv{display:block;height:max(170px,calc(100dvh - 370px))}
 @media (max-height:500px){#dino.typing #dinoHelp,#dino.typing .dinoSide{display:none}
-  #dino.typing #dinoCv{max-height:calc(100dvh - 250px);min-height:120px}
+  #dino.typing #dinoCv{height:max(120px,calc(100dvh - 250px))}
   #typeKeys button{padding:5px 0;font-size:18px}#typeKeys div{margin-top:3px}
   #dino.typing .dinoBar{margin:0 0 4px}.chips button{padding:4px 10px}}
+
+/* khủng long: khung cao theo màn hình, nút Chơi */
+#dinoCv{display:block;height:max(220px,calc(100dvh - 390px))}
+#dinoStart{display:none;margin:12px auto 0;font-size:28px}
+#dino.ready #dinoStart{display:block}
+#dino.ready #dinoJump,#dino.ready #typeKeys{display:none}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -403,6 +409,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <p class="sub" id="dinoHelp" style="margin:8px 0">Chạm vào màn hình hoặc bấm phím cách để nhảy.</p>
   <div class="dinoBar"><div id="dinoModes" class="chips"></div><div id="typeLevels" class="chips"></div></div>
   <canvas id="dinoCv" width="360" height="200" style="width:100%;border-radius:22px;background:#fff8e6;box-shadow:inset 0 0 0 3px var(--line);touch-action:manipulation"></canvas>
+  <button class="big" id="dinoStart">▶ Chơi</button>
   <div id="typeKeys"></div>
   <div class="dinoSide"><div style="text-align:center;margin-top:14px"><button class="big" id="dinoJump" style="font-size:26px">⬆ Nhảy</button></div>
   <p class="sub" id="dinoBest" style="text-align:center;margin-top:10px"></p>
@@ -2357,17 +2364,24 @@ function dinoReset(){Object.assign(DINO,{y:0,vy:0,over:false,obs:[],dist:0,speed
 function dinoLives(){return st.wallet||0}
 function dinoLivesUI(){$("dinoLives").textContent="❤️ "+dinoLives()}
 function dinoNoLives(){toast("Hết mạng rồi! Làm bài để kiếm thêm sao nhé");say("Con hết mạng rồi. Làm bài để kiếm thêm sao nhé!")}
-function dinoJump(){if(!DINO.on)return;if(DINO.over){if(performance.now()-DINO.overAt>450){if(dinoLives()>0)dinoContinue();else dinoNoLives()}return}
+function dinoStart(){DINO.started=true;DINO.last=performance.now();$("dino").classList.remove("ready");typeKeysUI();if(dinoLives()<=0)dinoNoLives()}
+/* khung nhìn: phóng to theo màn hình; chế độ gõ cần rộng hơn để đủ chỗ cho chữ */
+function dinoView(cv,c){
+  const cssW=cv.clientWidth||360,cssH=cv.clientHeight||200,dpr=window.devicePixelRatio||1,s=Math.min(cssW/(typing()?360:260),cssH/200);
+  const pw=Math.round(cssW*dpr),ph=Math.round(cssH*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+  c.setTransform(s*dpr,0,0,s*dpr,0,0);
+  const W=cssW/s,H=cssH/s,G=Math.max(160,Math.round(H*.72));DINO.W=W;return{W,H,G}}
+function dinoJump(){if(!DINO.on||!DINO.started)return;if(DINO.over){if(performance.now()-DINO.overAt>450){if(dinoLives()>0)dinoContinue();else dinoNoLives()}return}
   if(dinoLives()<=0){dinoNoLives();return}
   if(typing())return;                                     // chế độ gõ phím: nhảy bằng cách gõ
   if(DINO.y===0){DINO.vy=-12.2;blip(380,.12)}}
 /* chơi tiếp sau khi mất mạng: giữ điểm, dọn xương rồng */
 function dinoContinue(){Object.assign(DINO,{y:0,vy:0,over:false,obs:[],gap:260})}
-function dinoOpen(){show("dino");dinoRestart();DINO.on=true;DINO.last=performance.now();cancelAnimationFrame(DINO.raf);DINO.raf=requestAnimationFrame(dinoLoop);if(dinoLives()<=0)dinoNoLives()}
+function dinoOpen(){show("dino");dinoRestart();DINO.on=true;DINO.last=performance.now();cancelAnimationFrame(DINO.raf);DINO.raf=requestAnimationFrame(dinoLoop)}
 function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on=false;return}
-  const dt=Math.max(0,Math.min(2.2,(now-DINO.last)/16.67));DINO.last=now;const cv=$("dinoCv"),c=cv.getContext("2d"),W=360,H=200,G=160;
+  const dt=Math.max(0,Math.min(2.2,(now-DINO.last)/16.67));DINO.last=now;const cv=$("dinoCv"),c=cv.getContext("2d"),{W,H,G}=dinoView(cv,c);
   const idle=dinoLives()<=0;
-  if(!DINO.over&&!idle){DINO.t+=dt;DINO.dist+=DINO.speed*dt;DINO.speed=Math.min(8.5,4+DINO.dist/2500);
+  if(DINO.started&&!DINO.over&&!idle){DINO.t+=dt;DINO.dist+=DINO.speed*dt;DINO.speed=Math.min(7.5,3.2+DINO.dist/2500);
     if(DINO.y<0||DINO.vy<0){DINO.vy+=.62*dt;DINO.y+=DINO.vy*dt;if(DINO.y>=0){DINO.y=0;DINO.vy=0}}
     if(typing())typeStep(dt);else{
     DINO.gap-=DINO.speed*dt;
@@ -2378,20 +2392,21 @@ function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on
     if(!typing())$("dinoScore").textContent=String(Math.floor(DINO.dist/10))}
   c.clearRect(0,0,W,H);c.fillStyle="#fff8e6";c.fillRect(0,0,W,H);
   c.font="34px system-ui";c.textBaseline="alphabetic";DINO.clouds.forEach(cl=>{if(!DINO.over){cl.x-=.4*dt;if(cl.x<-40)cl.x=W+30}c.globalAlpha=.7;c.fillText("☁️",cl.x,cl.y+16);c.globalAlpha=1});
-  c.fillStyle="#d8b57a";c.fillRect(0,G,W,3);c.fillStyle="#e8cf9f";for(let i=0;i<14;i++){const x=((i*53-DINO.dist*1)%W+W)%W;c.fillRect(x,G+10+(i%3)*8,10,3)}
+  c.fillStyle="#d8b57a";c.fillRect(0,G,W,3);c.fillStyle="#e8cf9f";for(let i=0,n=Math.ceil(W/53)+1;i<n;i++){const x=((i*53-DINO.dist)%(n*53)+n*53)%(n*53);c.fillRect(x,G+10+(i%3)*8,10,3)}
   DINO.obs.forEach(o=>{c.font=o.s+"px system-ui";for(let k=0;k<o.n;k++)c.fillText("🌵",o.x+k*o.s*.62,G+4)});
   const bob=DINO.y===0&&!DINO.over?Math.abs(Math.sin(DINO.t/4))*2:0;c.font="46px system-ui";c.save();c.translate(78,G+DINO.y-bob+2);c.scale(-1,1);c.fillText(DINO.over?"😵":"🦖",0,0);c.restore();
-  if(typing()&&!DINO.over&&!idle)typeDraw(c);
-  if(DINO.over){c.fillStyle="rgba(60,40,90,.7)";c.font="800 26px system-ui";c.textAlign="center";c.fillText(dinoLives()>0?"Ôi! Chạm để chơi tiếp":"Hết mạng rồi!",W/2,80);c.textAlign="left"}
-  else if(idle){c.fillStyle="rgba(60,40,90,.7)";c.font="800 22px system-ui";c.textAlign="center";c.fillText("Làm bài để kiếm sao nhé!",W/2,80);c.textAlign="left"}
+  if(typing()&&DINO.started&&!DINO.over&&!idle)typeDraw(c,G);
+  if(DINO.over){c.fillStyle="rgba(60,40,90,.7)";c.font="800 26px system-ui";c.textAlign="center";c.fillText(dinoLives()>0?"Ôi! Chạm để chơi tiếp":"Hết mạng rồi!",W/2,80,W-24);c.textAlign="left"}
+  else if(!DINO.started){c.fillStyle="rgba(60,40,90,.7)";c.font="800 18px system-ui";c.textAlign="center";c.fillText("Chọn cách chơi rồi bấm ▶ Chơi",W/2,60,W-24);c.textAlign="left"}
+  else if(idle){c.fillStyle="rgba(60,40,90,.7)";c.font="800 22px system-ui";c.textAlign="center";c.fillText("Làm bài để kiếm sao nhé!",W/2,80,W-24);c.textAlign="left"}
   DINO.raf=requestAnimationFrame(dinoLoop)}
 /* ---- cô bé quàng khăn đỏ ---- */
 const RRH=[
  {t:["F...F","G.R.H","F...F"],say:"Cô bé quàng khăn đỏ muốn đến nhà bà. Giữa có dòng sông, con đi vòng bên trên hoặc bên dưới đều được. Có hai đường, con tìm hết nhé!"},
  {t:["F.....F","F.RRR.F","G.....H","F.FFF.F","F.....F"],say:"Có ba con đường đến nhà bà: đường giữa, đường trên và đường dưới. Con xếp đường nào cũng được, rồi thử tìm đường khác nhé!"},
- {t:["F...F","G.R.H","F.W.F"],say:"Phía dưới có con sói. Chạm vào sói để thả bươm bướm cho sói đuổi theo. Có hai đường, con thử cả hai nhé!"},
- {t:["F..W..F","F.RRR.F","G..R..H","F.FFF.F","F.W.W.F"],say:"Đường giữa bị sông chắn. Đường trên có một con sói, đường dưới có hai con sói. Con thả bươm bướm cho sói rồi đến nhà bà nhé. Có hai đường!"},
- {t:["F..W...F","F.RRRR.F","G......H","F.FFFF.F","F.W..W.F"],say:"Màn cuối. Có ba đường: đường giữa không có sói, đường trên có một sói, đường dưới có hai sói. Con thử tìm hết ba đường nhé!"}
+ {t:["FFF...F","F...F.F","F.FFF.F","G.RRR.H","F.FFF.F","F.F.W.F","F...FFF"],say:"Đường đi giờ dài hơn. Phía dưới có con sói, con chạm vào sói để thả bươm bướm cho sói đuổi theo. Có hai đường, con thử cả hai nhé!"},
+ {t:["F...F...F","F.F.W.F.F","F.FFFFF.F","G.FRRRF.H","F.FFFFF.F","F.F...F.F","F.W.F.W.F"],say:"Dòng sông chắn ở giữa. Đường trên có một con sói, đường dưới có hai con sói. Con thả bươm bướm cho sói rồi đến nhà bà nhé. Có hai đường!"},
+ {t:["F...F...F","F.F.W.F.F","F.FFFFF.F","F.FFFFF.F","G...R...H","F.F...F.F","F.FFFFF.F","F.F...F.F","F.W.F.W.F"],say:"Màn cuối. Có ba đường: đường giữa không có sói, đường trên có một sói, đường dưới có hai sói. Con thử tìm hết ba đường nhé!"}
 ];
 let rr={lv:0,cells:[],placed:null,w:0,h:0,busy:false,mode:0};
 function rrFix(){/* màn 5 cần đường vượt sông: sông ở cột 4 nên đã chặn kín cột */}
@@ -2407,7 +2422,9 @@ function rrWalletUI(){const av=(st.wallet||0)-rrReserved(),min=Math.min(...rr.ro
   $("rrWallet").innerHTML=`Sao của bé: <b>${av} ⭐</b><small>Đường rẻ nhất cần ${min} ⭐${(st.wallet||0)<min?" · làm bài để kiếm thêm sao nhé!":""}</small>`}
 function rrFoundUI(){rrWalletUI();const f=(st.rr&&st.rr.found&&st.rr.found[rr.lv])||[];$("rrFound").innerHTML="Đường đã tìm: "+rr.routes.map((_,i)=>`<span class="${f.includes(i)?"on":""}">⭐</span>`).join("")+` <small style="font-size:14px;color:var(--muted)">${f.length}/${rr.routes.length}</small>`;
   $("rrLv").querySelectorAll(".mode").forEach((b,i)=>{const ff=(st.rr&&st.rr.found&&st.rr.found[i])||[];const tot=rrRoutes(RRH[i]).length;b.innerHTML=`<b>Màn ${i+1}${ff.length>=tot?" ⭐":""}</b>`})}
-function rrOpen(lv){clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;rr.routes=rrRoutes(L);
+/* bản đồ màn 3-5 đổi (bản 2): bỏ các đường đã tìm trên bản đồ cũ */
+function rrMigrate(){if(!st.rr||st.rr.ver===2)return;const found=st.rr.found||{};st.rr={...st.rr,ver:2,found:{0:found[0]||[],1:found[1]||[]}};save()}
+function rrOpen(lv){rrMigrate();clearInterval(rr.iv);rr.lv=lv==null?(st.rr&&st.rr.cur)||0:lv;const L=RRH[rr.lv];rr.h=L.t.length;rr.w=L.t[0].length;rr.placed=L.t.map(r=>r.split("").map(()=>false));rr.busy=false;rr.routes=rrRoutes(L);
   const g=$("rrGrid");g.style.setProperty("--cols",rr.w);g.style.setProperty("--rows",rr.h);g.style.gridTemplateColumns=`repeat(${rr.w},minmax(0,1fr))`;g.innerHTML="";
   L.t.forEach((row,y)=>row.split("").forEach((ch,x)=>{const d=document.createElement("div");d.className="rc "+ch;d.dataset.x=x;d.dataset.y=y;g.appendChild(d)}));
   rrDraw();$("rrLv").innerHTML=RRH.map((_,i)=>`<button class="mode${i===rr.lv?" sel":""}" data-l="${i}"><b>Màn ${i+1}</b></button>`).join("");
@@ -2434,7 +2451,7 @@ function rrWalk(p){const g=$("rrGrid");const girl=document.createElement("div");
   const place=()=>{const c=cell(p[i][0],p[i][1]);girl.style.left=(c.offsetLeft+c.offsetWidth*.12)+"px";girl.style.top=(c.offsetTop+c.offsetHeight*.1)+"px"};
   place();const stepI=rr.iv=setInterval(()=>{i++;if(i>=p.length){clearInterval(stepI);rrWin(p);return}place();blip(300+i*30,.08,"triangle")},380)}
 function rrWin(p){burst($("rrGrid"));blip(660,.25,"triangle");setTimeout(()=>blip(880,.3,"triangle"),200);
-  if(!st.rr)st.rr={done:0,cur:0};if(!st.rr.found)st.rr.found={};const f=st.rr.found[rr.lv]||(st.rr.found[rr.lv]=[]);
+  if(!st.rr)st.rr={done:0,cur:0,ver:2};if(!st.rr.found)st.rr.found={};const f=st.rr.found[rr.lv]||(st.rr.found[rr.lv]=[]);
   const key=p.map(q=>q.join(",")).join(";");let idx=rr.routes.indexOf(key);const isNew=idx>=0&&!f.includes(idx);if(isNew)f.push(idx);
   const spent=rrReserved();st.wallet=Math.max(0,(st.wallet||0)-spent);st.rr.done=Math.max(st.rr.done,rr.lv+1);save();rr.placed=rr.placed.map(r=>r.map(()=>false));rrFoundUI();
   const left=rr.routes.length-f.length,last=rr.lv>=RRH.length-1;
@@ -2455,7 +2472,8 @@ $("dinoEarn").onclick=()=>{DINO.on=false;goHome()};
 $("rrhBtn").onclick=()=>rrOpen(0);$("rrBack").onclick=()=>{clearInterval(rr.iv);rr.busy=false;show("fun")};
 $("rrReset").onclick=()=>rrOpen(rr.lv);$("rrAgain").onclick=()=>rrOpen(rr.lv);$("rrNext").onclick=()=>rrOpen(rr.lv+1);$("rrEarn").onclick=()=>{clearInterval(rr.iv);rr.busy=false;goHome()};$("rrSay").onclick=()=>say(RRH[rr.lv].say);
 (()=>{const cv=$("dinoCv");cv.addEventListener("pointerdown",e=>{e.preventDefault();dinoJump()});$("dinoJump").addEventListener("pointerdown",e=>{e.preventDefault();dinoJump()});
-  document.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="ArrowUp")&&$("dino").classList.contains("on")){e.preventDefault();dinoJump()}})})();
+  $("dinoStart").onclick=()=>{$("dinoStart").blur();dinoStart()};
+  document.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="ArrowUp")&&$("dino").classList.contains("on")){e.preventDefault();if(DINO.started)dinoJump();else dinoStart()}})})();
 let kpVal="";
 function kpShow(){const t=$("kpTxt");if(t)t.textContent=kpVal||"…"}
 function kpPress(k){if(locked)return;
@@ -3128,7 +3146,7 @@ function typeSpawn(){
   const L=TYPE_LV[typeLv()];if(!TYPE.bag.length)TYPE.bag=shuffle(L.words);
   const w=TYPE.bag.pop(),[text,mean]=Array.isArray(w)?w:[w,""];
   const secs=L.secs*Math.max(.55,1-TYPE.cleared*.015);           // càng gõ được nhiều càng nhanh
-  DINO.obs.push({x:380,n:1,s:40,text,mean,done:0,v:(380-62)/(secs*60)});typeKeysUI()}
+  const x=DINO.W+20;DINO.obs.push({x,n:1,s:40,text,mean,done:0,v:(x-62)/(secs*60)});typeKeysUI()}
 function typeTarget(){return DINO.obs.find(o=>o.done<o.text.length)}
 function typeStep(dt){
   if(!DINO.obs.some(o=>o.x>20))typeSpawn();
@@ -3138,7 +3156,7 @@ function typeStep(dt){
   DINO.obs=DINO.obs.filter(o=>o.x>-80);
   $("dinoScore").textContent=String(TYPE.cleared)}
 function typeKey(ch){
-  if(!DINO.on||DINO.over||dinoLives()<=0)return;
+  if(!DINO.on||!DINO.started||DINO.over||dinoLives()<=0)return;
   const o=typeTarget();if(!o)return;
   if(ch!==o.text[o.done]){blip(160,.1,"square");return}
   o.done++;TYPE.keys++;blip(620,.05);
@@ -3146,17 +3164,17 @@ function typeKey(ch){
     if(TYPE.cleared>(best[typeLv()]||0)){st.dinoType={...best,[typeLv()]:TYPE.cleared};save()}
     dinoBestUI();if(o.mean)say(o.text,"en")}
   typeKeysUI()}
-function typeDraw(c){
+function typeDraw(c,G){
   c.textAlign="center";
   for(const o of DINO.obs){if(o.done>=o.text.length)continue;
     c.font="800 24px ui-monospace,monospace";
-    const full=c.measureText(o.text).width,x=Math.min(360-full/2-8,Math.max(full/2+8,o.x+12));
-    c.fillStyle="#fff";c.fillRect(x-full/2-6,58,full+12,32);
+    const full=c.measureText(o.text).width,x=Math.min(DINO.W-full/2-8,Math.max(full/2+8,o.x+12));
+    c.fillStyle="#fff";c.fillRect(x-full/2-6,G-102,full+12,32);
     c.textAlign="left";const head=o.text.slice(0,o.done);
-    c.fillStyle="#2e9e5b";c.fillText(head,x-full/2,82);
-    c.fillStyle="#3c285a";c.fillText(o.text.slice(o.done),x-full/2+c.measureText(head).width,82);
+    c.fillStyle="#2e9e5b";c.fillText(head,x-full/2,G-78);
+    c.fillStyle="#3c285a";c.fillText(o.text.slice(o.done),x-full/2+c.measureText(head).width,G-78);
     c.textAlign="center";
-    if(o.mean){c.font="600 15px system-ui";c.fillStyle="#7a6a92";c.fillText(o.mean,x,108)}}
+    if(o.mean){c.font="600 15px system-ui";c.fillStyle="#7a6a92";c.fillText(o.mean,x,G-52)}}
   c.textAlign="left"}
 /* tô sáng phím cần bấm tiếp theo */
 function typeKeysUI(){const o=typeTarget(),next=o?o.text[o.done]:"";
@@ -3170,7 +3188,7 @@ function dinoModeUI(){
   $("dinoHelp").textContent=typing()?"Gõ đúng chữ trên màn để khủng long nhảy qua.":"Chạm vào màn hình hoặc bấm phím cách để nhảy.";
   $("dinoModes").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",b.dataset.m===(st.dinoMode||"tap")));
   $("typeLevels").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",+b.dataset.lv===typeLv()))}
-function dinoRestart(){typeReset();dinoReset();dinoModeUI();dinoBestUI();typeKeysUI()}
+function dinoRestart(){DINO.started=false;$("dino").classList.add("ready");typeReset();dinoReset();dinoModeUI();dinoBestUI();typeKeysUI()}
 (()=>{
   const chip=(host,text,key,val,fn)=>{const b=document.createElement("button");b.textContent=text;b.dataset[key]=val;b.onclick=()=>{b.blur();fn();save();dinoRestart()};$(host).appendChild(b)};
   chip("dinoModes","👆 Chạm nhảy","m","tap",()=>{st.dinoMode="tap"});
@@ -3183,6 +3201,25 @@ function dinoRestart(){typeReset();dinoReset();dinoModeUI();dinoBestUI();typeKey
     if(!typing()||!$("dino").classList.contains("on")||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
     if(/^[a-z]$/i.test(e.key)){e.preventDefault();typeKey(e.key.toLowerCase())}});
 })();
+
+/* ---- js/15-update.js ---- */
+/* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
+   build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
+   so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
+const BUILD="20261228060713";
+async function checkUpdate(){
+  if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
+  try{
+    const res=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!res.ok)return;
+    const v=(await res.text()).trim();
+    if(!/^\d+$/.test(v)||v<=BUILD||sessionStorage.getItem("upd")===v||!$("home").classList.contains("on"))return;
+    sessionStorage.setItem("upd",v);                     // chỉ thử tải lại 1 lần cho mỗi bản, tránh lặp
+    location.replace(location.pathname+"?v="+v);
+  }catch(e){console.warn("Không kiểm tra được bản mới",e)}       // mất mạng: dùng bản đang có
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
+setInterval(checkUpdate,5*60*1000);
+checkUpdate();
 </script>
 </body>
 </html>
