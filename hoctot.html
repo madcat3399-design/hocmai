@@ -207,6 +207,47 @@ h2{margin:8px 0 2px;font-size:28px}
 /* trắc nghiệm tự nhiên: 12 lớp xuống 2 hàng, đáp án chữ dài mỗi đáp án 1 dòng */
 #gradeTabs{flex-wrap:wrap}#gradeTabs .mode{flex:1 0 14%}
 .ch.sg.txt{flex-basis:100%;min-height:58px;font-size:20px;padding:8px 14px}
+/* sơ đồ tư duy */
+.mmTools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 4px}
+#mmMap{overflow:auto;background:var(--card);border-radius:20px;padding:6px;box-shadow:0 4px 0 var(--line);max-height:70vh}
+#mmForm label{display:block;font-weight:800;margin-top:14px}
+#mmForm input{flex:1;width:100%;min-width:0;font-family:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+.mmBr{border-left:6px solid;padding-left:10px;margin:14px 0}
+.mmRow{display:flex;gap:6px;margin-top:6px}.mmRow.kid{margin-left:18px}.mmRow button{width:42px;color:var(--muted);font-size:18px}
+/* ---- trang chủ: lưới ô màu, tự đổi bố cục theo màn dọc / ngang ---- */
+#home{max-width:1100px;gap:14px;padding:14px 14px 24px}
+#home .hero{width:100%;border-radius:32px;padding:22px 12px 16px;color:#fff;background:radial-gradient(circle at 85% 10%,#ffd36b 0 18%,transparent 19%),linear-gradient(135deg,#ff9d4d,#f2641a 60%,#d9487a);box-shadow:0 10px 24px rgba(217,90,34,.28)}
+#home .hero h1{color:#fff;font-size:38px;margin:0}
+#home .mascot{font-size:68px}
+#home .pills{flex-wrap:wrap;margin:8px 0 0}
+#home .pill{background:rgba(255,255,255,.93);color:#3b2f2a;font-size:16px;padding:3px 12px}
+.homeMain{width:100%;display:flex;flex-direction:column;gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles .subj{grid-column:1/-1;background:var(--soft);padding:8px;border-radius:30px}
+.tile{--c:#f2641a;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:128px;padding:14px;border-radius:26px;text-align:left;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));background-color:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 68%,#000),0 12px 20px rgba(60,40,30,.14);transition:transform .1s,filter .1s}
+.tile:active{transform:translateY(4px)}
+@media (hover:hover){.tile:hover{transform:translateY(-3px);filter:brightness(1.06)}}
+.tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.tile .e{font-size:40px;line-height:1;margin-bottom:auto}
+.tile b{font-size:21px;font-weight:800;line-height:1.1}
+.tile small{font-size:13px;font-weight:700;line-height:1.2;opacity:.95}
+.subj .tile{width:100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:92px}
+.subj .tile .e{margin:0;font-size:46px}.subj .tile b{font-size:30px;margin-right:auto}.subj .tile small{max-width:42%;text-align:right}
+.t-blue{--c:#2b76c9}.t-green{--c:#1d8550}.t-teal{--c:#0d7d79}.t-purple{--c:#8d46b8}.t-red{--c:#cc4650}.t-amber{--c:#a86f00}
+.homeFoot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+body.sc-home #musicBtn{top:22px;right:22px}body.sc-home #usePill{top:26px;left:22px}
+/* tablet cầm dọc */
+@media (min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:160px}}
+/* màn ngang: khung chào bên trái, các ô bên phải */
+@media (orientation:landscape) and (min-width:600px){
+ #home.on{flex-direction:row;align-items:stretch}
+ #home .hero{width:clamp(180px,27%,300px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;position:sticky;top:14px;height:calc(100dvh - 28px)}
+ .homeMain{flex:1;min-width:0;justify-content:center}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tile{min-height:112px}.subj .tile{min-height:72px}
+ body.sc-home #musicBtn{top:auto;bottom:22px;right:auto;left:30px}
+}
+.dlToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;background:#3b2f2a;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;white-space:nowrap}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -220,20 +261,26 @@ h2{margin:8px 0 2px;font-size:28px}
 <div id="usePill" title="Thời gian đã dùng hôm nay">⏱ 0:00</div>
 <div id="restOv"><div class="box"><div class="em">😴</div><h2>Đã học 30 phút rồi!</h2><p>Con nghỉ mắt một chút nhé. Nhìn ra xa, uống nước, đứng dậy vận động.</p><button id="restGo">Nghỉ ngơi thôi</button><button class="alt" id="restMore">Học tiếp</button></div></div>
 <section id="home" class="screen on">
-  <div class="mascot">🦊</div>
-  <h1>Bé học vui</h1>
-  <div class="pills"><span class="pill">Hôm nay <span id="todayStars">0</span> ⭐</span><span class="pill">👛 <span id="walletN">0</span> ⭐</span><span class="pill">📒 <span id="stkCount">0</span>/40</span></div>
-  <div class="subj">
-    <button class="sbig" id="mathBtn"><span class="e">🔢</span><span><b>Toán</b><small>Chọn mức rồi chạm vào đây</small></span></button>
-    <div class="modes" id="modes"></div>
+  <header class="hero">
+    <div class="mascot">🦊</div>
+    <h1>Bé học vui</h1>
+    <div class="pills"><span class="pill">Hôm nay <span id="todayStars">0</span> ⭐</span><span class="pill">👛 <span id="walletN">0</span> ⭐</span><span class="pill">📒 <span id="stkCount">0</span>/40</span></div>
+  </header>
+  <div class="homeMain">
+    <div class="tiles">
+      <div class="subj">
+        <button class="tile t-math" id="mathBtn"><span class="e">🔢</span><b>Toán</b><small>Chọn mức rồi chạm vào đây</small></button>
+        <div class="modes" id="modes"></div>
+      </div>
+      <button class="tile t-blue" id="sgkBtn"><span class="e">📚</span><b>Toán lớp 1–5</b><small>Theo SGK Kết nối tri thức</small></button>
+      <button class="tile t-green" id="engBtn"><span class="e">🔤</span><b>Tiếng Anh</b><small>Ôn bài Fingerprints 1</small></button>
+      <button class="tile t-teal" id="natBtn"><span class="e">🔬</span><b>Trắc nghiệm tự nhiên</b><small>Toán và khoa học, lớp 1–12</small></button>
+      <button class="tile t-purple" id="mmBtn"><span class="e">🧠</span><b>Sơ đồ tư duy</b><small>Xem mẫu và tự điền</small></button>
+      <button class="tile t-red" id="funBtn"><span class="e">🎮</span><b>Giải trí</b><small>Khủng long, Cô bé quàng khăn đỏ</small></button>
+      <button class="tile t-amber" id="albBtn"><span class="e">📒</span><b>Bộ sưu tập</b><small>Sticker con đã nhận</small></button>
+    </div>
+    <div class="homeFoot"><button class="link" id="parentBtn">Dành cho ba mẹ</button><button class="link" id="satBtn">🧠 SAT Math 20 câu (ba mẹ giải trí)</button></div>
   </div>
-  <button class="sbig" id="sgkBtn"><span class="e">📚</span><span><b>Toán lớp 1–5</b><small>Theo SGK Kết nối tri thức</small></span></button>
-  <button class="sbig" id="natBtn"><span class="e">🔬</span><span><b>Trắc nghiệm tự nhiên</b><small>Toán và khoa học, lớp 1–12</small></span></button>
-  <button class="sbig" id="funBtn"><span class="e">🎮</span><span><b>Giải trí</b><small>Khủng long nhảy, Cô bé quàng khăn đỏ</small></span></button>
-  <button class="sbig" id="engBtn"><span class="e">🔤</span><span><b>Tiếng Anh</b><small>Ôn bài Fingerprints 1</small></span></button>
-  <button class="sbig" id="albBtn"><span class="e">📒</span><span><b>Bộ sưu tập</b><small>Sticker con đã nhận</small></span></button>
-  <button class="link" id="parentBtn">Dành cho ba mẹ</button>
-  <button class="link" id="satBtn" style="padding-top:0">🧠 SAT Math 20 câu (ba mẹ giải trí)</button>
 </section>
 
 <section id="engSel" class="screen">
@@ -280,6 +327,21 @@ h2{margin:8px 0 2px;font-size:28px}
   <div style="display:flex;justify-content:center"><button class="big" id="sgkStart">▶ Bắt đầu</button></div>
 </section>
 
+<section id="mmSel" class="screen">
+  <div class="top"><button class="icon" id="mmBack" aria-label="Quay lại">←</button><h2 style="margin:0">Sơ đồ tư duy</h2></div>
+  <div style="display:flex;justify-content:center;margin-top:12px"><button class="big" id="mmNew">+ Tạo sơ đồ mới</button></div>
+  <h3>Sơ đồ của con</h3><div class="unitGrid" id="mmMine"></div>
+  <h3>Sơ đồ mẫu</h3><div class="unitGrid" id="mmSamples"></div>
+</section>
+<section id="mmView" class="screen">
+  <div class="top"><button class="icon" id="mmViewBack" aria-label="Quay lại">←</button><h2 style="margin:0">Sơ đồ tư duy</h2></div>
+  <div class="mmTools"><button class="tool" id="mmQuiz">🙈 Ôn nhớ</button><button class="tool" id="mmZoom">🔍 Phóng to</button><button class="tool" id="mmSave">⬇ Tải ảnh</button><button class="tool hint" id="mmCopy">📋 Chép về để sửa</button></div>
+  <p class="sub" id="mmTip" style="text-align:center;margin:4px 0"></p>
+  <div id="mmMap"></div>
+  <div id="mmForm"></div>
+  <div style="text-align:center"><button class="link" id="mmDel">🗑 Xoá sơ đồ</button></div>
+</section>
+
 <section id="game" class="screen">
   <div class="top">
     <button class="icon" id="quitBtn" aria-label="Về nhà">🏠</button>
@@ -318,12 +380,14 @@ h2{margin:8px 0 2px;font-size:28px}
   <div class="fcE" id="fcE"></div><div class="fcV" id="fcV"></div><div class="fcN" id="fcN"></div>
   <div class="fcRow"><button class="tool" id="fcSayV">🔊 Tiếng Việt</button><button class="tool" id="fcSayE">🔊 English</button></div>
   <div class="fcNav"><button class="icon" id="fcPrev" aria-label="Trước">←</button><span id="fcPos"></span><button class="icon" id="fcNext" aria-label="Sau">→</button></div>
+  <button class="tool" id="fcSave" style="margin:10px auto 0">⬇ Tải thẻ này</button>
   <button class="link" id="fcClose">Đóng</button>
 </div></div>
 <section id="album" class="screen">
   <div class="top"><button class="icon" id="albBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bộ sưu tập</h2></div>
   <div class="albTop" id="albTop"></div>
   <div class="album" id="albGrid"></div>
+  <div class="mmTools"><button class="tool" id="albSave">⬇ Tải tất cả thẻ</button></div>
   <p class="sub" style="margin-top:12px">Mỗi lượt chơi xong được 1 hộp quà, đúng từ 80% trở lên được thêm 1 hộp. Chạm vào sticker để xem thẻ học từ.</p>
 </section>
 
@@ -1471,7 +1535,7 @@ function dinoJump(){if(!DINO.on)return;if(DINO.over){if(performance.now()-DINO.o
 function dinoContinue(){Object.assign(DINO,{y:0,vy:0,over:false,obs:[],gap:260})}
 function dinoOpen(){show("dino");$("dinoBest").textContent="Kỷ lục: "+(st.dino||0);dinoReset();DINO.on=true;DINO.last=performance.now();cancelAnimationFrame(DINO.raf);DINO.raf=requestAnimationFrame(dinoLoop);if(dinoLives()<=0)dinoNoLives()}
 function dinoLoop(now){if(!DINO.on||!$("dino").classList.contains("on")){DINO.on=false;return}
-  const dt=Math.min(2.2,(now-DINO.last)/16.67);DINO.last=now;const cv=$("dinoCv"),c=cv.getContext("2d"),W=360,H=200,G=160;
+  const dt=Math.max(0,Math.min(2.2,(now-DINO.last)/16.67));DINO.last=now;const cv=$("dinoCv"),c=cv.getContext("2d"),W=360,H=200,G=160;
   const idle=dinoLives()<=0;
   if(!DINO.over&&!idle){DINO.t+=dt;DINO.dist+=DINO.speed*dt;DINO.speed=Math.min(8.5,4+DINO.dist/2500);
     if(DINO.y<0||DINO.vy<0){DINO.vy+=.62*dt;DINO.y+=DINO.vy*dt;if(DINO.y>=0){DINO.y=0;DINO.vy=0}}
@@ -1662,7 +1726,7 @@ $("fcPrev").onclick=()=>moveCard(-1);$("fcNext").onclick=()=>moveCard(1);$("fcSa
 $("speakBtn").onclick=()=>cur&&say(cur.speak,cur.lang);$("hintBtn").onclick=useHint;
 $("parentBtn").onclick=renderParent;$("pBack").onclick=goHome;
 $("resetBtn").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Bấm lần nữa để xoá hẳn (cả sticker)";return}
-  const mode=st.mode;st=fresh();st.mode=mode;save();renderParent()};
+  const mode=st.mode,maps=st.maps;st=fresh();st.mode=mode;st.maps=maps;save();renderParent()};
 /* ---- SAT Math (ba mẹ) — câu hỏi tự soạn theo dạng Digital SAT ---- */
 const SAT=[
  {q:"If 3x − 7 = 11, what is the value of 6x − 7?",o:["29","18","36","22"],e:"3x = 18 nên 6x = 36, vậy 6x − 7 = 29. Mẹo: không cần tìm x."},
@@ -1730,6 +1794,225 @@ function satFinish(){
 }
 $("satBtn").onclick=satStart;$("satNext").onclick=satNextQ;$("satQuit").onclick=()=>{clearInterval(stimer);goHome()};
 checkDay();$("todayStars").textContent=st.today;$("walletN").textContent=st.wallet;$("stkCount").textContent=STICKERS.filter(x=>st.stickers[x[0]]).length;renderModes();
+
+/* ---- js/11-mindmap-data.js ---- */
+/* ================= sơ đồ tư duy mẫu =================
+   Dòng đầu là chủ đề giữa; mỗi dòng sau là "nhánh: ý; ý; ý" */
+const MM_SAMPLES=[
+["Tiếng Việt",`Từ loại
+Danh từ: người (bác sĩ); vật (cái bàn); hiện tượng (mưa); khái niệm (tình bạn)
+Động từ: hoạt động (chạy, viết); trạng thái (ngủ, lo)
+Tính từ: màu sắc (đỏ); hình dáng (tròn); tính chất (ngoan)
+Đại từ: xưng hô (tôi, bạn); thay thế (thế, vậy)`],
+["Tiếng Việt",`Bài văn tả
+Mở bài: giới thiệu đối tượng; cảm xúc ban đầu
+Thân bài: tả bao quát; tả chi tiết; hoạt động, công dụng
+Kết bài: tình cảm của em; mong muốn
+Mẹo hay: dùng so sánh; dùng nhân hóa; quan sát bằng 5 giác quan`],
+["Toán",`Chu vi và diện tích
+Hình vuông: P = a × 4; S = a × a
+Hình chữ nhật: P = (a + b) × 2; S = a × b
+Hình tam giác: P = a + b + c; S = a × h : 2
+Hình tròn: C = d × 3,14; S = r × r × 3,14
+Hình thang: S = (a + b) × h : 2`],
+["Toán",`Đơn vị đo
+Độ dài: 1 km = 1000 m; 1 m = 10 dm; 1 dm = 10 cm; 1 cm = 10 mm
+Khối lượng: 1 tấn = 1000 kg; 1 tạ = 100 kg; 1 kg = 1000 g
+Thời gian: 1 giờ = 60 phút; 1 phút = 60 giây; 1 ngày = 24 giờ
+Diện tích: 1 m² = 100 dm²; 1 ha = 10 000 m²; 1 km² = 100 ha`],
+["Toán",`Bốn phép tính
+Cộng: số hạng; tổng
+Trừ: số bị trừ; số trừ; hiệu
+Nhân: thừa số; tích
+Chia: số bị chia; số chia; thương; số dư
+Thứ tự: trong ngoặc trước; nhân chia trước; cộng trừ sau`],
+["Khoa học",`Vòng tuần hoàn của nước
+Bay hơi: mặt trời làm nóng; nước thành hơi
+Ngưng tụ: hơi gặp lạnh; tạo thành mây
+Mưa: giọt nước nặng; rơi xuống đất
+Chảy về: sông suối; biển hồ; ngấm xuống đất`],
+["Khoa học",`Cây xanh
+Rễ: hút nước; hút khoáng; giữ cây
+Thân: vận chuyển; nâng đỡ
+Lá: quang hợp; hô hấp; thoát hơi nước
+Hoa, quả: sinh sản; tạo hạt`],
+["Khoa học",`Cơ thể người
+Tuần hoàn: tim; mạch máu
+Hô hấp: mũi; khí quản; phổi
+Tiêu hóa: miệng; dạ dày; ruột
+Thần kinh: não; tủy sống; dây thần kinh
+Vận động: xương; cơ`],
+["KHTN",`Tế bào
+Màng tế bào: bao bọc; trao đổi chất
+Tế bào chất: chứa bào quan; ti thể hô hấp
+Nhân: chứa DNA; điều khiển
+Thực vật có thêm: thành cellulose; lục lạp; không bào lớn`],
+["KHTN",`Ba thể của chất
+Rắn: hình dạng cố định; thể tích cố định
+Lỏng: theo bình chứa; thể tích cố định
+Khí: lan khắp bình; nén được
+Chuyển thể: nóng chảy; đông đặc; bay hơi; ngưng tụ`],
+["Hóa học",`Hợp chất vô cơ
+Oxide: oxide acid (CO₂); oxide base (CaO)
+Acid: HCl; H₂SO₄; quỳ hóa đỏ
+Base: NaOH; Ca(OH)₂; quỳ hóa xanh
+Muối: NaCl; CaCO₃; acid + base`],
+["Vật lí",`Ba định luật Newton
+Định luật 1: quán tính; không lực thì giữ nguyên trạng thái
+Định luật 2: F = m × a; lực gây gia tốc
+Định luật 3: lực và phản lực; ngược chiều; đặt vào 2 vật`],
+["Tiếng Anh",`Tenses
+Present simple: thói quen; V(s/es); every day
+Present continuous: đang xảy ra; am/is/are + V-ing; now
+Past simple: đã xong; V2/ed; yesterday
+Future: sẽ làm; will + V; tomorrow`],
+["Kỹ năng",`Tóm tắt bài học
+Ai, cái gì: ý chính
+Khi nào, ở đâu: ...
+Tại sao: ...
+Như thế nào: ...
+Em nhớ nhất: ...`]
+].map(([subj,src])=>{const [title,...rows]=src.split("\n");
+  return{subj,title,b:rows.map(r=>{const i=r.indexOf(": ");return{t:r.slice(0,i),c:r.slice(i+2).split("; ")}})}});
+
+/* ---- js/12-mindmap.js ---- */
+/* ================= sơ đồ tư duy: xem mẫu, tự điền, ôn nhớ ================= */
+const MM_COLORS=["#FF8A3D","#4C9BE8","#2FB36B","#C05BD6","#E85D5D","#D9A400","#12A5A0","#8B6FE8"];
+let mm={map:null,own:-1,quiz:false,open:{},zoom:false};   // own = vị trí trong st.maps, -1 = sơ đồ mẫu
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const myMaps=()=>Array.isArray(st.maps)?st.maps:[];
+const copyMap=m=>({title:m.title,b:m.b.map(x=>({t:x.t,c:[...x.c]}))});
+
+/* ---- danh sách ---- */
+function mmList(){
+  const card=(m,attr,icon)=>`<button class="unit" ${attr}><span class="e">${icon}</span><span><small>${esc(m.subj||"Của con")}</small><b>${esc(m.title||"Chưa đặt tên")}</b></span></button>`;
+  $("mmMine").innerHTML=myMaps().map((m,i)=>card(m,`data-own="${i}"`,"✏️")).join("")||`<p class="sub">Chưa có sơ đồ nào. Bấm "Tạo sơ đồ mới" nhé!</p>`;
+  $("mmSamples").innerHTML=MM_SAMPLES.map((m,i)=>card(m,`data-s="${i}"`,"🧠")).join("");
+  $("mmMine").querySelectorAll("[data-own]").forEach(b=>b.onclick=()=>mmOpen(myMaps()[+b.dataset.own],+b.dataset.own));
+  $("mmSamples").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>mmOpen(MM_SAMPLES[+b.dataset.s],-1));
+  show("mmSel")}
+function mmAdd(m){st.maps=[...myMaps(),m];save();mmOpen(m,st.maps.length-1)}
+function mmNew(){mmAdd({title:"Chủ đề của con",b:[1,2,3].map(n=>({t:`Nhánh ${n}`,c:[""]}))})}
+
+/* ---- mở 1 sơ đồ ---- */
+function mmOpen(m,own){
+  mm={map:copyMap(m),own,quiz:false,open:{},zoom:false};
+  $("mmCopy").hidden=own>=0;$("mmDel").hidden=own<0;$("mmDel").textContent="🗑 Xoá sơ đồ";delete $("mmDel").dataset.arm;
+  show("mmView");mmDraw();mmForm()}
+function mmSet(map){mm.map=map;if(mm.own>=0){st.maps=myMaps().map((m,i)=>i===mm.own?map:m);save()}mmDraw()}
+
+/* ---- vẽ sơ đồ: chủ đề ở giữa, nhánh chia hai bên ---- */
+function mmWrap(text,max){const out=[];let line="";
+  for(let w of String(text).split(/\s+/).filter(Boolean)){
+    while(w.length>max){if(line){out.push(line);line=""}out.push(w.slice(0,max));w=w.slice(max)}
+    if(line&&(line+" "+w).length>max){out.push(line);line=w}else line=line?line+" "+w:w}
+  if(line)out.push(line);return out.length?out:["…"]}
+function mmNode(cx,cy,lines,o){const w=o.w,h=lines.length*18+12,y=cy-h/2;
+  return`<g data-k="${o.key}" style="cursor:pointer"><rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${o.fill};stroke:${o.stroke};stroke-width:2.5"/>`+
+    lines.map((l,i)=>`<text x="${cx}" y="${y+20+i*18}" text-anchor="middle" style="fill:${o.color}">${esc(l)}</text>`).join("")+"</g>"}
+const mmLink=(x1,y1,x2,y2,c,sw)=>{const mx=(x1+x2)/2;return`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" style="fill:none;stroke:${c};stroke-width:${sw}"/>`};
+function mmSide(list){ // tính chiều cao từng nhánh ở một bên
+  const rows=list.map(({br,i})=>{const kids=br.c.map((t,j)=>{const hide=mm.quiz&&!mm.open[`${i}.${j}`];const lines=hide?["?"]:mmWrap(t,17);return{j,lines,h:lines.length*18+20}});
+    const head=mmWrap(br.t,12);return{i,head,kids,h:Math.max(head.length*18+28,kids.reduce((n,k)=>n+k.h,0))+10}});
+  return{rows,h:rows.reduce((n,r)=>n+r.h,0)}}
+function mmSvg(narrow=innerWidth<600){
+  const m=mm.map,all=m.b.map((br,i)=>({br,i})),half=narrow?all.length:Math.ceil(all.length/2);   // máy cầm dọc: xếp hết sang phải cho chữ to
+  const R=mmSide(all.slice(0,half)),L=mmSide(all.slice(half));
+  const W=narrow?515:860,H=Math.max(R.h,L.h,120)+30,CX=narrow?80:W/2,CY=H/2;let lines="",nodes="";
+  for(const [side,dir] of [[R,1],[L,-1]]){let y=(H-side.h)/2;
+    for(const r of side.rows){const col=MM_COLORS[r.i%MM_COLORS.length],by=y+r.h/2,bx=CX+dir*170;
+      lines+=mmLink(CX+dir*75,CY,bx-dir*60,by,col,5);
+      nodes+=mmNode(bx,by,r.head,{w:120,fill:col,stroke:col,color:"#fff",key:`b${r.i}`});
+      let ky=by-r.kids.reduce((n,k)=>n+k.h,0)/2;
+      for(const k of r.kids){const cy=ky+k.h/2,kx=CX+dir*345;
+        lines+=mmLink(bx+dir*60,by,kx-dir*80,cy,col,2.5);
+        nodes+=mmNode(kx,cy,k.lines,{w:160,fill:"var(--card)",stroke:col,color:"var(--ink)",key:`c${r.i}.${k.j}`});ky+=k.h}
+      y+=r.h}}
+  nodes+=mmNode(CX,CY,mmWrap(m.title,14),{w:150,fill:"var(--soft)",stroke:"var(--accent)",color:"var(--ink)",key:"t"});
+  return`<svg viewBox="0 0 ${W} ${H}" style="width:${mm.zoom?W+"px":"100%"};height:auto;display:block;margin:0 auto" font-family="Baloo 2,system-ui,sans-serif" font-weight="700" font-size="15">${lines}${nodes}</svg>`}
+function mmDraw(){
+  $("mmMap").innerHTML=mmSvg();$("mmQuiz").textContent=mm.quiz?"👀 Hiện hết":"🙈 Ôn nhớ";$("mmZoom").textContent=mm.zoom?"🔍 Thu vừa màn hình":"🔍 Phóng to";
+  $("mmTip").textContent=mm.quiz?"Nhớ xem ý gì ở ô ?, rồi chạm vào để kiểm tra.":mm.own>=0?"Gõ vào các ô bên dưới, sơ đồ đổi theo.":"Sơ đồ mẫu. Bấm \"Chép về để sửa\" nếu muốn thêm ý của con."}
+
+/* ---- khung tự điền ---- */
+function mmForm(){
+  const box=$("mmForm");if(mm.own<0){box.innerHTML="";return}
+  const m=mm.map,inp=(k,v,ph,max)=>`<input data-f="${k}" value="${esc(v)}" placeholder="${ph}" maxlength="${max}">`;
+  box.innerHTML=`<label>Chủ đề chính</label>${inp("t",m.title,"Ví dụ: Cây xanh",40)}`+
+    m.b.map((br,i)=>`<div class="mmBr" style="border-color:${MM_COLORS[i%MM_COLORS.length]}"><div class="mmRow">${inp(`b${i}`,br.t,"Tên nhánh",30)}<button data-delb="${i}" aria-label="Xoá nhánh">✕</button></div>`+
+      br.c.map((t,j)=>`<div class="mmRow kid">${inp(`c${i}.${j}`,t,"Ý nhỏ",60)}<button data-delc="${i}.${j}" aria-label="Xoá ý">✕</button></div>`).join("")+
+      `<button class="link" data-addc="${i}">+ Thêm ý</button></div>`).join("")+
+    (m.b.length<MM_COLORS.length?`<button class="tool" id="mmAddB">+ Thêm nhánh</button>`:"");
+  box.querySelectorAll("input").forEach(el=>el.oninput=()=>mmEdit(el.dataset.f,el.value));
+  const redo=map=>{mm.open={};mmSet(map);mmForm()};
+  const withB=(i,fn)=>({...mm.map,b:mm.map.b.map((br,n)=>n===i?fn(br):br)});
+  box.querySelectorAll("[data-delb]").forEach(b=>b.onclick=()=>redo({...mm.map,b:mm.map.b.filter((_,n)=>n!==+b.dataset.delb)}));
+  box.querySelectorAll("[data-addc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.addc;redo(withB(i,br=>({...br,c:[...br.c,""]})));mmFocus(`c${i}.${mm.map.b[i].c.length-1}`)});
+  box.querySelectorAll("[data-delc]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.delc.split(".").map(Number);redo(withB(i,br=>({...br,c:br.c.filter((_,n)=>n!==j)})))});
+  const add=$("mmAddB");if(add)add.onclick=()=>{redo({...mm.map,b:[...mm.map.b,{t:"",c:[""]}]});mmFocus(`b${mm.map.b.length-1}`)}}
+function mmEdit(key,v){const m=mm.map;
+  if(key==="t")return mmSet({...m,title:v});
+  const [i,j]=key.slice(1).split(".").map(Number);
+  mmSet({...m,b:m.b.map((br,n)=>n!==i?br:key[0]==="b"?{...br,t:v}:{...br,c:br.c.map((t,k)=>k===j?v:t)})})}
+function mmFocus(key){const el=$("mmForm").querySelector(`[data-f="${key}"]`);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}}
+
+/* ---- nút bấm ---- */
+addEventListener("resize",()=>{if(mm.map&&$("mmView").classList.contains("on"))mmDraw()});   // xoay máy thì vẽ lại
+$("mmBtn").onclick=mmList;$("mmBack").onclick=goHome;$("mmViewBack").onclick=mmList;$("mmNew").onclick=mmNew;
+$("mmCopy").onclick=()=>mmAdd(copyMap(mm.map));
+$("mmQuiz").onclick=()=>{mm.quiz=!mm.quiz;mm.open={};mmDraw()};
+$("mmZoom").onclick=()=>{mm.zoom=!mm.zoom;mmDraw()};
+$("mmDel").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Bấm lần nữa để xoá";return}
+  st.maps=myMaps().filter((_,i)=>i!==mm.own);save();mmList()};
+$("mmMap").onclick=e=>{const g=e.target.closest("[data-k]");if(!g)return;const k=g.dataset.k;
+  if(mm.quiz){if(k[0]==="c"){mm.open={...mm.open,[k.slice(1)]:true};mmDraw()}return}
+  if(mm.own>=0)mmFocus(k)};
+
+/* ---- js/13-download.js ---- */
+/* ================= tải về: flash card và sơ đồ tư duy thành ảnh PNG ================= */
+const CARD_W=800,CARD_H=1000,SHEET_COLS=3;
+function savePng(canvas,name){
+  canvas.toBlob(blob=>{if(!blob){toast2("Không tạo được ảnh, thử lại nhé");return}
+    const a=document.createElement("a"),url=URL.createObjectURL(blob);
+    a.href=url;a.download=name.replace(/[\\/:*?"<>|]+/g,"-")+".png";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);toast2("Đã tải ảnh về máy")},"image/png")}
+function toast2(t){const el=document.createElement("div");el.className="dlToast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2000)}
+
+function drawCard(c,[emoji,vi,en],x,y){
+  c.save();c.translate(x,y);
+  c.fillStyle="#FFF6E9";c.fillRect(0,0,CARD_W,CARD_H);
+  c.fillStyle="#fff";c.strokeStyle="#FF8A3D";c.lineWidth=14;c.beginPath();c.roundRect(30,30,CARD_W-60,CARD_H-60,56);c.fill();c.stroke();
+  c.textAlign="center";c.textBaseline="middle";c.fillStyle="#3b2f2a";
+  c.font="340px system-ui";c.fillText(emoji,CARD_W/2,370);
+  c.font="800 92px 'Baloo 2',system-ui,sans-serif";c.fillText(vi,CARD_W/2,700,CARD_W-120);
+  c.fillStyle="#2b76c9";c.font="700 76px 'Baloo 2',system-ui,sans-serif";c.fillText(en,CARD_W/2,830,CARD_W-120);
+  c.restore()}
+function downloadCards(list,name,cols){
+  const cv=document.createElement("canvas"),scale=list.length>1?.5:1,rows=Math.ceil(list.length/cols);
+  cv.width=cols*CARD_W*scale;cv.height=rows*CARD_H*scale;
+  const c=cv.getContext("2d");c.scale(scale,scale);c.fillStyle="#FFF6E9";c.fillRect(0,0,cols*CARD_W,rows*CARD_H);
+  list.forEach((s,i)=>drawCard(c,s,(i%cols)*CARD_W,Math.floor(i/cols)*CARD_H));
+  savePng(cv,name)}
+
+/* sơ đồ: luôn xuất bố cục rộng; đang "Ôn nhớ" thì ảnh giữ ô ? để in làm bài tập */
+function downloadMap(){
+  const css=getComputedStyle(document.documentElement),box=document.createElement("div");
+  box.innerHTML=mmSvg(false);
+  const svg=box.firstElementChild,[,,w,h]=svg.getAttribute("viewBox").split(" ").map(Number);
+  svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.setAttribute("width",w);svg.setAttribute("height",h);svg.removeAttribute("style");
+  const xml=new XMLSerializer().serializeToString(svg).replace(/var\((--[\w-]+)\)/g,(_,v)=>css.getPropertyValue(v).trim());
+  const img=new Image();
+  img.onload=()=>{const cv=document.createElement("canvas");cv.width=w*2;cv.height=h*2;const c=cv.getContext("2d");
+    c.fillStyle=css.getPropertyValue("--card").trim();c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);
+    savePng(cv,"So do - "+(mm.map.title||"cua con"))};
+  img.onerror=()=>toast2("Không tạo được ảnh, thử lại nhé");
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)}
+
+$("mmSave").onclick=downloadMap;
+$("fcSave").onclick=()=>{const s=fcList[fcI];if(s)downloadCards([s],"The - "+s[1],1)};
+$("albSave").onclick=()=>{const have=STICKERS.filter(s=>st.stickers[s[0]]);
+  if(!have.length){toast2("Chưa có thẻ nào. Học để nhận sticker nhé!");return}
+  downloadCards(have,"Bo the cua con",Math.min(SHEET_COLS,have.length))};
 </script>
 </body>
 </html>
