@@ -413,6 +413,36 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 .ptCell small{font-size:8px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap}
 .ptCell em{font-style:normal;font-size:9px}
 .ptCell.dim{opacity:.18}
+
+/* ===== Xây sở thú ===== */
+#zoo.screen{max-width:980px}
+#zooStat{margin:6px 0;text-align:center;font-weight:700}
+.zooBody{display:flex;flex-direction:column;align-items:center;gap:8px}
+#zooMap{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:8/10;width:min(100%,calc((100dvh - 290px)*.8));min-width:260px;background:#a8dc7c;border-radius:14px;overflow:hidden;container-type:inline-size;user-select:none}
+#zooMap.painting{touch-action:none}
+#zooMap.painting .zc{pointer-events:none}
+.zc{position:relative;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:7.6cqw;line-height:1}
+.zc.road{background:#f1d9a6;box-shadow:none}
+.zc.road.lost{background:#d9c9a8}
+.zc.gate{background:#f1d9a6;font-size:9cqw}
+.zc.cage{background:#e9dfc0;box-shadow:inset 0 0 0 3px #9c6b3f;border-radius:6px;font-size:8.4cqw}
+.zc.cage i{position:absolute;top:1px;right:1px;font-style:normal;font-size:3.6cqw}
+.zg{position:absolute;left:0;top:0;width:12.5%;height:10%;display:flex;align-items:center;justify-content:center;font-size:7cqw;pointer-events:none;transition:transform .85s linear}
+.zooShop{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+#zooTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%;max-width:520px}
+.zt{display:flex;flex-direction:column;align-items:center;padding:5px 0;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);font-size:13px;font-weight:800;color:var(--ink)}
+.zt span{font-size:22px}
+.zt.sel{background:var(--accent);color:#fff;box-shadow:0 3px 0 #d96a22}
+#zooItems{display:flex;gap:6px;overflow-x:auto;width:100%;min-height:86px;padding:2px 2px 6px;align-items:center}
+#zooItems p{margin:0 auto;text-align:center;color:var(--muted);font-weight:700}
+.zi{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+.zi span{font-size:30px;line-height:1.15}.zi small{font-size:11px;line-height:1.1;text-align:center}.zi b{font-size:13px}
+.zi.sel{box-shadow:inset 0 0 0 4px var(--accent)}
+@media (min-width:760px) and (orientation:landscape){
+  .zooBody{flex-direction:row;justify-content:center;align-items:flex-start;gap:20px}
+  #zooMap{flex:0 0 auto;width:calc((100dvh - 130px)*.8)}
+  .zooShop{flex:1;min-width:0;max-width:440px}
+  #zooItems{flex-wrap:wrap;overflow:visible;justify-content:center}}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -472,6 +502,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
     <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
     <button class="sbig" id="labBtn"><span class="e">⚗️</span><span><b>Phòng thí nghiệm</b><small>Ghép nguyên tử thành chất</small></span></button>
+    <button class="sbig" id="zooBtn"><span class="e">🦁</span><span><b>Xây sở thú</b><small>Dùng sao mua chuồng, thú, cây</small></span></button>
   </div>
 </section>
 <section id="dino" class="screen">
@@ -494,6 +525,13 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div id="labMsg"></div></div>
   <div class="labRight"><div id="labShelf"></div><div id="labLegend"></div></div></div>
   <p class="sub" id="labCountTxt"></p><div id="labBook"></div>
+</section>
+<section id="zoo" class="screen">
+  <div class="top"><button class="icon" id="zooBack" aria-label="Quay lại">←</button><h2 style="margin:0">Sở thú của bé</h2><span class="starC" id="zooStars">0 ⭐</span></div>
+  <p class="sub" id="zooStat"></p>
+  <div class="zooBody"><div id="zooMap"></div>
+  <div class="zooShop"><div id="zooTabs"></div><div id="zooItems"></div>
+  <button class="link" id="zooEarn">⭐ Đi kiếm sao</button></div></div>
 </section>
 <section id="ptable" class="screen">
   <div class="top"><button class="icon" id="ptBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bảng tuần hoàn</h2></div>
@@ -3530,11 +3568,153 @@ function labSingle(n){const els=Object.keys(n);if(els.length!==1)return null;con
   return{f:e,name:x.name,icon:metal?"🔩":"⬛",kind:"Đơn chất",use:metal?"Kim loại":e==="C"?"Có ở dạng than chì, kim cương":e==="S"?"Chất rắn màu vàng":"Á kim, dùng làm chip điện tử",n:{[e]:1}}}
 function labExtra(n){const key=labKey(n);return LAB_EXTRA.find(c=>labKey(c.n)===key)||labSingle(n)}
 
+/* ---- js/19-zoo.js ---- */
+/* Game Xây sở thú: dùng sao trong ví mua đường, chuồng, thú và cây trang trí.
+   Lưu ở st.zoo={cells:[...]}; mỗi ô: "" trống, "r" đường, "c" chuồng trống, "c:id" chuồng có thú, "d:id" trang trí.
+   Dọn đồ được hoàn đủ sao. */
+const ZOO_W=8,ZOO_H=10,ZOO_GATE=(ZOO_H-1)*ZOO_W+3;
+const ZOO_ROAD=1,ZOO_CAGE=3;
+const ZOO_ANIMALS={
+  rabbit:["🐰","con thỏ","rabbit",3,"#dcf3c8"],turtle:["🐢","con rùa","turtle",3,"#cdeefa"],
+  monkey:["🐒","con khỉ","monkey",5,"#dcf3c8"],penguin:["🐧","chim cánh cụt","penguin",6,"#e3f4ff"],
+  croc:["🐊","cá sấu","crocodile",6,"#bfe6f5"],zebra:["🦓","ngựa vằn","zebra",7,"#f6e7b4"],
+  kangaroo:["🦘","chuột túi","kangaroo",7,"#f6e7b4"],peacock:["🦚","con công","peacock",8,"#dcf3c8"],
+  giraffe:["🦒","hươu cao cổ","giraffe",9,"#f6e7b4"],panda:["🐼","gấu trúc","panda",10,"#dcf3c8"],
+  tiger:["🐯","con hổ","tiger",10,"#f6e7b4"],elephant:["🐘","con voi","elephant",11,"#f6e7b4"],
+  lion:["🦁","sư tử","lion",12,"#f6e7b4"]};
+const ZOO_DECO={
+  flower:["🌷","hoa",1],bush:["🌿","bụi cỏ",1],tree:["🌳","cây xanh",2],palm:["🌴","cây dừa",2],
+  balloon:["🎈","bóng bay",2],fountain:["⛲","đài phun nước",4],icecream:["🍦","quầy kem",4],wheel:["🎡","đu quay",10]};
+const ZOO_TABS=[["look","👀","Xem"],["road","🟫","Đường"],["cage","🔲","Chuồng"],["animal","🦁","Thú"],["deco","🌳","Cây"],["clear","🧹","Dọn"]];
+const ZOO_GUESTS=["🧒","👦","👩","👨","👵"];
+let zooTool="road",zooAnimal="rabbit",zooDeco="flower",zooGuests=[],zooTimer=0,zooPaint=false,zooEnglish=false,zooNoAt=0;
+
+function zooCells(){
+  const c=st.zoo&&st.zoo.cells;
+  return Array.isArray(c)&&c.length===ZOO_W*ZOO_H?c:Array.from({length:ZOO_W*ZOO_H},()=>"");
+}
+const zooNear=i=>{const x=i%ZOO_W,y=Math.floor(i/ZOO_W);
+  return[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<ZOO_W&&b>=0&&b<ZOO_H).map(([a,b])=>b*ZOO_W+a)};
+/* các ô đường đi được từ cổng */
+function zooReach(cells){
+  const seen=new Set([ZOO_GATE]),todo=[ZOO_GATE];
+  while(todo.length)for(const j of zooNear(todo.pop()))if(cells[j]==="r"&&!seen.has(j)){seen.add(j);todo.push(j)}
+  return seen;
+}
+function zooCost(v){
+  if(v==="r")return ZOO_ROAD;
+  if(v==="c")return ZOO_CAGE;
+  const[kind,id]=v.split(":");
+  if(kind==="c")return ZOO_CAGE+(ZOO_ANIMALS[id]?ZOO_ANIMALS[id][3]:0);
+  return kind==="d"&&ZOO_DECO[id]?ZOO_DECO[id][2]:0;
+}
+function zooNope(msg){
+  if(Date.now()-zooNoAt<2000)return;
+  zooNoAt=Date.now();toast(msg);say(msg);
+}
+function zooSet(i,v,price){
+  if(price>(st.wallet||0)){zooNope("Con chưa đủ sao. Làm bài để kiếm thêm sao nhé");return}
+  st.wallet=(st.wallet||0)-price;
+  st.zoo={cells:zooCells().map((old,j)=>j===i?v:old)};
+  save();zooDraw();blip(price<0?330:520,.12,"triangle");
+}
+function zooLook(v){
+  const[kind,id]=v.split(":");
+  if(kind==="c"&&id){const[e,vi,en]=ZOO_ANIMALS[id];zooEnglish=!zooEnglish;toast(`${e} ${vi} · ${en}`);zooEnglish?say(vi):say(en,"en")}
+  else if(kind==="d"){const[e,vi]=ZOO_DECO[id];toast(`${e} ${vi}`);say(vi)}
+}
+function zooTap(i){
+  const v=zooCells()[i];
+  if(i===ZOO_GATE){say("Đây là cổng sở thú. Con làm đường từ cổng đến các chuồng nhé");return}
+  if(zooTool==="look"){zooLook(v);return}
+  if(zooTool==="clear"){if(v)zooSet(i,v.startsWith("c:")?"c":"",v.startsWith("c:")?-ZOO_ANIMALS[v.slice(2)][3]:-zooCost(v));return}
+  if(zooTool==="animal"){
+    if(v==="c")zooSet(i,"c:"+zooAnimal,ZOO_ANIMALS[zooAnimal][3]);
+    else if(v.startsWith("c:"))zooLook(v);
+    else zooNope("Thú phải ở trong chuồng. Con mua chuồng trước nhé");
+    return;
+  }
+  if(v){if(!zooPaint)zooLook(v);return}
+  if(zooTool==="road")zooSet(i,"r",ZOO_ROAD);
+  else if(zooTool==="cage")zooSet(i,"c",ZOO_CAGE);
+  else zooSet(i,"d:"+zooDeco,ZOO_DECO[zooDeco][2]);
+}
+function zooCellHtml(v,i,cells,reach){
+  if(i===ZOO_GATE)return`<button class="zc gate" data-i="${i}" aria-label="Cổng">🎪</button>`;
+  if(v==="r")return`<button class="zc road${reach.has(i)?"":" lost"}" data-i="${i}" aria-label="Đường"></button>`;
+  const[kind,id]=v.split(":");
+  if(kind==="c"){const a=id&&ZOO_ANIMALS[id],seen=a&&zooNear(i).some(j=>reach.has(j));
+    return`<button class="zc cage" data-i="${i}"${a?` style="background:${a[4]}"`:""} aria-label="${a?a[1]:"Chuồng trống"}">${a?a[0]:""}${seen?"<i>❤️</i>":""}</button>`}
+  return`<button class="zc${kind==="d"?" deco":""}" data-i="${i}" aria-label="${kind==="d"?ZOO_DECO[id][1]:"Ô trống"}">${kind==="d"?ZOO_DECO[id][0]:""}</button>`;
+}
+function zooDraw(){
+  const cells=zooCells(),reach=zooReach(cells);
+  $("zooMap").querySelectorAll(".zc").forEach(b=>b.remove());
+  $("zooMap").insertAdjacentHTML("afterbegin",cells.map((v,i)=>zooCellHtml(v,i,cells,reach)).join(""));
+  const pets=cells.map((v,i)=>[v,i]).filter(([v])=>v.startsWith("c:"));
+  const seen=pets.filter(([,i])=>zooNear(i).some(j=>reach.has(j))).length;
+  $("zooStars").textContent=(st.wallet||0)+" ⭐";
+  $("zooStat").textContent=pets.length?`${pets.length} con thú · ${seen} con có khách xem ❤️`:"Làm đường từ cổng 🎪, dựng chuồng rồi mua thú nhé!";
+  $("zooMap").classList.toggle("painting",zooTool==="road"||zooTool==="clear");
+}
+function zooShop(){
+  $("zooTabs").innerHTML=ZOO_TABS.map(([id,e,name])=>`<button class="zt${id===zooTool?" sel":""}" data-t="${id}"><span>${e}</span>${name}</button>`).join("");
+  const items=zooTool==="animal"?Object.entries(ZOO_ANIMALS).map(([id,a])=>[id,a[0],a[1],a[3],zooAnimal])
+    :zooTool==="deco"?Object.entries(ZOO_DECO).map(([id,d])=>[id,d[0],d[1],d[2],zooDeco]):[];
+  const tip={look:"Chạm vào thú để nghe tên tiếng Việt và tiếng Anh.",road:`Mỗi ô đường ${ZOO_ROAD} ⭐. Kéo ngón tay để làm đường dài.`,
+    cage:`Mỗi chuồng ${ZOO_CAGE} ⭐. Chạm ô trống để dựng.`,clear:"Chạm để dọn, con được trả lại sao."}[zooTool];
+  $("zooItems").innerHTML=tip?`<p>${tip}</p>`:items.map(([id,e,name,price,cur])=>`<button class="zi${id===cur?" sel":""}" data-id="${id}"><span>${e}</span><small>${name}</small><b>${price} ⭐</b></button>`).join("");
+}
+function zooWalk(){
+  if(!$("zoo").classList.contains("on")){clearInterval(zooTimer);zooTimer=0;return}
+  const reach=zooReach(zooCells()),want=Math.min(ZOO_GUESTS.length,Math.floor((reach.size-1)/3)+(reach.size>1?1:0));
+  zooGuests=zooGuests.filter(g=>reach.has(g.at)).slice(0,want);
+  while(zooGuests.length<want){
+    const el=document.createElement("span");el.className="zg";el.textContent=ZOO_GUESTS[zooGuests.length];
+    zooGuests.push({at:ZOO_GATE,from:-1,el});
+  }
+  $("zooMap").querySelectorAll(".zg").forEach(el=>{if(!zooGuests.some(g=>g.el===el))el.remove()});
+  zooGuests=zooGuests.map(g=>{
+    const ways=zooNear(g.at).filter(j=>reach.has(j)),fwd=ways.filter(j=>j!==g.from);
+    const next=fwd.length?pick(fwd):ways.length?ways[0]:g.at;
+    if(!g.el.isConnected)$("zooMap").appendChild(g.el);
+    g.el.style.transform=`translate(${next%ZOO_W*100}%,${Math.floor(next/ZOO_W)*100}%)`;
+    return{at:next,from:g.at,el:g.el};
+  });
+}
+function zooOpen(){
+  zooTool="road";zooGuests=[];
+  $("zooMap").innerHTML="";zooDraw();zooShop();show("zoo");
+  clearInterval(zooTimer);zooTimer=setInterval(zooWalk,900);
+}
+(()=>{
+  const map=$("zooMap");
+  const cellAt=e=>{const r=map.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*ZOO_W),y=Math.floor((e.clientY-r.top)/r.height*ZOO_H);
+    return x>=0&&x<ZOO_W&&y>=0&&y<ZOO_H?y*ZOO_W+x:-1};
+  let last=-1;
+  map.addEventListener("pointerdown",e=>{const i=cellAt(e);last=i;zooPaint=false;if(i>=0&&map.classList.contains("painting")){map.setPointerCapture(e.pointerId);zooTap(i)}});
+  map.addEventListener("pointermove",e=>{
+    if(last<0||!e.buttons||!map.classList.contains("painting"))return;
+    const i=cellAt(e);
+    if(i<0||i===last)return;
+    last=i;zooPaint=true;if(i!==ZOO_GATE)zooTap(i);
+  });
+  /* chạm thường (không phải kéo) cho các công cụ còn lại, để vẫn vuốt cuộn trang được */
+  map.addEventListener("click",e=>{const c=e.target.closest(".zc");zooPaint=false;if(c&&!map.classList.contains("painting"))zooTap(+c.dataset.i)});
+  $("zooTabs").onclick=e=>{const b=e.target.closest(".zt");if(b){zooTool=b.dataset.t;zooShop();zooDraw()}};
+  $("zooItems").onclick=e=>{const b=e.target.closest(".zi");if(!b)return;
+    if(zooTool==="animal"){zooAnimal=b.dataset.id;say(ZOO_ANIMALS[zooAnimal][1])}else{zooDeco=b.dataset.id;say(ZOO_DECO[zooDeco][1])}
+    const x=$("zooItems").scrollLeft;zooShop();$("zooItems").scrollLeft=x};
+  $("zooBtn").onclick=zooOpen;
+  $("zooBack").onclick=()=>show("fun");
+  $("zooEarn").onclick=()=>goHome();
+})();
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261228062929";
+const BUILD="20261230064101";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
