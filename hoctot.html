@@ -533,6 +533,9 @@ label.link{display:inline-block;cursor:pointer}
 #fun .funGrid{margin-top:0}
 #fun .funGrid .sbig{min-height:88px}
 #write .sub{font-size:14px;line-height:1.3}#write .techMsg{min-height:0;margin:2px 0}#write .techMsg b{font-size:17px}
+.ptRef{box-shadow:inset 0 0 0 2px #3c285a;border-style:dashed}
+#ptGrid .ptRow{grid-column:1/4;align-self:center;text-align:right;padding-right:4px;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
+#engLv{justify-content:center;flex-wrap:wrap;margin:6px 0}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -555,7 +558,7 @@ label.link{display:inline-block;cursor:pointer}
     <h3 class="zone">🧸 Tiền tiểu học</h3>
     <div class="tiles">
         <button class="tile t-math" id="mathBtn"><span class="e">🔢</span><b>Toán tiền tiểu học</b><small>Dễ, Khó 1, Khó 2</small></button>
-        <button class="tile t-green" id="engBtn"><span class="e">🔤</span><b>Tiếng Anh</b><small>Ôn bài Fingerprints 1</small></button>
+        <button class="tile t-green" id="engBtn"><span class="e">🔤</span><b>Tiếng Anh</b><small>Fingerprints 1, 2, 3</small></button>
         <button class="tile t-blue" id="writeBtn"><span class="e">✏️</span><b>Tập viết</b><small>Tô số và chữ cái</small></button>
         <button class="tile t-amber" id="marketBtn"><span class="e">🏪</span><b>Bé đi chợ</b><small>Tập tính tiền</small></button>
     </div>
@@ -584,6 +587,7 @@ label.link{display:inline-block;cursor:pointer}
 <section id="engSel" class="screen">
   <div class="top"><button class="icon" id="engBack" aria-label="Quay lại">←</button><h2 style="margin:0">Chọn bài ôn</h2></div>
   <p class="sub" style="margin-top:8px">Chạm để chọn một hoặc nhiều bài.</p>
+  <div class="chips" id="engLv"></div>
   <div class="unitGrid" id="unitGrid"></div>
   <div class="startBar"><button class="link" id="allUnits">Chọn tất cả</button><button class="big" id="engStart">▶ Bắt đầu</button></div>
 </section>
@@ -761,7 +765,7 @@ label.link{display:inline-block;cursor:pointer}
   <details class="card note"><summary>ℹ️ Hướng dẫn và ghi chú cho ba mẹ</summary>
     <b>Toán tiền tiểu học:</b> Dễ dùng số 1–10 với hình vật; Khó 1 đến 20; Khó 2 đến 50 với thanh chục (thanh cam = 10 ô, ô xanh = 1). Có 8 dạng bài xen kẽ, mỗi dạng 3 cấp: đúng ngay 3 câu liền thì lên cấp, sai 2 câu liền thì xuống.<br><br>
     <b>Toán lớp 1–12:</b> chủ đề theo chương trình GDPT 2018 (lớp 1–5 bám bộ Kết nối tri thức; lớp 6–12 là trắc nghiệm). Lớp 1–2 và phần ôn kiến thức chọn đáp án; từ lớp 3 trở lên bé gõ số bằng bàn phím trên màn hình. Gợi ý tự hiện sau 3 lần trả lời sai, sau 5 lần app hiện đáp án rồi sang câu mới.<br><br><b>Gợi ý:</b> gạch bớt 1 đáp án sai và nhắc cách làm. Câu dùng gợi ý vẫn được sao nhưng không tính để lên cấp.<br><br>
-    <b>Tiếng Anh:</b> bám theo 10 bài của Fingerprints 1. Từ vựng được soạn theo tiêu đề từng bài, có thể khác vài từ so với sách của bé.<br><br>
+    <b>Tiếng Anh:</b> theo tên bài của Fingerprints 1, 2, 3 (28 bài). Từ vựng tự soạn theo tên bài, chưa đối chiếu sách nên có thể khác với sách của bé.<br><br>
     <b>Không nghe tiếng?</b> Vào Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói, chọn Google, tải giọng Tiếng Việt và Tiếng Anh (Mỹ).<br><br>
     Dữ liệu chỉ lưu trên trình duyệt của máy này.
   </details>
@@ -834,6 +838,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY));
 for(const k in MODES)if(!st.m[k])st.m[k]=freshMode();
 if(!st.sgk)st.sgk={grade:1,sel:{},stats:{}};if(!st.nat)st.nat={grade:1,sel:{},stats:{}};if(!st.soc)st.soc={grade:1,sel:{},stats:{}};if(typeof st.wallet!=="number")st.wallet=0;if(!st.eng)st.eng={units:[1,2,3],stats:{}};if(!st.stickers)st.stickers={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const engLv=()=>(st.eng&&st.eng.lv)||1;
 function checkDay(){const d=new Date().toDateString();if(st.day!==d){st.day=d;st.today=0;save()}}
 function T(mode,type){const m=st.m[mode];if(m.lv[type]==null){m.lv[type]=1;m.stats[type]=[0,0];m.streak[type]=0;m.miss[type]=0}return m}
 
@@ -950,7 +955,8 @@ const GEN={
 /* ---- js/03-english-generators.js ---- */
 /* ================= English generators ================= */
 const EN_PRAISE=["Great job!","Yes! Well done!","Good job!","Super!","Excellent!"];
-const art=w=>/^[aeiou]/i.test(w)?"an "+w:"a "+w;
+const EN_NOART=new Set();
+const art=w=>EN_NOART.has(w)?w:/^[aeiou]/i.test(w)?"an "+w:"a "+w;
 function engQ(u){
   const type=pick(u.types);
   if(type==="color"||type==="coloryn"){const cs=shuffle(u.colors).slice(0,3);const t=cs[0];
@@ -973,6 +979,13 @@ function engQ(u){
   if(type==="yesno"){const sel=shuffle(its);const t=sel[0];const shown=Math.random()<.5?t:sel[1];const yes=shown===t;
    return{prompt:"Đúng hay sai?",en:u.yn.replace("{w}",t[1]),speak:u.yn.replace("{w}",t[1]),stage:`<span class="bigE">${shown[0]}</span>`,yn:true,
     choices:[{html:"✅ Yes",val:true},{html:"❌ No",val:false}],answer:yes,after:yes?"Yes!":`No! It's ${art(shown[1])}.`,hint:`Nghe kỹ từ "${t[1]}" rồi nhìn hình nhé.`}}
+  if(type==="word"){const sel=shuffle(its).slice(0,3),t=sel[0];
+   return{prompt:"Chọn từ đúng",en:"Look and choose.",speak:"Look and choose.",stage:`<span class="bigE">${t[0]}</span>`,
+    choices:shuffle(sel).map(x=>({html:`<span class="wl" style="font-size:26px">${x[1]}</span>`,val:x[1]})),answer:t[1],after:`${t[1]}! ${pick(EN_PRAISE)}`,hint:`Hình này đọc là "${t[1]}".`}}
+  if(type==="letter"){const t=pick(its),first=t[1][0].toLowerCase();
+   const letters=shuffle([first,...shuffle([..."bcdfghlmprst"].filter(c=>c!==first)).slice(0,2)]);
+   return{prompt:"Chữ cái đầu là chữ nào?",en:"Listen!",speak:t[1],stage:`<span class="bigE">${t[0]}</span>`,
+    choices:letters.map(c=>({html:`<span class="wl" style="font-size:40px">${c.toUpperCase()} ${c}</span>`,val:c})),answer:first,after:`${first.toUpperCase()} is for ${t[1]}!`,hint:`Nghe âm đầu của từ "${t[1]}".`}}
   /* pick */
   const sel=shuffle(its).slice(0,3);const t=sel[0];const phrase=u.plural||!t[2]?t[1]:t[2];
   return{prompt:"Nghe và chọn hình",en:phrase,speak:u.plural||!t[2]?`${t[1]}. Find the ${t[1]}.`:phrase,hideStage:true,
@@ -980,6 +993,40 @@ function engQ(u){
 }
 const L=(h,w)=>`<span class="we">${h}</span><span class="wl">${w}</span>`;
 const COLVI={red:"đỏ",blue:"xanh dương",yellow:"vàng",green:"xanh lá",orange:"cam",purple:"tím",pink:"hồng",brown:"nâu",black:"đen"};
+
+/* ---- js/03b-english-fp23.js ---- */
+/* Fingerprints 2 và 3. Tên bài lấy theo mục lục trên bestflashcard.com; TỪ VỰNG tự soạn theo tên bài,
+   chưa đối chiếu với sách. Sửa từ ở đây: [hình, từ, câu nói hoặc dạng số nhiều]. Mã unit = cấp*100 + số bài. */
+UNITS.forEach(u=>{u.lv=1;u.num=u.n});
+/* từ không đi kèm "a/an" */
+["mom","dad","grandma","grandpa","pants","shoes","socks","boots","sunglasses","paper","milk","juice","bread","butter","rice","noodles","soup","salad","popcorn","ice cream","eyes"].forEach(w=>EN_NOART.add(w));
+(()=>{
+  const PW=["pick","word"],PWY=["pick","word","yesno"],YN="Is it a {w}?";
+  const unit=(lv,num,name,icon,types,items,more)=>({n:lv*100+num,lv,num,name,icon,types,items,yn:YN,...more});
+  const count={plural:true};
+  UNITS.push(
+    unit(2,1,"Friends at School","🏫",["pick","word","count","yesno"],[["📕","book","books"],["✏️","pencil","pencils"],["🖍️","crayon","crayons"],["🎒","bag","bags"],["🪑","chair","chairs"],["📏","ruler","rulers"],["🕒","clock","clocks"],["🚪","door","doors"]],count),
+    unit(2,2,"Family Fun","👪",PWY,[["👵","grandma","I see grandma!"],["👴","grandpa","I see grandpa!"],["👩","mom","This is my mom."],["👨","dad","This is my dad."],["👶","baby","I see a baby."],["👧","sister","This is my sister."],["👦","brother","This is my brother."]]),
+    unit(2,3,"My Toys","🧸",["pick","word","count","yesno"],[["🧸","teddy bear","teddy bears"],["⚽","ball","balls"],["🎈","balloon","balloons"],["🚗","car","cars"],["🚂","train","trains"],["🪁","kite","kites"],["🤖","robot","robots"],["🥁","drum","drums"],["🐵","monkey","monkeys"]],count),
+    unit(2,4,"At the Park","🌳",PW,[["🏃","run","I can run."],["🎤","sing","I can sing."],["🤸","jump","I can jump."],["🌳","tree","I can see a tree."],["🐢","turtle","I can see a turtle."],["☎️","telephone","I can see a telephone."],["🌸","flower","I can see a flower."],["🐦","bird","I can see a bird."],["🚲","bike","I can see a bike."]]),
+    unit(2,5,"Clothes","👕",PWY,[["🎩","hat","I have a hat."],["👕","shirt","I have a shirt."],["👗","dress","I have a dress."],["👖","pants","These are my pants."],["👟","shoes","These are my shoes."],["🧦","socks","These are my socks."],["🧥","coat","I have a coat."],["🐴","horse","I see a horse."]]),
+    unit(2,6,"On the Farm","🐮",["pick","word","count","yesno"],[["🐮","cow","cows"],["🦆","duck","ducks"],["🐷","pig","pigs"],["🐑","sheep","sheep"],["🐴","horse","horses"],["🐔","hen","hens"],["🐱","cat","cats"],["🥕","carrot","carrots"]],count),
+    unit(2,7,"Food","🍞",PW,[["🥛","milk","I like milk."],["🧃","juice","I like juice."],["🍞","bread","I like bread."],["🧈","butter","Please pass the butter."],["🍭","lollipop","I like lollipops."],["🍎","apple","I like apples."],["🍌","banana","I like bananas."],["🍰","cake","I like cake."],["🥚","egg","I like eggs."]]),
+    unit(2,8,"Good Night!","🌙",PW,[["🛏️","bed","This is my bed."],["🌙","moon","I see the moon."],["⭐","star","I see a star."],["😴","tired","I am tired."],["🛁","bath","I take a bath."],["📖","story","Read me a story."],["🦊","fox","I see a fox."],["🐸","frog","I see a frog."]]),
+    unit(2,9,"Children's Museum","🦕",PWY,[["💪","arm","This is an arm."],["🦵","leg","This is a leg."],["✋","hand","This is a hand."],["🤖","robot","Twinky is a robot."],["🐒","monkey","I see a monkey."],["🔵","marble","I have a marble."],["🎨","paint","I can paint."],["🦕","dinosaur","I see a dinosaur."]]),
+
+    unit(3,1,"English Class","📚",["pick","word","where","letter","yesno"],[["📕","book"],["✏️","pencil"],["🖍️","crayon"],["📏","ruler"],["🎒","bag"],["🖌️","paintbrush"],["✂️","scissors"],["📄","paper"],["🕒","clock"]]),
+    unit(3,2,"Families and Homes","🏠",["pick","word","letter"],[["👨","dad","Where is Dad?"],["👩","mom","Where is Mom?"],["👶","baby","Where is the baby?"],["🎂","birthday cake","Happy birthday!"],["🛏️","bed","This is a bed."],["🛋️","sofa","This is a sofa."],["🛁","bathtub","This is a bathtub."],["🏠","house","This is my house."],["🚪","door","This is a door."]]),
+    unit(3,3,"Healthy and Strong","💪",["pick","word","letter"],[["👂","ear","My rabbit has big ears."],["👀","eyes","These are my eyes."],["👃","nose","This is my nose."],["👄","mouth","This is my mouth."],["✋","hand","Here is my hand."],["🦵","leg","Here is my leg."],["🦶","foot","Here is my foot."],["🦷","tooth","Here is my tooth."],["🐰","rabbit","I have a rabbit."]]),
+    unit(3,4,"At the Zoo","🦁",["pick","word","letter","yesno"],[["🦁","lion"],["🐯","tiger"],["🐘","elephant"],["🦒","giraffe"],["🦓","zebra"],["🐵","monkey"],["🐍","snake"],["🐊","crocodile"],["🐫","camel"]]),
+    unit(3,5,"Lunch Time","🍲",["pick","word","letter"],[["🍚","rice","I like rice."],["🍜","noodles","I like noodles."],["🥪","sandwich","I want a sandwich."],["🍲","soup","I want soup."],["🍕","pizza","I want pizza."],["🍦","ice cream","I like ice cream."],["🍎","apple","I want an apple."],["🥗","salad","I like salad."],["🔺","triangle","This is a triangle."]]),
+    unit(3,6,"My Neighborhood","🏘️",["pick","word","letter","yesno"],[["🏠","house"],["🏫","school"],["🏥","hospital"],["🏪","store"],["🌳","tree"],["🚒","fire truck"],["🚌","bus"],["🚓","police car"],["🚲","bike"]]),
+    unit(3,7,"Game Day","⚽",PW,[["🏃","run","I am running."],["🤸","jump","I am jumping."],["🏊","swim","I am swimming."],["⚽","kick","I am kicking the ball."],["🚴","ride","I am riding a bike."],["🧗","climb","I am climbing."],["💃","dance","I am dancing."]]),
+    unit(3,8,"Sun, Wind and Rain","🌦️",PW,[["☀️","sunny","It is sunny."],["🌧️","rainy","It is rainy."],["🌬️","windy","It is windy."],["☁️","cloudy","It is cloudy."],["❄️","snowy","It is snowy."],["☂️","umbrella","I have an umbrella."],["🧥","coat","I am wearing a coat."],["🥾","boots","I am wearing boots."],["🕶️","sunglasses","I am wearing sunglasses."]]),
+    unit(3,9,"Children's Fair","🎡",["pick","word","letter"],[["⛵","boat","Mom is sitting in a boat."],["🎡","Ferris wheel","I see a Ferris wheel."],["🎈","balloon","I have a balloon."],["🍿","popcorn","I like popcorn."],["🤡","clown","I see a clown."],["🎠","carousel","I see a carousel."],["🎁","present","I have a present."],["🎵","song","It is a happy song."],["🍭","lollipop","I want a lollipop."]]));
+  /* cấp 1 cũng thêm dạng chọn chữ */
+  UNITS.filter(u=>u.lv===1&&u.items&&!u.types.includes("word")).forEach(u=>{u.types=[...u.types,"word"]});
+})();
 
 /* ---- js/04-sgk-math-1-5.js ---- */
 /* ================= SGK Toán 1–5 (bộ Kết nối tri thức, dùng thống nhất từ 2026-2027) ================= */
@@ -2521,7 +2568,7 @@ function next(){
   if(sess.subject==="math"){const type=nextMathType();const lv=T(st.mode,type).lv[type];q=GEN[type](lv,st.mode);q.type=type;q.label=`${MODES[st.mode].name} · ${TYPES[type]} · Cấp ${lv}`;q.lang="vi"}
   else if(BOOKS[sess.subject]){const {state:s,topics}=BOOKS[sess.subject];const g=s().grade;const sel=s().sel[g]||topics[g].map(t=>t.id);const pool=topics[g].filter(t=>sel.includes(t.id));const tp=pool.length>1&&sess.lastT?pick(pool.filter(t=>t.id!==sess.lastT)):pick(pool.length?pool:topics[g]);sess.lastT=tp.id;
     q=tp.gen();q.type=tp.id;q.sgkKey=`${g}:${tp.id}`;q.label=`Lớp ${g} · ${tp.name}`;q.lang=q.lang||"vi"}
-  else{const units=UNITS.filter(u=>st.eng.units.includes(u.n));let u=pick(units.length?units:UNITS);q=engQ(u);q.unit=u.n;q.label=`Unit ${u.n} · ${u.name}`;q.lang="en"}
+  else{const all=UNITS.filter(u=>u.lv===engLv()),units=all.filter(u=>st.eng.units.includes(u.n));let u=pick(units.length?units:all);q=engQ(u);q.unit=u.n;q.label=`FP${u.lv} · Unit ${u.num} · ${u.name}`;q.lang="en"}
   q.tried=false;q.hinted=false;cur=q;
   $("prog").style.width=(sess.i/sess.total*100)+"%";
   $("qm").textContent=sess.i%4===0?pick(MASCOTS):$("qm").textContent||sess.mascot;
@@ -2828,14 +2875,17 @@ function renderModes(){$("modes").innerHTML=Object.entries(MODES).map(([k,v])=>`
   $("modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();renderModes();startSession("math")})}
 function goHome(){$("fc").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}if(typeof stimer!=="undefined")clearInterval(stimer);checkDay();document.body.style.background="";
   $("todayStars").textContent=st.today;$("walletN").textContent=st.wallet;$("stkCount").textContent=STICKERS.filter(s=>st.stickers[s[0]]).length;renderModes();show("home")}
-function renderUnits(){$("unitGrid").innerHTML=UNITS.map(u=>`<button class="unit${st.eng.units.includes(u.n)?" sel":""}" data-n="${u.n}"><span class="e">${u.icon}</span><span><small>Unit ${u.n}</small><b>${u.name}</b></span></button>`).join("");
+function renderUnits(){
+  $("engLv").innerHTML=[1,2,3].map(l=>`<button class="chip${engLv()===l?" sel":""}" data-l="${l}">Fingerprints ${l}</button>`).join("");
+  $("engLv").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{st.eng.lv=+b.dataset.l;save();renderUnits()});
+  $("unitGrid").innerHTML=UNITS.filter(u=>u.lv===engLv()).map(u=>`<button class="unit${st.eng.units.includes(u.n)?" sel":""}" data-n="${u.n}"><span class="e">${u.icon}</span><span><small>Unit ${u.num}</small><b>${u.name}</b></span></button>`).join("");
   $("unitGrid").querySelectorAll(".unit").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;const i=st.eng.units.indexOf(n);if(i>=0)st.eng.units.splice(i,1);else st.eng.units.push(n);save();renderUnits()})}
 function renderParent(){
   let h="";
   for(const [k,v] of Object.entries(MODES)){const rows=v.types.filter(t=>st.m[k].stats[t]&&st.m[k].stats[t][1]).map(t=>{const [c,n]=st.m[k].stats[t];
     return`<div class="row"><span>${TYPES[t]} <span class="tag2">Cấp ${st.m[k].lv[t]}/3</span></span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
     h+=`<div class="mh">Toán tiền tiểu học · ${v.name} (${v.range})</div>`+(rows||`<div class="row"><span style="color:var(--muted)">Chưa chơi</span></div>`)}
-  const er=UNITS.filter(u=>st.eng.stats[u.n]).map(u=>{const [c,n]=st.eng.stats[u.n];return`<div class="row"><span>${u.icon} Unit ${u.n} · ${u.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
+  const er=UNITS.filter(u=>st.eng.stats[u.n]).map(u=>{const [c,n]=st.eng.stats[u.n];return`<div class="row"><span>${u.icon} FP${u.lv} · Unit ${u.num} · ${u.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");
   for(let g=1;g<=12;g++){const rows=SGK[g].filter(t=>st.sgk.stats[g+":"+t.id]).map(t=>{const [c,n]=st.sgk.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Toán lớp ${g}</div>`+rows}
   for(const g in NAT){const rows=NAT[g].filter(t=>st.nat.stats[g+":"+t.id]).map(t=>{const [c,n]=st.nat.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Trắc nghiệm lớp ${g}</div>`+rows}
   for(const g in SOC){const rows=SOC[g].filter(t=>st.soc.stats[g+":"+t.id]).map(t=>{const [c,n]=st.soc.stats[g+":"+t.id];return`<div class="row"><span>${t.icon} ${t.name}</span><b>${c}/${n} · ${Math.round(c/n*100)}%</b></div>`}).join("");if(rows)h+=`<div class="mh">Xã hội lớp ${g}</div>`+rows}
@@ -2850,8 +2900,8 @@ $("sgkBtn").onclick=()=>{book="sgk";renderSgk()};$("natBtn").onclick=()=>{book="
 $("sgkStart").onclick=()=>{const s=BOOKS[book].state(),g=s.grade;if(s.sel[g]&&!s.sel[g].length)delete s.sel[g];startSession(book)};
 $("mathBtn").onclick=()=>{renderModes();show("preMath")};$("preBack").onclick=goHome;
 $("engBtn").onclick=()=>{renderUnits();show("engSel")};
-$("engStart").onclick=()=>{if(!st.eng.units.length){st.eng.units=[1];save()}startSession("eng")};
-$("allUnits").onclick=()=>{st.eng.units=UNITS.map(u=>u.n);save();renderUnits()};
+$("engStart").onclick=()=>{startSession("eng")};
+$("allUnits").onclick=()=>{st.eng.units=[...new Set([...st.eng.units,...UNITS.filter(u=>u.lv===engLv()).map(u=>u.n)])];save();renderUnits()};
 $("engBack").onclick=goHome;$("albBtn").onclick=renderAlbum;$("albBack").onclick=goHome;
 $("againBtn").onclick=()=>startSession(sess.subject);$("homeBtn").onclick=goHome;$("toAlbum").onclick=renderAlbum;
 $("gift").onclick=openGift;$("fcClose").onclick=()=>{$("fc").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}};
@@ -3625,10 +3675,14 @@ function ptFilter(kind,val){
   for(let p=1;p<=7;p++)h+=at(p+1,1,"ptHead",`data-p="${p}"`,p);
   for(const e of PT){const row=e.f?(e.z<=71?10:11):e.period+1,col=e.f?4+(e.z<=71?e.z-57:e.z-89):e.col+1;
     h+=`<button class="ptCell" data-z="${e.z}" style="grid-row:${row};grid-column:${col};background:${PT_TYPE[e.type][1]}" aria-label="${e.name}"><i>${e.z}</i><b>${e.s}</b><small>${e.name}</small><em>${labNum(e.m)}</em></button>`}
-  h+=at(7,4,"ptHead","disabled","57–71")+at(8,4,"ptHead","disabled","89–103");
+  /* ô chỉ xuống hai hàng riêng, để cột IIIB của chu kì 6 và 7 không trông như bị thiếu */
+  [[7,"ln","57–71","La–Lu"],[8,"an","89–103","Ac–Lr"]].forEach(([row,t,z,range])=>{
+    h+=`<button class="ptCell ptRef" data-f="${t}" style="grid-row:${row};grid-column:4;background:${PT_TYPE[t][1]}" aria-label="${PT_TYPE[t][0]} ${z}, xem hàng bên dưới"><i>${z}</i><b>⬇</b><small>${range}</small></button>`});
+  h+=`<span class="ptRow" style="grid-row:10">Lanthanide (chu kì 6) ➜</span><span class="ptRow" style="grid-row:11">Actinide (chu kì 7) ➜</span>`;
   $("ptGrid").innerHTML=h;
   $("ptLegend").innerHTML=Object.entries(PT_TYPE).map(([t,[name,color]])=>`<button data-t="${t}"><i style="background:${color}"></i>${name}</button>`).join("");
   $("ptGrid").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const e=PT[b.dataset.z-1];ptInfo(ptCard(e));say(e.name,"en")});
+  $("ptGrid").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>ptFilter("type",b.dataset.f));
   $("ptGrid").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>ptFilter("group",b.dataset.g));
   $("ptGrid").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>ptFilter("period",+b.dataset.p));
   $("ptLegend").querySelectorAll("button").forEach(b=>b.onclick=()=>ptFilter("type",b.dataset.t));
@@ -4477,7 +4531,7 @@ function parentTools(){
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230070913";
+const BUILD="20261230072914";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
