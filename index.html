@@ -501,11 +501,11 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 #write.screen,#market.screen,#memory.screen{max-width:720px;align-items:center}
 #write .top,#market .top,#memory .top{width:100%}
 #write .chips,#market .chips,#memory .chips{justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
-#wrList.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;position:relative;padding:2px 0 6px}
-#wrList .chip{flex:0 0 40px;font-size:20px;padding:4px 0}
+#wrList.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;width:100%;padding:0}
+#wrList .chip{font-size:18px;padding:3px 0;white-space:nowrap}
 #wrList .chip.ok{box-shadow:inset 0 0 0 3px var(--good)}
 #write .sub{margin:4px 0;text-align:center}
-#wrCv{width:min(100%,calc((100dvh - 370px)*5/7),460px);min-width:220px;aspect-ratio:5/7;background:#fff;border-radius:20px;box-shadow:inset 0 0 0 3px var(--line);touch-action:none}
+#wrCv{width:min(100%,calc((100dvh - 450px)*var(--r,.625)),640px);min-width:min(100%,240px);aspect-ratio:var(--r,.625);background:#fff;border-radius:20px;box-shadow:inset 0 0 0 3px var(--line);touch-action:none}
 #mkStall{display:flex;justify-content:center;gap:12px;margin:6px 0}
 .good{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:8px 14px;border-radius:20px;background:var(--card);box-shadow:0 5px 0 var(--line)}
 .good span{font-size:58px;line-height:1.1}.good b{font-size:22px;color:var(--accent)}.good small{font-size:14px;color:var(--muted);font-weight:700}
@@ -532,6 +532,7 @@ label.link{display:inline-block;cursor:pointer}
 #fun .zone{margin:14px 0 8px;font-size:18px;text-align:left}
 #fun .funGrid{margin-top:0}
 #fun .funGrid .sbig{min-height:88px}
+#write .sub{font-size:14px;line-height:1.3}#write .techMsg{min-height:0;margin:2px 0}#write .techMsg b{font-size:17px}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -649,7 +650,7 @@ label.link{display:inline-block;cursor:pointer}
   <div class="top"><button class="icon" id="wrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Tập viết</h2><button class="icon" id="wrSay" aria-label="Nghe">🔊</button></div>
   <div class="chips" id="wrTabs"></div><div class="chips" id="wrList"></div>
   <p class="sub">Đặt ngón tay vào chấm xanh rồi tô theo mũi tên.</p>
-  <canvas id="wrCv" width="500" height="700"></canvas>
+  <canvas id="wrCv" width="500" height="800"></canvas>
   <button class="link" id="wrAgain">↺ Viết lại</button><div class="techMsg" id="wrMsg"></div>
 </section>
 <section id="market" class="screen">
@@ -4106,8 +4107,8 @@ function techTab(id){
 })();
 
 /* ---- js/22-write.js ---- */
-/* Tập viết: tô theo nét, đúng thứ tự và hướng nét. Chữ in hoa và chữ số.
-   Toạ độ trong khung 100 x 140. Lưu ở st.write (các chữ đã viết). */
+/* Tập viết: tô theo nét, đúng thứ tự và hướng nét. Chữ hoa, chữ thường (in) và chữ số.
+   Mỗi chữ trong khung rộng 100, cao 160 (chân chữ y=120); chữ hoa và chữ thường đặt cạnh nhau. Lưu ở st.write (các chữ đã viết). */
 /* wl(x,y, x,y, ...) đường gấp khúc; wa(tâm x, tâm y, bán kính x, bán kính y, góc đầu, góc cuối): 0° bên phải, tăng theo chiều kim đồng hồ */
 const wl=(...n)=>Array.from({length:n.length/2},(_,i)=>[n[2*i],n[2*i+1]]);
 const wa=(cx,cy,rx,ry,a0,a1)=>{const k=Math.max(2,Math.ceil(Math.abs(a1-a0)/10));
@@ -4157,13 +4158,49 @@ Object.assign(WRITE_ABC,{
   "Ă":[...wLow(WRITE_ABC.A),W_BREVE],"Â":[...wLow(WRITE_ABC.A),W_HAT],
   "Đ":[...WRITE_ABC.D,wl(10,70,48,70)],"Ê":[...wLow(WRITE_ABC.E),W_HAT],
   "Ô":[...wLow(WRITE_ABC.O),W_HAT],"Ơ":[...wLow(WRITE_ABC.O),wHook(76,40)],"Ư":[...wLow(WRITE_ABC.U),wHook(80,32)]});
+/* chữ thường: thân y 70..120, nét cao từ 20, nét đuôi đến 150 */
+const wBowlL=(cx=46)=>wa(cx,95,22,25,360,0),wBowlR=()=>wa(52,95,22,25,180,540);
+const wArch=(x,r,top)=>[...wl(x,top),...wa(x+r,top-3,r,r+2,180,360),...wl(x+2*r,120)];
+const wDot=x=>wl(x,48,x,51);
+const WRITE_LOW={
+  a:[wBowlL(),wl(68,70,68,120)],
+  b:[wl(30,20,30,120),wBowlR()],
+  c:[wa(52,95,24,25,315,45)],
+  d:[wBowlL(),wl(68,20,68,120)],
+  e:[[...wl(28,95,72,95),...wa(50,95,22,25,360,45)]],
+  f:[[...wa(62,34,14,14,330,180),...wl(48,120)],wl(32,70,66,70)],
+  g:[wBowlL(),[...wl(68,70,68,132),...wa(48,132,20,17,0,150)]],
+  h:[wl(30,20,30,120),wArch(30,20,95)],
+  i:[wl(50,70,50,120),wDot(50)],
+  j:[[...wl(56,70,56,132),...wa(38,132,18,17,0,150)],wDot(56)],
+  k:[wl(32,20,32,120),wl(68,70,32,100),wl(46,89,72,120)],
+  l:[wl(50,20,50,120)],
+  m:[wl(22,70,22,120),wArch(22,14,90),wArch(50,14,90)],
+  n:[wl(30,70,30,120),wArch(30,20,95)],
+  o:[wa(50,95,23,25,270,-90)],
+  p:[wl(30,70,30,150),wBowlR()],
+  q:[wBowlL(),wl(68,70,68,150)],
+  r:[wl(36,70,36,120),[...wl(36,95),...wa(54,92,18,20,180,320)]],
+  s:[[...wa(50,82.5,18,12.5,330,90),...wa(50,107.5,20,12.5,270,510)]],
+  t:[[...wl(48,40,48,108),...wa(60,108,12,12,180,60)],wl(30,70,70,70)],
+  u:[[...wl(30,70,30,100),...wa(50,100,20,20,180,0),...wl(70,70)],wl(70,70,70,120)],
+  v:[wl(28,70,50,120,72,70)],
+  w:[wl(16,70,32,120,50,80,68,120,84,70)],
+  x:[wl(30,70,70,120),wl(70,70,30,120)],
+  y:[wl(28,70,50,120),wl(72,70,38,150)],
+  z:[wl(30,70,70,70,30,120,70,120)]};
+const wHatL=x=>wl(x-14,58,x,44,x+14,58);
+Object.assign(WRITE_LOW,{
+  "ă":[...WRITE_LOW.a,wa(46,44,14,14,160,20)],"â":[...WRITE_LOW.a,wHatL(46)],
+  "đ":[...WRITE_LOW.d,wl(52,38,86,38)],"ê":[...WRITE_LOW.e,wHatL(50)],
+  "ô":[...WRITE_LOW.o,wHatL(50)],"ơ":[...WRITE_LOW.o,wHook(69,72)],"ư":[...WRITE_LOW.u,wHook(70,69)]});
 const WRITE_SETS={
   num:["🔢 Số",[..."0123456789"],WRITE_NUM],
   vi:["🇻🇳 Chữ Việt",[..."AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY"],WRITE_ABC],
   en:["🔤 Chữ Anh",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"],WRITE_ABC]};
 const WRITE_DIGIT=["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
-const W_NEAR=13,W_LOOK=4;
-let wr={set:"num",ch:"0",strokes:[],s:0,k:0,down:false};
+const W_NEAR=14,W_LOOK=4;
+let wr={set:"num",ch:"0",strokes:[],s:0,k:0,down:false,w:100};
 
 /* chia nét thành các điểm cách đều */
 function wSample(pts){
@@ -4179,7 +4216,7 @@ function writeSay(){
 }
 function writeDraw(){
   const cv=$("wrCv"),c=cv.getContext("2d");
-  c.setTransform(cv.width/100,0,0,cv.height/140,0,0);c.clearRect(0,0,100,140);c.lineCap="round";c.lineJoin="round";
+  c.setTransform(cv.width/wr.w,0,0,cv.height/160,0,0);c.clearRect(0,0,wr.w,160);c.lineCap="round";c.lineJoin="round";
   const line=(pts,color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
   wr.strokes.forEach(p=>line(p,"#e8e2ee",13));
   wr.strokes.slice(0,wr.s).forEach(p=>line(p,"#6cc04a",10));
@@ -4194,12 +4231,14 @@ function writeDraw(){
   dot(cur[wr.k],"#2f9e44",String(wr.s+1));
 }
 function writeLoad(ch){
-  const[,list,glyphs]=WRITE_SETS[wr.set],use=list.includes(ch)?ch:list[0];
-  wr={set:wr.set,ch:use,strokes:glyphs[use].map(wSample),s:0,k:0,down:false};
+  const[,list,glyphs]=WRITE_SETS[wr.set],use=list.includes(ch)?ch:list[0],num=wr.set==="num";
+  const move=(dx,dy)=>s=>s.map(([x,y])=>[x+dx,y+dy]);
+  const shapes=num?glyphs[use].map(move(0,10)):[...glyphs[use],...WRITE_LOW[use.toLowerCase()].map(move(100,0))];
+  wr={set:wr.set,ch:use,strokes:shapes.map(wSample),s:0,k:0,down:false,w:num?100:200};
+  const cv=$("wrCv");cv.width=wr.w*5;cv.style.setProperty("--r",wr.w/160);
   $("wrMsg").innerHTML="";
   $("wrTabs").innerHTML=Object.entries(WRITE_SETS).map(([id,[name]])=>`<button class="chip${id===wr.set?" sel":""}" data-t="${id}">${name}</button>`).join("");
-  $("wrList").innerHTML=list.map(x=>`<button class="chip${x===use?" sel":""}${writeDone().includes(wr.set+":"+x)?" ok":""}" data-c="${x}">${x}</button>`).join("");
-  const sel=$("wrList").querySelector(".sel");if(sel)$("wrList").scrollLeft=sel.offsetLeft-$("wrList").clientWidth/2;
+  $("wrList").innerHTML=list.map(x=>`<button class="chip${x===use?" sel":""}${writeDone().includes(wr.set+":"+x)?" ok":""}" data-c="${x}">${x}${num?"":x.toLowerCase()}</button>`).join("");
   writeDraw();
 }
 function writeFinish(){
@@ -4214,21 +4253,30 @@ function writeFinish(){
 function writeMove(e){
   const cur=wr.strokes[wr.s];
   if(!wr.down||!cur)return;
-  const r=$("wrCv").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*140;
+  const[x,y]=wPoint(e);
   let k=wr.k,moved=true;
   while(moved){moved=false;
     for(let j=Math.min(k+W_LOOK,cur.length-1);j>k;j--)if(Math.hypot(cur[j][0]-x,cur[j][1]-y)<W_NEAR){k=j;moved=true;break}}
   if(k===wr.k)return;
   wr={...wr,k};
-  if(k>=cur.length-1){wr={...wr,s:wr.s+1,k:0,down:false};blip(600,.08,"triangle");writeDraw();if(wr.s>=wr.strokes.length)writeFinish();return}
+  if(k>=cur.length-1){writeNext();return}
   writeDraw();
+}
+function writeNext(){
+  wr={...wr,s:wr.s+1,k:0,down:false};blip(600,.08,"triangle");writeDraw();
+  if(wr.s>=wr.strokes.length)writeFinish();
+}
+function wPoint(e){
+  const r=$("wrCv").getBoundingClientRect();
+  return[(e.clientX-r.left)/r.width*wr.w,(e.clientY-r.top)/r.height*160];
 }
 (()=>{
   const cv=$("wrCv");
   cv.addEventListener("pointerdown",e=>{
     const cur=wr.strokes[wr.s];if(!cur)return;
-    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*140;
-    if(Math.hypot(cur[wr.k][0]-x,cur[wr.k][1]-y)<W_NEAR*1.5){wr={...wr,down:true};cv.setPointerCapture(e.pointerId)}
+    const[x,y]=wPoint(e);
+    if(Math.hypot(cur[wr.k][0]-x,cur[wr.k][1]-y)<W_NEAR*1.5){
+      if(cur.length<=2){writeNext();return}wr={...wr,down:true};cv.setPointerCapture(e.pointerId)}
   });
   cv.addEventListener("pointermove",writeMove);
   ["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>{wr={...wr,down:false}}));
@@ -4429,7 +4477,7 @@ function parentTools(){
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230070512";
+const BUILD="20261230070913";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
