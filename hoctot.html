@@ -652,6 +652,11 @@ label.link{display:inline-block;cursor:pointer}
 .eqRow p{margin:0 0 2px;font-weight:700}.eqRow b{display:block;color:var(--accent)}.eqRow small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
 .eqRep summary{font-weight:800;padding:6px 0;cursor:pointer}
 #eq .card{width:100%}
+.eqZone{display:flex;flex-direction:column;align-items:center;padding:10px;border:4px solid;border-radius:18px}
+.eqZone b{font-size:34px;line-height:1.1}.eqZone span{font-size:19px;font-weight:800}
+.eqScale{position:relative;height:14px;margin:12px 4px 2px;border-radius:99px;background:linear-gradient(90deg,#e8590c 0 55%,#e0a100 55% 80%,#2f9e44 80%)}
+.eqScale i{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#3c285a;box-shadow:0 0 0 2px #fff}
+.eqMarks{display:grid;grid-template-columns:55% 25% 20%;font-size:12px;font-weight:800;color:var(--muted);text-align:center}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -4979,10 +4984,10 @@ document.getElementById('hsgBack').onclick=()=>goHome();
 })();
 
 /* ---- js/27-eq.js ---- */
-/* Trắc nghiệm EQ: nhận biết cảm xúc và cách ứng xử. Câu hỏi tự soạn để tập suy nghĩ, không phải bài đo EQ.
-   Mỗi dòng: tình huống | cách nên chọn | cách khác | cách khác | vì sao.
-   Đúng ngay lần đầu +1 sao, tối đa EQ_CAP sao mỗi ngày. */
-const EQ_CAP=10,EQ_ROUND=10;
+/* Trắc nghiệm EQ: nhận biết cảm xúc và cách ứng xử. Câu hỏi tự soạn, không phải bài đo EQ đã chuẩn hoá.
+   Mỗi dòng: tình huống | cách 2 điểm | cách khác | cách khác | vì sao. Điểm của hai cách khác theo EQ_MILD.
+   Trong lúc làm không báo đúng sai. Làm xong một lượt +1 sao, tối đa EQ_CAP sao mỗi ngày. */
+const EQ_CAP=3,EQ_ROUND=10;
 const EQ_FACES=[["😀","Vui"],["😢","Buồn"],["😠","Tức giận"],["😨","Sợ"],["😲","Ngạc nhiên"],["😴","Buồn ngủ"],["🥰","Yêu thương"],["😳","Ngại ngùng"]];
 const EQ_LV=[
  ["kid","🧸 Mầm non",`
@@ -5059,7 +5064,14 @@ Con muốn được gọi dậy kiểu nào?|🤗 Ôm và gọi nhỏ~Thử gọ
 Buổi sáng con muốn tự làm việc gì?|👕 Tự chọn quần áo~Đưa 2 bộ cho con chọn từ tối hôm trước.|🪥 Tự đánh răng~Để con tự làm trước, ba mẹ kiểm tra sau.|🎒 Tự đeo cặp~Giao hẳn việc này cho con.|🤱 Muốn mẹ làm giúp~Làm cùng con, rồi giao dần từng việc nhỏ.
 Khi ba mẹ nói to lúc hối con, con thấy sao?|😢 Buồn~Sau đó ôm con và nói lại nhẹ nhàng.|😨 Sợ~Nhắc trước giờ và hạ giọng; con sợ thì càng làm chậm.|😠 Giận~Cho con một phút, rồi đưa hai lựa chọn để con tự quyết.|😶 Không sao~Vẫn nên giữ giọng nhẹ.
 Tối nay con muốn làm gì trước khi ngủ?|📖 Nghe kể chuyện~Kể một chuyện ngắn đúng giờ, làm tín hiệu đi ngủ.|🛁 Tắm nước ấm~Đưa vào nếp tối cố định.|🗣️ Nói chuyện với ba mẹ~Dành 10 phút trò chuyện, không điện thoại.|📱 Xem điện thoại~Nên tắt màn hình ít nhất 1 giờ trước khi ngủ và đổi sang kể chuyện.`.trim().split("\n").map(l=>{const[q,...o]=l.split("|"),p=o.map(x=>x.split("~"));return{q,opts:p.map(x=>x[0]),tips:Object.fromEntries(p),cat:"Con nghĩ gì"}})});
-let eq={lv:"kid",deck:[],n:0,score:0,cur:null,tried:false,done:false,log:[]};
+/* mỗi chữ số ứng với một câu: cách khác thứ mấy (1 hoặc 2) được 1 điểm vì nhẹ hơn; 0 = cả hai đều 0 điểm */
+const EQ_MILD={kid:"221122122122202211",primary:"22112222110012",teen:"200220112111",parent:"122112111121"};
+for(const[id,m]of Object.entries(EQ_MILD))EQ_LV.find(l=>l.id===id).list.forEach((q,i)=>{q.mild=+m[i]});
+/* vùng theo phần trăm điểm; mốc tự đặt */
+const EQ_ZONES=[[80,"#2f9e44","Vùng xanh: vững","Cách chọn phần lớn là biết nghĩ cho mình và người khác. Giữ nếp trò chuyện và khen điều cụ thể."],
+  [55,"#e0a100","Vùng vàng: đang hình thành","Đã có nền tảng, một số tình huống còn lúng túng. Chọn 1 đến 2 nhóm thấp để tập mỗi tuần."],
+  [0,"#e8590c","Vùng cam: cần đồng hành thêm","Cần người lớn làm mẫu nhiều hơn. Đọc lại từng tình huống cùng nhau, không trách."]];
+let eq={lv:"kid",deck:[],n:0,cur:null,log:[]};
 
 /* câu nhận mặt cảm xúc cho bé */
 function eqFaceQ(){
@@ -5083,50 +5095,54 @@ function eqShow(){
   $("eqMsg").innerHTML="";
 }
 /* phân tích một lượt, viết cho ba mẹ đọc */
+const eqPt=x=>x.pt!==undefined?x.pt:x.ok?2:0;
+function eqScore(items){
+  const got=items.reduce((a,x)=>a+eqPt(x),0),max=items.length*2,pct=max?Math.round(got/max*100):0;
+  const[,color,name,tip]=EQ_ZONES.find(z=>pct>=z[0]);
+  return{got,max,pct,color,name,tip};
+}
+function eqGauge(v){
+  return`<div class="eqZone" style="border-color:${v.color}"><b style="color:${v.color}">${v.got} / ${v.max} điểm</b><span>${v.name}</span></div>
+  <div class="eqScale"><i style="left:${v.pct}%"></i></div><div class="eqMarks"><span>Cam</span><span>Vàng</span><span>Xanh</span></div><p>${v.tip}</p>`;
+}
 function eqReport(r){
   const head=`<div class="mh">${r.name} · ${r.date}</div>`;
   if(r.lv==="talk")return head+r.items.map(x=>`<div class="eqRow"><p>${x.q}</p><b>Con chọn: ${x.pick}</b><small>Gợi ý: ${x.tip}</small></div>`).join("");
-  const cats=[...new Set(r.items.map(x=>x.cat).filter(Boolean))].map(c=>{const l=r.items.filter(x=>x.cat===c);return{c,d:l.filter(x=>x.ok).length,t:l.length}});
-  const miss=r.items.filter(x=>!x.ok);
-  return head+`<p><b>Chọn đúng ngay ${r.items.length-miss.length} / ${r.items.length} câu.</b></p>`+cats.map(x=>`<div class="row"><span>${x.c}</span><b>${x.d}/${x.t}${x.d<x.t?" · nên nói chuyện thêm":""}</b></div>`).join("")+
-    (miss.length?`<p><b>Những chỗ con nghĩ khác:</b></p>`+miss.map(x=>`<div class="eqRow"><p>${x.q}</p><b>Con chọn: ${x.pick}</b><small>Nên nói với con: ${x.tip}</small></div>`).join(""):"<p>Lượt này con chọn đúng ngay cả.</p>");
+  const you=r.lv==="kid"||r.lv==="primary";
+  const cats=[...new Set(r.items.map(x=>x.cat).filter(Boolean))].map(c=>{const v=eqScore(r.items.filter(x=>x.cat===c));return`<div class="row"><span>${c}</span><b style="color:${v.color}">${v.got}/${v.max}</b></div>`}).join("");
+  const low=r.items.filter(x=>eqPt(x)<2);
+  return head+eqGauge(eqScore(r.items))+cats+(low.length?`<p><b>Những câu nên nói chuyện thêm:</b></p>`+low.map(x=>`<div class="eqRow"><p>${x.q}</p><b>${you?"Con chọn":"Đã chọn"}: ${x.pick} (${eqPt(x)} điểm)</b><small>Gợi ý: ${x.tip}</small></div>`).join(""):"");
 }
-const EQ_NOTE="Đây là ghi lại lựa chọn của con trong một lượt chơi, không phải đánh giá tâm lý. Bé nhỏ có thể bấm đại, ba mẹ nên đọc cùng con và hỏi thêm vì sao con chọn vậy.";
+const EQ_NOTE="Điểm và vùng là do app tự đặt để tham khảo, không phải chỉ số EQ đã chuẩn hoá hay đánh giá tâm lý. Một lượt chơi chưa nói hết về con; bé nhỏ có thể bấm đại.";
 function eqFinish(){
-  const parent=eq.lv==="parent",r={lv:eq.lv,name:EQ_LV.find(l=>l.id===eq.lv).name,date:new Date().toLocaleDateString("vi-VN"),items:eq.log};
+  const r={lv:eq.lv,name:EQ_LV.find(l=>l.id===eq.lv).name,date:new Date().toLocaleDateString("vi-VN"),items:eq.log};
+  const forChild=eq.lv==="kid"||eq.lv==="talk",parent=eq.lv==="parent";
   if(!parent&&r.items.length){st.eqlog=[...(st.eqlog||[]),r].slice(-10);save()}
-  $("eqBody").innerHTML=`<div class="eqFace">💛</div><p class="eqQ">${eq.lv==="talk"?"Cảm ơn con đã kể cho ba mẹ nghe!":`Đúng ngay lần đầu ${eq.score} / ${eq.n} câu`}</p>${parent?'<p class="sub">Gợi ý để tham khảo, mỗi đứa trẻ và mỗi nhà một khác.</p>':""}`;
-  $("eqMsg").innerHTML=`<button class="big" id="eqAgain">Chơi lại ▶</button>${parent?"":'<button class="link" id="eqSee">👨‍👩‍👧 Ba mẹ xem phân tích</button>'}`;
+  const star=!parent&&earn("eq",EQ_CAP);
+  const full=`<div class="card eqRep">${eqReport(r)}<p class="sub">${EQ_NOTE}</p></div>`;
+  /* bé nhỏ chỉ thấy lời cảm ơn; điểm để ba mẹ bấm xem */
+  $("eqBody").innerHTML=forChild?`<div class="eqFace">💛</div><p class="eqQ">Cảm ơn con đã trả lời!${star?" +1 ⭐":""}</p>`:full;
+  $("eqMsg").innerHTML=`<button class="big" id="eqAgain">Làm lại ▶</button>${forChild?'<button class="link" id="eqSee">👨‍👩‍👧 Ba mẹ xem phân tích</button>':""}`;
   $("eqAgain").onclick=()=>eqStart(eq.lv);
   const see=$("eqSee");
-  if(see)see.onclick=()=>{$("eqBody").innerHTML=`<div class="card eqRep">${eqReport(r)}<p class="sub">${EQ_NOTE}</p></div>`;see.remove()};
+  if(see)see.onclick=()=>{$("eqBody").innerHTML=full;see.remove()};
+  window.scrollTo(0,0);
 }
 function eqNext(){
   if(!eq.deck.length){eqFinish();return}
   const[q,...deck]=eq.deck;
-  eq={...eq,deck,n:eq.n+1,cur:{...q,choices:shuffle([...q.opts])},tried:false,done:false};
+  eq={...eq,deck,n:eq.n+1,cur:{...q,choices:shuffle([...q.opts])}};
   eqShow();
   if(eq.lv==="kid"||eq.lv==="talk")say(eqSpeech());
 }
-function eqStart(lv){eq={lv,deck:eqDeck(lv),n:0,score:0,cur:null,tried:false,done:false,log:[]};eqNext()}
+function eqStart(lv){eq={lv,deck:eqDeck(lv),n:0,cur:null,log:[]};eqNext()}
+/* không báo đúng sai: ghi lựa chọn rồi sang câu mới */
 function eqPick(btn){
-  if(eq.done)return;
-  const chosen=eq.cur.choices[+btn.dataset.i];
-  if(eq.lv==="talk"){
-    eq={...eq,log:[...eq.log,{q:eq.cur.q,pick:chosen,tip:eq.cur.tips[chosen]}]};
-    blip(520,.1,"triangle");eqNext();return;
-  }
-  /* chỉ ghi lựa chọn đầu tiên: đó là điều con nghĩ trước khi được gợi ý */
-  if(!eq.tried)eq={...eq,log:[...eq.log,{q:eq.cur.q,pick:chosen,ok:chosen===eq.cur.opts[0],cat:eq.cur.cat||"",tip:eq.cur.why}]};
-  if(chosen!==eq.cur.opts[0]){
-    eq={...eq,tried:true};btn.classList.add("no");btn.disabled=true;blip(180,.2,"sawtooth");say("Con nghĩ lại nhé");return;
-  }
-  const star=eq.lv!=="parent"&&!eq.tried&&earn("eq",EQ_CAP);
-  eq={...eq,done:true,score:eq.score+(eq.tried?0:1)};
-  btn.classList.add("ok");blip(660,.15,"triangle");
-  $("eqMsg").innerHTML=`<p><b>${star?"+1 ⭐ · ":""}Vì sao?</b> ${eq.cur.why}</p><button class="big" id="eqGo">Câu tiếp ▶</button>`;
-  $("eqGo").onclick=eqNext;
-  say(eq.cur.why);
+  const c=eq.cur,chosen=c.choices[+btn.dataset.i];
+  const pt=chosen===c.opts[0]?2:c.mild&&chosen===c.opts[c.mild]?1:0;
+  const item=eq.lv==="talk"?{q:c.q,pick:chosen,tip:c.tips[chosen]}:{q:c.face?c.face+" "+c.q:c.q,pick:chosen,pt,cat:c.cat||"",tip:c.why};
+  eq={...eq,log:[...eq.log,item]};
+  blip(520,.1,"triangle");eqNext();
 }
 (()=>{
   $("eqBody").onclick=e=>{const b=e.target.closest(".eqOpt");if(b)eqPick(b)};
@@ -5145,7 +5161,7 @@ function eqPick(btn){
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230074147";
+const BUILD="20261230074719";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
