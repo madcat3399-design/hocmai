@@ -496,6 +496,42 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 #tech-run .techMsg{min-height:30px;margin:4px 0;font-size:17px}
 #tech-run #botProg{min-height:34px;margin-bottom:6px}#tech-run .cmd{width:32px;height:32px;font-size:20px}
 #tech-run #botPad button{font-size:28px;padding:5px 0}#tech-run .big{font-size:22px;padding:8px 24px}
+
+/* ===== Tập viết, đi chợ, lật hình, cài đặt ba mẹ ===== */
+#write.screen,#market.screen,#memory.screen{max-width:720px;align-items:center}
+#write .top,#market .top,#memory .top{width:100%}
+#write .chips,#market .chips,#memory .chips{justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+#wrList.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;position:relative;padding:2px 0 6px}
+#wrList .chip{flex:0 0 40px;font-size:20px;padding:4px 0}
+#wrList .chip.ok{box-shadow:inset 0 0 0 3px var(--good)}
+#write .sub{margin:4px 0;text-align:center}
+#wrCv{width:min(100%,calc((100dvh - 370px)*5/7),460px);min-width:220px;aspect-ratio:5/7;background:#fff;border-radius:20px;box-shadow:inset 0 0 0 3px var(--line);touch-action:none}
+#mkStall{display:flex;justify-content:center;gap:12px;margin:6px 0}
+.good{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:8px 14px;border-radius:20px;background:var(--card);box-shadow:0 5px 0 var(--line)}
+.good span{font-size:58px;line-height:1.1}.good b{font-size:22px;color:var(--accent)}.good small{font-size:14px;color:var(--muted);font-weight:700}
+#mkWork{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+#mkWork p{margin:8px 0 4px;font-weight:700;font-size:18px}
+.notes,.counter{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.counter{width:100%;min-height:70px;padding:6px;border-radius:16px;background:#f1d9a6}
+.coin{width:74px;height:52px;padding:0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3c285a;box-shadow:inset 0 0 0 3px rgba(60,40,90,.25),0 3px 0 var(--line)}
+.coin b{font-size:24px;line-height:1}.coin small{font-size:11px;font-weight:800}
+.coin.n1{background:#e5e1ec}.coin.n2{background:#cdeefa}.coin.n5{background:#d9f2c4}.coin.n10{background:#ffe3a6}.coin.n20{background:#ffcdd8}
+#mkWork .big{margin-top:10px;font-size:22px;padding:8px 24px}
+#memGrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;width:min(100%,460px)}
+.mc{aspect-ratio:1;min-width:0;padding:2px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--accent);box-shadow:0 4px 0 #d96a22;color:#3c285a}
+.mc span{font-size:44px;line-height:1}.mc b{font-size:17px;overflow-wrap:anywhere;line-height:1.1}.mc small{font-size:12px;color:var(--muted);font-weight:700}
+.mc.up{background:var(--card);box-shadow:0 4px 0 var(--line)}
+.mc.found{box-shadow:inset 0 0 0 3px var(--good)}
+#playBox p,#backupBox p{margin:6px 0}
+#playBox .chips{flex-wrap:wrap;gap:6px}
+#gateIn{width:80px;font-size:20px;padding:6px;border-radius:10px;border:2px solid var(--line);text-align:center}
+#bkText{width:100%;font-size:13px;border-radius:10px;border:2px solid var(--line);padding:6px}
+label.link{display:inline-block;cursor:pointer}
+
+/* ===== Giải trí chia nhóm ===== */
+#fun .zone{margin:14px 0 8px;font-size:18px;text-align:left}
+#fun .funGrid{margin-top:0}
+#fun .funGrid .sbig{min-height:88px}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -519,6 +555,8 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     <div class="tiles">
         <button class="tile t-math" id="mathBtn"><span class="e">🔢</span><b>Toán tiền tiểu học</b><small>Dễ, Khó 1, Khó 2</small></button>
         <button class="tile t-green" id="engBtn"><span class="e">🔤</span><b>Tiếng Anh</b><small>Ôn bài Fingerprints 1</small></button>
+        <button class="tile t-blue" id="writeBtn"><span class="e">✏️</span><b>Tập viết</b><small>Tô số và chữ cái</small></button>
+        <button class="tile t-amber" id="marketBtn"><span class="e">🏪</span><b>Bé đi chợ</b><small>Tập tính tiền</small></button>
     </div>
     <h3 class="zone">🎒 Học sinh lớp 1–12</h3>
     <div class="tiles">
@@ -529,7 +567,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     </div>
     <h3 class="zone">🎈 Vui chơi</h3>
     <div class="tiles">
-        <button class="tile t-red" id="funBtn"><span class="e">🎮</span><b>Giải trí</b><small>Khủng long, Cô bé quàng khăn đỏ</small></button>
+        <button class="tile t-red" id="funBtn"><span class="e">🎮</span><b>Giải trí</b><small>Game tư duy, khoa học, sáng tạo</small></button>
         <button class="tile t-amber" id="albBtn"><span class="e">📒</span><b>Bộ sưu tập</b><small>Sticker con đã nhận</small></button>
     </div>
     <div class="homeFoot"><button class="link" id="parentBtn">Dành cho ba mẹ</button><button class="link" id="satBtn">🧠 SAT Math 20 câu (ba mẹ giải trí)</button></div>
@@ -551,12 +589,23 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
 
 <section id="fun" class="screen">
   <div class="top"><button class="icon" id="funBack" aria-label="Quay lại">←</button><h2 style="margin:0">Giải trí</h2></div>
+  <h3 class="zone">🧩 Tư duy và trí nhớ</h3>
   <div class="funGrid">
-    <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
-    <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
-    <button class="sbig" id="labBtn"><span class="e">⚗️</span><span><b>Phòng thí nghiệm</b><small>Ghép nguyên tử thành chất</small></span></button>
-    <button class="sbig" id="zooBtn"><span class="e">🦁</span><span><b>Xây sở thú</b><small>Dùng sao mua chuồng, thú, cây</small></span></button>
-    <button class="sbig" id="techBtn"><span class="e">🤖</span><span><b>Xưởng khoa học</b><small>Mạch điện và robot</small></span></button>
+      <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
+      <button class="sbig" id="memBtn"><span class="e">🃏</span><span><b>Lật hình tìm cặp</b><small>Nhớ hình và từ tiếng Anh</small></span></button>
+  </div>
+  <h3 class="zone">🔬 Khoa học và công nghệ</h3>
+  <div class="funGrid">
+      <button class="sbig" id="labBtn"><span class="e">⚗️</span><span><b>Phòng thí nghiệm</b><small>Ghép nguyên tử thành chất</small></span></button>
+      <button class="sbig" id="techBtn"><span class="e">🤖</span><span><b>Xưởng khoa học</b><small>Mạch điện và robot</small></span></button>
+  </div>
+  <h3 class="zone">🏗️ Sáng tạo</h3>
+  <div class="funGrid">
+      <button class="sbig" id="zooBtn"><span class="e">🦁</span><span><b>Xây sở thú</b><small>Dùng sao mua chuồng, thú, cây</small></span></button>
+  </div>
+  <h3 class="zone">🏃 Phản xạ và gõ phím</h3>
+  <div class="funGrid">
+      <button class="sbig" id="dinoBtn"><span class="e">🦖</span><span><b>Khủng long nhảy</b><small>Mỗi sao là 1 mạng chơi</small></span></button>
   </div>
 </section>
 <section id="dino" class="screen">
@@ -595,6 +644,21 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div id="tech-run" hidden><div class="chips lv" id="botLv"></div><p class="sub">Đưa robot đến 🔋, nhớ nhặt hết ⚙️.</p><div id="botGrid" class="fit"></div><div id="botMsg" class="techMsg"></div><div id="botProg"></div>
     <div id="botPad"><button data-d="l" aria-label="Sang trái">⬅️</button><button data-d="u" aria-label="Đi lên">⬆️</button><button data-d="d" aria-label="Đi xuống">⬇️</button><button data-d="r" aria-label="Sang phải">➡️</button></div>
     <div class="labBtns"><button class="big" id="botGo">▶ Chạy</button><button class="link" id="botClear">Xoá hết</button></div></div>
+</section>
+<section id="write" class="screen">
+  <div class="top"><button class="icon" id="wrBack" aria-label="Quay lại">←</button><h2 style="margin:0">Tập viết</h2><button class="icon" id="wrSay" aria-label="Nghe">🔊</button></div>
+  <div class="chips" id="wrTabs"></div><div class="chips" id="wrList"></div>
+  <p class="sub">Đặt ngón tay vào chấm xanh rồi tô theo mũi tên.</p>
+  <canvas id="wrCv" width="500" height="700"></canvas>
+  <button class="link" id="wrAgain">↺ Viết lại</button><div class="techMsg" id="wrMsg"></div>
+</section>
+<section id="market" class="screen">
+  <div class="top"><button class="icon" id="mkBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bé đi chợ</h2><button class="icon" id="mkSay" aria-label="Nghe lại">🔊</button></div>
+  <div class="chips" id="mkTabs"></div><div id="mkStall"></div><div id="mkWork"></div><div class="techMsg" id="mkMsg"></div>
+</section>
+<section id="memory" class="screen">
+  <div class="top"><button class="icon" id="memBack" aria-label="Quay lại">←</button><h2 style="margin:0">Lật hình tìm cặp</h2></div>
+  <div class="chips" id="memTabs"></div><div id="memGrid"></div><div class="techMsg" id="memMsg"></div>
 </section>
 <section id="ptable" class="screen">
   <div class="top"><button class="icon" id="ptBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bảng tuần hoàn</h2></div>
@@ -700,6 +764,11 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     <b>Không nghe tiếng?</b> Vào Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói, chọn Google, tải giọng Tiếng Việt và Tiếng Anh (Mỹ).<br><br>
     Dữ liệu chỉ lưu trên trình duyệt của máy này.
   </details>
+  <div class="card" id="playBox"></div>
+  <div class="card" id="backupBox"><div class="mh">🔁 Sao lưu và chuyển máy</div>
+    <p>Lưu sao, sticker, sở thú, sơ đồ và tiến độ để chuyển sang máy khác.</p>
+    <button class="link" id="bkSave">📤 Lưu ra file</button><button class="link" id="bkCopy">📋 Chép mã</button><label class="link">📂 Mở file<input type="file" id="bkFile" accept=".json,application/json" hidden></label>
+    <textarea id="bkText" rows="3" placeholder="Dán mã sao lưu vào đây"></textarea><button class="link" id="bkRestore">📥 Khôi phục từ mã</button><p id="bkMsg"></p></div>
   <button class="danger" id="resetBtn">Xoá tiến độ</button>
 </section>
 
@@ -2789,7 +2858,7 @@ $("fcPrev").onclick=()=>moveCard(-1);$("fcNext").onclick=()=>moveCard(1);$("fcSa
 $("speakBtn").onclick=()=>cur&&say(cur.speak,cur.lang);$("hintBtn").onclick=useHint;
 $("parentBtn").onclick=renderParent;$("pBack").onclick=goHome;
 $("resetBtn").onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Bấm lần nữa để xoá hẳn (cả sticker)";return}
-  const mode=st.mode,maps=st.maps;st=fresh();st.mode=mode;st.maps=maps;save();renderParent()};
+  const mode=st.mode,maps=st.maps,play=st.play;st=fresh();st.mode=mode;st.maps=maps;st.play=play;save();renderParent()};
 /* ---- SAT Math (ba mẹ) — câu hỏi tự soạn theo dạng Digital SAT ---- */
 const SAT=[
  {q:"If 3x − 7 = 11, what is the value of 6x − 7?",o:["29","18","36","22"],e:"3x = 18 nên 6x = 36, vậy 6x − 7 = 29. Mẹo: không cần tìm x."},
@@ -4036,11 +4105,331 @@ function techTab(id){
   $("botClear").onclick=()=>{botStop();botEdit([])};
 })();
 
+/* ---- js/22-write.js ---- */
+/* Tập viết: tô theo nét, đúng thứ tự và hướng nét. Chữ in hoa và chữ số.
+   Toạ độ trong khung 100 x 140. Lưu ở st.write (các chữ đã viết). */
+/* wl(x,y, x,y, ...) đường gấp khúc; wa(tâm x, tâm y, bán kính x, bán kính y, góc đầu, góc cuối): 0° bên phải, tăng theo chiều kim đồng hồ */
+const wl=(...n)=>Array.from({length:n.length/2},(_,i)=>[n[2*i],n[2*i+1]]);
+const wa=(cx,cy,rx,ry,a0,a1)=>{const k=Math.max(2,Math.ceil(Math.abs(a1-a0)/10));
+  return Array.from({length:k+1},(_,i)=>{const a=(a0+(a1-a0)*i/k)*Math.PI/180;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]})};
+const WRITE_NUM={
+  "0":[wa(50,70,28,50,270,-90)],
+  "1":[[...wl(34,40,54,20),...wl(54,120)]],
+  "2":[[...wa(50,46,27,26,180,385),...wl(23,120,78,120)]],
+  "3":[[...wa(48,45,24,25,200,450),...wa(48,95,27,25,270,520)]],
+  "4":[wl(62,20,20,90,82,90),wl(64,52,64,120)],
+  "5":[[...wl(34,20,31,66),...wa(49,90,29,30,235,510)],wl(34,20,74,20)],
+  "6":[[...wl(68,22,44,40,28,66,23,92),...wa(50,93,27,27,180,-180)]],
+  "7":[wl(22,20,78,20,42,120)],
+  "8":[[...wa(50,45,23,25,270,90),...wa(50,95,27,25,270,630),...wa(50,45,23,25,90,-90)]],
+  "9":[[...wa(50,48,26,27,0,-360),...wl(76,48,72,120)]]};
+const WRITE_ABC={
+  A:[wl(50,20,20,120),wl(50,20,80,120),wl(32,82,68,82)],
+  B:[wl(28,20,28,120),[...wl(28,20,50,20),...wa(50,44,22,24,270,450),...wl(28,68)],[...wl(28,68,52,68),...wa(52,94,25,26,270,450),...wl(28,120)]],
+  C:[wa(54,70,32,50,315,45)],
+  D:[wl(26,20,26,120),[...wl(26,20,40,20),...wa(40,70,38,50,270,450),...wl(26,120)]],
+  E:[wl(28,20,28,120),wl(28,20,74,20),wl(28,70,66,70),wl(28,120,74,120)],
+  F:[wl(28,20,28,120),wl(28,20,74,20),wl(28,70,66,70)],
+  G:[[...wa(54,70,32,50,315,0),...wl(58,70)]],
+  H:[wl(26,20,26,120),wl(74,20,74,120),wl(26,70,74,70)],
+  I:[wl(50,20,50,120),wl(34,20,66,20),wl(34,120,66,120)],
+  J:[[...wl(64,20,64,96),...wa(44,96,20,24,0,180)]],
+  K:[wl(28,20,28,120),wl(74,20,28,76),wl(44,58,76,120)],
+  L:[wl(30,20,30,120,76,120)],
+  M:[wl(20,120,20,20),wl(20,20,50,78),wl(50,78,80,20),wl(80,20,80,120)],
+  N:[wl(26,120,26,20),wl(26,20,74,120),wl(74,120,74,20)],
+  O:[wa(50,70,31,50,270,-90)],
+  P:[wl(28,20,28,120),[...wl(28,20,50,20),...wa(50,46,25,26,270,450),...wl(28,72)]],
+  Q:[wa(50,70,31,50,270,-90),wl(58,94,82,124)],
+  R:[wl(28,20,28,120),[...wl(28,20,50,20),...wa(50,46,25,26,270,450),...wl(28,72)],wl(46,72,76,120)],
+  S:[[...wa(50,45,25,25,330,90),...wa(50,95,27,25,270,510)]],
+  T:[wl(22,20,78,20),wl(50,20,50,120)],
+  U:[[...wl(24,20,24,92),...wa(50,92,26,28,180,0),...wl(76,20)]],
+  V:[wl(20,20,50,120,80,20)],
+  W:[wl(12,20,30,120,50,46,70,120,88,20)],
+  X:[wl(24,20,76,120),wl(76,20,24,120)],
+  Y:[wl(22,20,50,68),wl(78,20,50,68),wl(50,68,50,120)],
+  Z:[wl(24,20,76,20,24,120,76,120)]};
+/* chữ có dấu: thu nhỏ thân chữ rồi thêm nét dấu */
+const wLow=g=>g.map(s=>s.map(([x,y])=>[x,38+(y-20)*.85]));
+const W_HAT=wl(34,30,50,12,66,30),W_BREVE=wa(50,10,17,18,160,20),wHook=(x,y)=>[...wa(x+7,y-10,8,8,200,360),...wl(x+13,y-2,x,y+8)];
+Object.assign(WRITE_ABC,{
+  "Ă":[...wLow(WRITE_ABC.A),W_BREVE],"Â":[...wLow(WRITE_ABC.A),W_HAT],
+  "Đ":[...WRITE_ABC.D,wl(10,70,48,70)],"Ê":[...wLow(WRITE_ABC.E),W_HAT],
+  "Ô":[...wLow(WRITE_ABC.O),W_HAT],"Ơ":[...wLow(WRITE_ABC.O),wHook(76,40)],"Ư":[...wLow(WRITE_ABC.U),wHook(80,32)]});
+const WRITE_SETS={
+  num:["🔢 Số",[..."0123456789"],WRITE_NUM],
+  vi:["🇻🇳 Chữ Việt",[..."AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY"],WRITE_ABC],
+  en:["🔤 Chữ Anh",[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"],WRITE_ABC]};
+const WRITE_DIGIT=["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
+const W_NEAR=13,W_LOOK=4;
+let wr={set:"num",ch:"0",strokes:[],s:0,k:0,down:false};
+
+/* chia nét thành các điểm cách đều */
+function wSample(pts){
+  const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){const[ax,ay]=pts[i-1],[bx,by]=pts[i],n=Math.ceil(Math.hypot(bx-ax,by-ay)/4);
+    for(let j=1;j<=n;j++)out.push([ax+(bx-ax)*j/n,ay+(by-ay)*j/n])}
+  return out;
+}
+const writeDone=()=>(st.write&&st.write.done)||[];
+function writeSay(){
+  if(wr.set==="en")say(wr.ch.toLowerCase(),"en");
+  else say(wr.set==="num"?"Số "+WRITE_DIGIT[+wr.ch]:"Chữ "+wr.ch.toLowerCase());
+}
+function writeDraw(){
+  const cv=$("wrCv"),c=cv.getContext("2d");
+  c.setTransform(cv.width/100,0,0,cv.height/140,0,0);c.clearRect(0,0,100,140);c.lineCap="round";c.lineJoin="round";
+  const line=(pts,color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
+  wr.strokes.forEach(p=>line(p,"#e8e2ee",13));
+  wr.strokes.slice(0,wr.s).forEach(p=>line(p,"#6cc04a",10));
+  const cur=wr.strokes[wr.s];
+  if(!cur)return;
+  c.setLineDash([3,6]);line(cur,"#8a7f9e",1.5);c.setLineDash([]);
+  if(wr.k>0)line(cur.slice(0,wr.k+1),"#ff8a3d",10);
+  const dot=([x,y],color,text)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,6,0,7);c.fill();c.fillStyle="#fff";c.font="bold 8px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(text,x,y+.5)};
+  /* mũi tên chỉ hướng đi tiếp */
+  const i=Math.min(wr.k+4,cur.length-1),[x,y]=cur[i],[px,py]=cur[Math.max(0,i-1)],a=Math.atan2(y-py,x-px);
+  c.fillStyle="#3c285a";c.beginPath();c.moveTo(x+4*Math.cos(a),y+4*Math.sin(a));c.lineTo(x+4*Math.cos(a+2.5),y+4*Math.sin(a+2.5));c.lineTo(x+4*Math.cos(a-2.5),y+4*Math.sin(a-2.5));c.fill();
+  dot(cur[wr.k],"#2f9e44",String(wr.s+1));
+}
+function writeLoad(ch){
+  const[,list,glyphs]=WRITE_SETS[wr.set],use=list.includes(ch)?ch:list[0];
+  wr={set:wr.set,ch:use,strokes:glyphs[use].map(wSample),s:0,k:0,down:false};
+  $("wrMsg").innerHTML="";
+  $("wrTabs").innerHTML=Object.entries(WRITE_SETS).map(([id,[name]])=>`<button class="chip${id===wr.set?" sel":""}" data-t="${id}">${name}</button>`).join("");
+  $("wrList").innerHTML=list.map(x=>`<button class="chip${x===use?" sel":""}${writeDone().includes(wr.set+":"+x)?" ok":""}" data-c="${x}">${x}</button>`).join("");
+  const sel=$("wrList").querySelector(".sel");if(sel)$("wrList").scrollLeft=sel.offsetLeft-$("wrList").clientWidth/2;
+  writeDraw();
+}
+function writeFinish(){
+  const key=wr.set+":"+wr.ch,isNew=!writeDone().includes(key);
+  if(isNew){st.write={done:[...writeDone(),key]};save()}
+  const star=earn("write",15);
+  $("wrList").querySelector(".sel").classList.add("ok");
+  $("wrMsg").innerHTML=`<b>🎉 Con viết đẹp lắm!${star?" +1 ⭐":""}</b><button class="big" id="wrNext">Chữ tiếp ▶</button>`;
+  $("wrNext").onclick=()=>{const list=WRITE_SETS[wr.set][1];writeLoad(list[(list.indexOf(wr.ch)+1)%list.length]);writeSay()};
+  blip(520,.15,"triangle");setTimeout(()=>blip(780,.25,"triangle"),160);writeSay();
+}
+function writeMove(e){
+  const cur=wr.strokes[wr.s];
+  if(!wr.down||!cur)return;
+  const r=$("wrCv").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*140;
+  let k=wr.k,moved=true;
+  while(moved){moved=false;
+    for(let j=Math.min(k+W_LOOK,cur.length-1);j>k;j--)if(Math.hypot(cur[j][0]-x,cur[j][1]-y)<W_NEAR){k=j;moved=true;break}}
+  if(k===wr.k)return;
+  wr={...wr,k};
+  if(k>=cur.length-1){wr={...wr,s:wr.s+1,k:0,down:false};blip(600,.08,"triangle");writeDraw();if(wr.s>=wr.strokes.length)writeFinish();return}
+  writeDraw();
+}
+(()=>{
+  const cv=$("wrCv");
+  cv.addEventListener("pointerdown",e=>{
+    const cur=wr.strokes[wr.s];if(!cur)return;
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*140;
+    if(Math.hypot(cur[wr.k][0]-x,cur[wr.k][1]-y)<W_NEAR*1.5){wr={...wr,down:true};cv.setPointerCapture(e.pointerId)}
+  });
+  cv.addEventListener("pointermove",writeMove);
+  ["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>{wr={...wr,down:false}}));
+  $("wrTabs").onclick=e=>{const b=e.target.closest(".chip");if(b){wr={...wr,set:b.dataset.t};writeLoad(WRITE_SETS[b.dataset.t][1][0])}};
+  $("wrList").onclick=e=>{const b=e.target.closest(".chip");if(b){writeLoad(b.dataset.c);writeSay()}};
+  $("wrAgain").onclick=()=>writeLoad(wr.ch);
+  $("wrSay").onclick=writeSay;
+  $("writeBtn").onclick=()=>{show("write");writeLoad(wr.ch)};
+  $("wrBack").onclick=()=>goHome();
+})();
+
+/* ---- js/23-market.js ---- */
+/* Bé đi chợ: tiền tính theo nghìn đồng. Đúng ngay lần đầu +1 sao, tối đa MK_CAP sao mỗi ngày. */
+const MK_GOODS=[["🍎","táo"],["🍌","chuối"],["🥕","cà rốt"],["🍅","cà chua"],["🥚","trứng"],["🥛","sữa"],["🍞","bánh mì"],["🍊","cam"],["🌽","bắp"],["🍉","dưa hấu"],["🐟","cá"],["🥬","rau cải"]];
+const MK_NOTES=[1,2,5,10],MK_CAP=10;
+const MK_LV=[["pay","1 · Trả tiền"],["two","2 · Mua hai món"],["change","3 · Tiền thối"]];
+let mk={lv:"pay",items:[],total:0,given:0,paid:[],choices:[],tried:false,done:false};
+
+const mkMoney=n=>n+".000đ";
+const mkNote=(n,attr)=>`<button class="coin n${n}" ${attr}><b>${n}</b><small>nghìn</small></button>`;
+function mkMake(lv){
+  const goods=shuffle([...MK_GOODS]).slice(0,lv==="two"?2:1);
+  const prices=lv==="pay"?[ri(1,10)]:lv==="two"?[ri(1,10),ri(1,10)]:[ri(1,9)];
+  const total=prices.reduce((a,b)=>a+b,0),given=lv==="change"?pick([10,20].filter(g=>g>total)):0,right=given-total;
+  const near=shuffle([right-2,right-1,right+1,right+2,right+3].filter(v=>v>0&&v!==right)).slice(0,2);
+  return{lv,items:goods.map(([e,name],i)=>({e,name,price:prices[i]})),total,given,paid:[],choices:lv==="change"?shuffle([right,...near]):[],tried:false,done:false};
+}
+function mkSpeak(){
+  const list=mk.items.map(i=>`${i.name} giá ${i.price} nghìn`).join(", ");
+  return mk.lv==="change"?`${list}. Con đưa ${mk.given} nghìn. Cô bán hàng thối lại bao nhiêu?`:`${list}. Con trả tiền đi.`;
+}
+function mkDraw(){
+  const paid=mk.paid.reduce((a,b)=>a+b,0);
+  $("mkTabs").innerHTML=MK_LV.map(([id,name])=>`<button class="chip${id===mk.lv?" sel":""}" data-l="${id}">${name}</button>`).join("");
+  $("mkStall").innerHTML=mk.items.map(i=>`<div class="good"><span>${i.e}</span><b>${mkMoney(i.price)}</b><small>${i.name}</small></div>`).join("");
+  if(mk.lv==="change"){
+    $("mkWork").innerHTML=`<p>Con đưa cô bán hàng:</p><div class="notes">${mkNote(mk.given,"disabled")}</div><p>Cô thối lại bao nhiêu?</p><div class="notes">${mk.choices.map(v=>mkNote(v,`data-ch="${v}"`)).join("")}</div>`;
+  }else{
+    $("mkWork").innerHTML=`<p>Con đã để trên quầy: <b>${mkMoney(paid)}</b></p><div class="counter">${mk.paid.length?mk.paid.map((v,i)=>mkNote(v,`data-back="${i}"`)).join(""):"<small>Chạm tiền trong ví để đặt lên quầy</small>"}</div>
+      <p>Ví của con</p><div class="notes">${MK_NOTES.map(v=>mkNote(v,`data-add="${v}"`)).join("")}</div><button class="big" id="mkPay">Trả tiền</button>`;
+  }
+}
+function mkNew(lv){mk=mkMake(lv);$("mkMsg").innerHTML="";mkDraw();say(mkSpeak())}
+function mkWrong(msg){mk={...mk,tried:true};$("mkMsg").innerHTML=`<b>${msg}</b>`;say(msg);blip(180,.25,"sawtooth")}
+function mkRight(){
+  mk={...mk,done:true};
+  const star=!mk.tried&&earn("market",MK_CAP);
+  $("mkMsg").innerHTML=`<b>🎉 Đúng rồi!${star?" +1 ⭐":""}</b><button class="big" id="mkNext">Món khác ▶</button>`;
+  $("mkNext").onclick=()=>mkNew(mk.lv);
+  blip(520,.15,"triangle");setTimeout(()=>blip(780,.25,"triangle"),160);say("Đúng rồi, cảm ơn con");
+}
+(()=>{
+  $("mkWork").onclick=e=>{
+    const b=e.target.closest("button");if(!b||mk.done)return;
+    if(b.dataset.add){if(mk.paid.length<12){mk={...mk,paid:[...mk.paid,+b.dataset.add]};mkDraw();blip(440,.05,"triangle")}}
+    else if(b.dataset.back){mk={...mk,paid:mk.paid.filter((_,i)=>i!==+b.dataset.back)};mkDraw()}
+    else if(b.dataset.ch){+b.dataset.ch===mk.given-mk.total?mkRight():mkWrong("Chưa đúng. Con đếm lại nhé")}
+    else if(b.id==="mkPay"){const paid=mk.paid.reduce((a,c)=>a+c,0);
+      paid===mk.total?mkRight():mkWrong(paid<mk.total?"Còn thiếu tiền rồi":"Con đưa dư tiền rồi")}
+  };
+  $("mkTabs").onclick=e=>{const b=e.target.closest(".chip");if(b)mkNew(b.dataset.l)};
+  $("mkSay").onclick=()=>say(mkSpeak());
+  $("marketBtn").onclick=()=>{show("market");mkNew(mk.lv)};
+  $("mkBack").onclick=()=>goHome();
+})();
+
+/* ---- js/24-memory.js ---- */
+/* Lật hình tìm cặp, dùng hình và từ của bộ sticker. Xong 1 bàn +1 sao, tối đa MEM_CAP sao mỗi ngày. */
+const MEM_LV=[{name:"Dễ · 3 cặp",pairs:3,cols:3,word:false},{name:"6 cặp",pairs:6,cols:3,word:false},{name:"Hình và chữ",pairs:6,cols:3,word:true}];
+const MEM_CAP=5;
+let mem={lv:0,cards:[],open:[],busy:false};
+
+function memMake(lv){
+  const L=MEM_LV[lv];
+  const cards=shuffle([...STICKERS]).slice(0,L.pairs).flatMap(([e,vi,en],id)=>[{id,e,vi,en,word:false,found:false},{id,e,vi,en,word:L.word,found:false}]);
+  return{lv,cards:shuffle(cards),open:[],busy:false};
+}
+function memDraw(){
+  $("memTabs").innerHTML=MEM_LV.map((L,i)=>`<button class="chip${i===mem.lv?" sel":""}" data-l="${i}">${L.name}</button>`).join("");
+  $("memGrid").style.setProperty("--cols",MEM_LV[mem.lv].cols);
+  $("memGrid").innerHTML=mem.cards.map((c,i)=>{const up=c.found||mem.open.includes(i);
+    return`<button class="mc${up?" up":""}${c.found?" found":""}" data-i="${i}" aria-label="${up?c.en:"Thẻ úp"}">${!up?"<span>❓</span>":c.word?`<b>${c.en}</b><small>${c.vi}</small>`:`<span>${c.e}</span>`}</button>`}).join("");
+}
+function memNew(lv){mem=memMake(lv);$("memMsg").innerHTML="";memDraw()}
+function memFlip(i){
+  const c=mem.cards[i];
+  if(mem.busy||c.found||mem.open.includes(i))return;
+  mem={...mem,open:[...mem.open,i]};say(c.en,"en");blip(440,.05,"triangle");
+  if(mem.open.length<2){memDraw();return}
+  const[a,b]=mem.open;
+  if(mem.cards[a].id!==mem.cards[b].id){
+    const board=mem.cards;mem={...mem,busy:true};memDraw();
+    setTimeout(()=>{if(mem.cards===board){mem={...mem,open:[],busy:false};memDraw()}},1100);
+    return;
+  }
+  mem={...mem,open:[],cards:mem.cards.map((x,j)=>j===a||j===b?{...x,found:true}:x)};memDraw();
+  if(mem.cards.every(x=>x.found)){
+    const star=earn("memory",MEM_CAP);
+    $("memMsg").innerHTML=`<b>🎉 Con tìm hết rồi!${star?" +1 ⭐":""}</b><button class="big" id="memNext">Chơi lại ▶</button>`;
+    $("memNext").onclick=()=>memNew(mem.lv);
+    setTimeout(()=>blip(780,.3,"triangle"),200);
+  }
+}
+(()=>{
+  $("memGrid").onclick=e=>{const b=e.target.closest(".mc");if(b)memFlip(+b.dataset.i)};
+  $("memTabs").onclick=e=>{const b=e.target.closest(".chip");if(b)memNew(+b.dataset.l)};
+  $("memBtn").onclick=()=>{show("memory");memNew(mem.lv)};
+  $("memBack").onclick=()=>show("fun");
+})();
+
+/* ---- js/25-parent.js ---- */
+/* Thưởng sao có giới hạn theo ngày, khoá giờ Giải trí, và sao lưu / khôi phục tiến độ. */
+
+/* +1 sao nếu hôm nay mã này chưa đủ cap lần */
+function earn(key,cap){
+  checkDay();
+  const n=st.earn&&st.earn.day===st.day?st.earn.n:{};
+  if((n[key]||0)>=cap)return false;
+  st.earn={day:st.day,n:{...n,[key]:(n[key]||0)+1}};
+  st.wallet=(st.wallet||0)+1;st.today=(st.today||0)+1;save();
+  return true;
+}
+
+/* ---- khoá giờ Giải trí ---- */
+const PLAY_SCREENS=["fun","dino","rrh","lab","ptable","zoo","tech","memory"];
+const PLAY_LIMITS=[0,10,15,20,30,45,60];
+const playNow=()=>{const p=st.play||{},day=new Date().toDateString();return{limit:p.limit||0,day,sec:p.day===day?p.sec||0:0}};
+const playLocked=()=>{const p=playNow();return p.limit>0&&p.sec>=p.limit*60};
+function playNotice(){toast("Hết giờ giải trí hôm nay rồi");say("Hôm nay con chơi đủ rồi. Mai mình chơi tiếp nhé")}
+function playTick(){
+  if(document.hidden||restOpen||(Date.now()-lastAct)/1000>90)return;
+  if(!PLAY_SCREENS.some(id=>$(id)&&$(id).classList.contains("on")))return;
+  const p=playNow();st.play={...p,sec:p.sec+1};
+  if(st.play.sec%5===0)save();
+  if(playLocked()){save();DINO.on=false;botStop();goHome();playNotice()}
+}
+
+/* ---- sao lưu ---- */
+const BACKUP_TAG="behocvui";
+function backupText(){
+  const{seen,...keep}=st;   /* danh sách câu đã hỏi rất dài, không cần sao lưu */
+  return JSON.stringify({app:BACKUP_TAG,data:keep});
+}
+/* trả về dữ liệu hợp lệ, hoặc null */
+function backupParse(text){
+  let o;try{o=JSON.parse(text.trim())}catch(e){return null}
+  const d=o&&o.app===BACKUP_TAG&&o.data;
+  if(!d||typeof d.m!=="object"||!d.m)return null;
+  const unsafe=v=>typeof v==="string"?/<[a-z!\/]/i.test(v):v&&typeof v==="object"?Object.entries(v).some(([k,x])=>unsafe(k)||unsafe(x)):false;
+  if(unsafe(d)||!["wallet","today"].every(k=>d[k]===undefined||Number.isFinite(d[k])))return null;
+  return d;
+}
+function backupMsg(t){$("bkMsg").textContent=t}
+function backupRestore(text){
+  const d=backupParse(text);
+  if(!d){backupMsg("Mã hoặc file không đúng, chưa thay đổi gì.");return}
+  $("bkMsg").innerHTML=`Bản sao lưu có <b>${d.wallet||0} ⭐</b>. Khôi phục sẽ thay tiến độ trên máy này. <button class="link" id="bkOk">Đồng ý khôi phục</button>`;
+  $("bkOk").onclick=()=>{st={...fresh(),...d,play:st.play};save();location.reload()};
+}
+function backupSave(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));
+  a.download=`behocvui-${ymd()}.json`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  backupMsg("Đã tải file sao lưu. Gửi file này sang máy kia (qua Zalo chẳng hạn) rồi chọn Mở file.");
+}
+function backupCopy(){
+  const box=$("bkText");box.value=backupText();box.select();
+  const done=()=>backupMsg("Đã chép mã. Dán vào ô này trên máy kia rồi bấm Khôi phục.");
+  const fail=()=>backupMsg("Máy không tự chép được. Con trỏ đang chọn sẵn mã, hãy giữ và bấm Sao chép.");
+  navigator.clipboard?navigator.clipboard.writeText(box.value).then(done,fail):fail();
+}
+
+/* ---- phần cài đặt trong màn ba mẹ ---- */
+let parentOpen=false,gateQ=[7,8];
+function parentTools(){
+  const p=playNow();
+  $("playBox").innerHTML=`<div class="mh">⏱️ Giới hạn giờ Giải trí mỗi ngày</div><p>Hôm nay đã chơi <b>${Math.floor(p.sec/60)} phút</b>${p.limit?` / ${p.limit} phút`:" (chưa đặt giới hạn)"}.</p>`+(parentOpen
+    ?`<div class="chips">${PLAY_LIMITS.map(m=>`<button class="chip${p.limit===m?" sel":""}" data-m="${m}">${m?m+" phút":"Không giới hạn"}</button>`).join("")}</div><button class="link" id="playReset">Cho chơi lại từ đầu hôm nay</button>`
+    :`<p>Để chỉnh, ba mẹ trả lời: <b>${gateQ[0]} × ${gateQ[1]} = ?</b></p><input id="gateIn" inputmode="numeric" autocomplete="off" aria-label="Đáp án"> <button class="link" id="gateOk">Mở</button>`);
+  const ok=$("gateOk");
+  if(ok)ok.onclick=()=>{if(+$("gateIn").value===gateQ[0]*gateQ[1]){parentOpen=true;parentTools()}else toast("Chưa đúng")};
+  const reset=$("playReset");
+  if(reset)reset.onclick=()=>{st.play={...playNow(),sec:0};save();parentTools()};
+}
+(()=>{
+  const openFun=$("funBtn").onclick,openParent=$("parentBtn").onclick;
+  $("funBtn").onclick=e=>playLocked()?playNotice():openFun.call($("funBtn"),e);
+  $("parentBtn").onclick=e=>{parentOpen=false;gateQ=[ri(6,9),ri(6,9)];openParent.call($("parentBtn"),e);parentTools();$("bkMsg").textContent="";$("bkText").value=""};
+  $("playBox").onclick=e=>{const b=e.target.closest(".chip");if(b){st.play={...playNow(),limit:+b.dataset.m};save();parentTools()}};
+  $("bkSave").onclick=backupSave;$("bkCopy").onclick=backupCopy;
+  $("bkRestore").onclick=()=>backupRestore($("bkText").value);
+  $("bkFile").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(backupRestore,()=>backupMsg("Không đọc được file."));e.target.value=""};
+  setInterval(playTick,1000);
+})();
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230064851";
+const BUILD="20261230070512";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
