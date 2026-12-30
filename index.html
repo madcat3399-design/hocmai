@@ -536,6 +536,122 @@ label.link{display:inline-block;cursor:pointer}
 .ptRef{box-shadow:inset 0 0 0 2px #3c285a;border-style:dashed}
 #ptGrid .ptRow{grid-column:1/4;align-self:center;text-align:right;padding-right:4px;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
 #engLv{justify-content:center;flex-wrap:wrap;margin:6px 0}
+
+/* ===== Tin học HSG ===== */
+#hsg{--mute:var(--muted);--red:#d23a2c;--redsoft:#fdebe7;--line:#f1c2b9;--card:#fffaf8;--ok:#1d7f47;--oksoft:#e3f5ea;--bad:#a8261b;--bg:#fff}
+#hsg.screen{max-width:1240px}
+#hsg [hidden]{display:none}
+#hsg *{min-width:0}
+#hsg h1,#hsg h2,#hsg h3{margin:0;line-height:1.15}
+#hsg pre,#hsg code{font-family:ui-monospace,Consolas,monospace}
+#hsg .ctl .btn{margin:0}
+
+#hsg .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#hsg .ctl label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+#hsg .ctl select,#hsg .ctl input{height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+#hsg .ctl input{width:12em}
+#hsg .btn{height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--red);background:var(--bg);color:var(--red);font-weight:700;cursor:pointer;white-space:nowrap}
+#hsg .btn:hover{background:var(--redsoft)}
+#hsg .btn.pri{background:var(--red);color:#fff}
+#hsg .btn.pri:hover{filter:brightness(1.08)}
+#hsg .btn:disabled{opacity:.4;cursor:default}
+#hsg .wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){#hsg .wrap{grid-template-columns:minmax(0,1fr)}}
+#hsg .qcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+#hsg .qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#hsg .qno{font-size:15px;color:var(--mute)}
+#hsg .qno b{color:var(--ink);font-size:22px}
+#hsg .tag{font-size:13px;font-weight:600;color:var(--red);background:var(--redsoft);border-radius:99px;padding:4px 12px}
+#hsg .qtext{font-size:clamp(18px,2.2vw,21px);font-weight:500;line-height:1.5}
+#hsg .qtext pre{font-size:15px;background:var(--redsoft);border-radius:8px;padding:10px 14px;margin:12px 0;overflow-x:auto;line-height:1.6}
+#hsg .qtext code{font-size:.9em;background:var(--redsoft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+#hsg .opts{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+#hsg .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:17px;transition:border-color .15s,background .15s}
+#hsg .opt:hover:not(:disabled){border-color:var(--red)}
+#hsg .opt:disabled{cursor:default}
+#hsg .bub{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-weight:700;color:var(--red);font-size:15px}
+#hsg .opt.chon{border-color:var(--red);background:var(--redsoft)}
+#hsg .opt.chon .bub{background:var(--red);color:#fff}
+#hsg .opt.dung{border-color:var(--ok);background:var(--oksoft)}
+#hsg .opt.dung .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+#hsg .opt.sai{border-color:var(--bad)}
+#hsg .opt.sai .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+#hsg .opt code{font-size:.92em;overflow-wrap:anywhere}
+#hsg .giai{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--oksoft);border-left:4px solid var(--ok);font-size:16px}
+#hsg .giai.sai{background:var(--redsoft);border-left-color:var(--bad)}
+#hsg .giai b{display:block;margin-bottom:4px}
+#hsg .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+#hsg .sheet{background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:18px;position:sticky;top:16px}
+@media(max-width:820px){#hsg .sheet{position:static}}
+#hsg .sheet h2{font-size:18px;color:var(--red);font-weight:800}
+#hsg .sheet .who{font-size:14px;color:var(--mute);margin:2px 0 12px;overflow-wrap:anywhere}
+#hsg .prog{height:8px;background:var(--redsoft);border-radius:99px;overflow:hidden;margin-bottom:12px}
+#hsg .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+#hsg .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 14px}
+#hsg .row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;border:0;background:none;cursor:pointer;min-height:36px}
+#hsg .row:hover{background:var(--redsoft)}
+#hsg .row.cur{background:var(--redsoft);box-shadow:inset 0 0 0 1.5px var(--red)}
+#hsg .row .n{width:2em;text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+#hsg .row .c{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--red);font-size:10px;display:grid;place-items:center;color:var(--red);font-weight:700}
+#hsg .row .c.f{background:var(--red);color:#fff}
+#hsg .row .c.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+#hsg .row .c.x{background:var(--bad);border-color:var(--bad);color:#fff}
+#hsg .row .c.k{border-color:var(--ok);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+#hsg .sheet .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+#hsg .kq{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+#hsg .kq-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:stretch}
+@media(max-width:820px){#hsg .kq-top{grid-template-columns:minmax(0,1fr)}}
+#hsg .diem{background:var(--red);color:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#hsg .diem .so{font-size:clamp(64px,10vw,104px);font-weight:800;line-height:1;letter-spacing:-.04em}
+#hsg .diem .so small{font-size:.4em;font-weight:600;opacity:.85}
+#hsg .diem p{margin:0;font-size:17px}
+#hsg .nhom{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px}
+#hsg .nhom h3{font-size:18px;margin-bottom:12px}
+#hsg .bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+#hsg .bar .t{height:14px;background:var(--redsoft);border-radius:99px;overflow:hidden}
+#hsg .bar .t i{display:block;height:100%;background:var(--ok)}
+#hsg .bar .t i.lo{background:var(--bad)}
+#hsg .bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+#hsg .nhom .goi{margin:14px 0 0;font-size:15px;color:var(--mute)}
+#hsg .kq-btn{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+#hsg .lai{display:grid;gap:14px}
+#hsg .lai article{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+#hsg .lai article.ok{border-left:5px solid var(--ok)}
+#hsg .lai article.x{border-left:5px solid var(--bad)}
+#hsg .lai .h{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+#hsg .lai .q{font-weight:500}
+#hsg .lai .q pre{font-size:14px;background:var(--redsoft);border-radius:8px;padding:8px 12px;overflow-x:auto;margin:8px 0}
+#hsg .lai .q code,#hsg .lai .a code{background:var(--redsoft);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+#hsg .lai .a{margin:8px 0;font-size:15px}
+#hsg .lai .a .y{color:var(--bad);font-weight:600}
+#hsg .lai .a .d{color:var(--ok);font-weight:600}
+#hsg .lai .e{font-size:15px;color:var(--mute)}
+#hsg .copied{font-size:14px;color:var(--ok);align-self:center}
+
+#hsg .wrap,#hsg .kq{padding:14px 0 30px;max-width:100%;width:100%}
+/* gỡ kiểu trùng tên của app */
+#hsg .lai .q{display:block;min-width:0;border:0;border-radius:0;padding:0;color:inherit;font-size:inherit}
+#hsg .bar{flex:none;height:auto;background:none;overflow:visible;border-radius:0}
+#hsg .opt{margin:0;font-family:inherit;font-weight:500;box-shadow:none}
+#hsg .row{justify-content:flex-start;font-size:inherit;border-bottom:0}
+
+/* ===== Trắc nghiệm EQ ===== */
+#eq.screen{max-width:640px}
+#eqTabs{justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+.eqNo{margin:4px 0;text-align:center;color:var(--muted);font-weight:700}
+.eqFace{font-size:96px;line-height:1.2;text-align:center}
+.eqQ{margin:8px 0 12px;text-align:center;font-size:22px;font-weight:800;line-height:1.35}
+.eqOpts{display:grid;gap:10px}
+.eqOpt{width:100%;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 4px 0 var(--line);border:3px solid transparent;font-size:19px;font-weight:700;text-align:left;color:var(--ink)}
+.eqOpt.ok{border-color:var(--good)}
+.eqOpt.no{border-color:var(--bad);opacity:.5}
+#eqMsg p{margin:0;font-size:17px;line-height:1.45}
+.eqRep{text-align:left}.eqRep p{margin:6px 0}
+.eqRep .row{font-size:15px}
+.eqRow{padding:8px 0;border-bottom:1px solid var(--line)}
+.eqRow p{margin:0 0 2px;font-weight:700}.eqRow b{display:block;color:var(--accent)}.eqRow small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.eqRep summary{font-weight:800;padding:6px 0;cursor:pointer}
+#eq .card{width:100%}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -561,6 +677,7 @@ label.link{display:inline-block;cursor:pointer}
         <button class="tile t-green" id="engBtn"><span class="e">🔤</span><b>Tiếng Anh</b><small>Fingerprints 1, 2, 3</small></button>
         <button class="tile t-blue" id="writeBtn"><span class="e">✏️</span><b>Tập viết</b><small>Tô số và chữ cái</small></button>
         <button class="tile t-amber" id="marketBtn"><span class="e">🏪</span><b>Bé đi chợ</b><small>Tập tính tiền</small></button>
+        <button class="tile t-red" id="eqBtn"><span class="e">💛</span><b>Trắc nghiệm EQ</b><small>Cảm xúc và ứng xử</small></button>
     </div>
     <h3 class="zone">🎒 Học sinh lớp 1–12</h3>
     <div class="tiles">
@@ -568,13 +685,14 @@ label.link{display:inline-block;cursor:pointer}
         <button class="tile t-teal" id="natBtn"><span class="e">🔬</span><b>Trắc nghiệm tự nhiên</b><small>Toán và khoa học, lớp 1–12</small></button>
         <button class="tile t-brown" id="socBtn"><span class="e">🌏</span><b>Trắc nghiệm xã hội</b><small>Văn, Anh, Sử, Địa, lớp 1–12</small></button>
         <button class="tile t-purple" id="mmBtn"><span class="e">🧠</span><b>Sơ đồ tư duy</b><small>Thư viện theo lớp</small></button>
+        <button class="tile t-teal" id="hsgBtn"><span class="e">💻</span><b>Tin học HSG</b><small>Ôn thi lập trình, hiểu đề</small></button>
     </div>
     <h3 class="zone">🎈 Vui chơi</h3>
     <div class="tiles">
         <button class="tile t-red" id="funBtn"><span class="e">🎮</span><b>Giải trí</b><small>Game tư duy, khoa học, sáng tạo</small></button>
         <button class="tile t-amber" id="albBtn"><span class="e">📒</span><b>Bộ sưu tập</b><small>Sticker con đã nhận</small></button>
     </div>
-    <div class="homeFoot"><button class="link" id="parentBtn">Dành cho ba mẹ</button><button class="link" id="satBtn">🧠 SAT Math 20 câu (ba mẹ giải trí)</button></div>
+    <div class="homeFoot"><button class="link" id="parentBtn">Dành cho ba mẹ</button><button class="link" id="eqParentBtn">💛 EQ cho ba mẹ</button><button class="link" id="satBtn">🧠 SAT Math 20 câu (ba mẹ giải trí)</button></div>
   </div>
 </section>
 
@@ -664,6 +782,32 @@ label.link{display:inline-block;cursor:pointer}
 <section id="memory" class="screen">
   <div class="top"><button class="icon" id="memBack" aria-label="Quay lại">←</button><h2 style="margin:0">Lật hình tìm cặp</h2></div>
   <div class="chips" id="memTabs"></div><div id="memGrid"></div><div class="techMsg" id="memMsg"></div>
+</section>
+<section id="hsg" class="screen">
+  <div class="top"><button class="icon" id="hsgBack" aria-label="Quay lại">←</button><h2 style="margin:0">Tin học HSG: hiểu đề</h2></div>
+  <p class="sub">Đọc kỹ, chạy tay trên giấy nếu cần. Mỗi lần bấm “Đề mới”, câu hỏi và số liệu được sinh lại.</p>
+  <div class="ctl">
+      <label>Họ tên<input id="hsg-ten" type="text" placeholder="Tên học sinh" autocomplete="off"></label>
+      <label>Số câu<select id="hsg-soCau"><option>10</option><option selected>15</option><option>20</option></select></label>
+      <label>Chế độ<select id="hsg-cheDo"><option value="ngay">Chấm từng câu</option><option value="cuoi">Chấm khi nộp bài</option></select></label>
+      <button class="btn pri" id="hsg-deMoi" type="button">Đề mới</button>
+    </div>
+<div class="wrap" id="hsg-app">
+  <section class="qcard" id="hsg-qcard" aria-live="polite"></section>
+  <aside class="sheet" aria-label="Phiếu trả lời">
+    <h2>Phiếu trả lời</h2>
+    <div class="who" id="hsg-who"></div>
+    <div class="prog"><i id="hsg-progBar" style="width:0"></i></div>
+    <div class="rows" id="hsg-rows"></div>
+    <div class="foot"><span id="hsg-dem"></span><button class="btn pri" id="hsg-nop" type="button">Nộp bài</button></div>
+  </aside>
+</div>
+
+<section class="kq" id="hsg-kq" hidden></section>
+</section>
+<section id="eq" class="screen">
+  <div class="top"><button class="icon" id="eqBack" aria-label="Quay lại">←</button><h2 style="margin:0">Trắc nghiệm EQ</h2><button class="icon" id="eqSay" aria-label="Nghe">🔊</button></div>
+  <div class="chips" id="eqTabs"></div><div id="eqBody"></div><div class="techMsg" id="eqMsg"></div>
 </section>
 <section id="ptable" class="screen">
   <div class="top"><button class="icon" id="ptBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bảng tuần hoàn</h2></div>
@@ -769,6 +913,7 @@ label.link{display:inline-block;cursor:pointer}
     <b>Không nghe tiếng?</b> Vào Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói, chọn Google, tải giọng Tiếng Việt và Tiếng Anh (Mỹ).<br><br>
     Dữ liệu chỉ lưu trên trình duyệt của máy này.
   </details>
+  <div class="card eqRep" id="eqHistory"></div>
   <div class="card" id="playBox"></div>
   <div class="card" id="backupBox"><div class="mh">🔁 Sao lưu và chuyển máy</div>
     <p>Lưu sao, sticker, sở thú, sơ đồ và tiến độ để chuyển sang máy khác.</p>
@@ -4527,11 +4672,480 @@ function parentTools(){
   setInterval(playTick,1000);
 })();
 
+/* ---- js/26-hsg.js ---- */
+/* Trắc nghiệm ôn thi học sinh giỏi Tin học ("Kiểm tra hiểu đề"): chép từ bài của ba mẹ trên claude.ai.
+   Câu hỏi ở STATIC và các hàm gen*; id trên trang có tiền tố "hsg-". */
+(()=>{"use strict";
+
+//GEN-START
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const arr=a=>'['+a.join(', ')+']';
+const num=n=>String(n).replace('-','−');
+
+// gom dap an dung + nhieu, loai trung, bu cho du 4, tron
+function build(cat,q,correct,wrongs,exp,fill){
+  const seen=new Set([correct]);const w=[];
+  for(const x of wrongs){if(w.length<3&&!seen.has(x)){seen.add(x);w.push(x)}}
+  let guard=0;
+  while(w.length<3&&fill&&guard++<200){const x=fill();if(!seen.has(x)){seen.add(x);w.push(x)}}
+  const opts=shuffle([correct,...w]);
+  return{cat,q,opts,a:opts.indexOf(correct),exp};
+}
+const numFill=c=>()=>num(c+pick([-3,-2,-1,1,2,3,4]));
+
+const HD='Hiểu đề',ND='Nhận dạng',RB='Ràng buộc',CT='Chạy tay',BY='Bẫy chi tiết';
+
+const STATIC=[
+// ---- Hieu de
+[HD,'Đề: “Đếm số <b>đoạn con liên tiếp</b> có tổng bằng K”. Với dãy <code>1 2 3</code>, cái nào <b>không</b> phải đoạn con liên tiếp?',['{1, 3}','{2, 3}','{1, 2, 3}','{2}'],'Đoạn con liên tiếp phải gồm các phần tử đứng liền nhau. 1 và 3 bị ngăn cách bởi số 2, nên {1, 3} chỉ là dãy con, không phải đoạn con liên tiếp.'],
+[HD,'Đề: “Khách vào lúc 07:00, ra lúc 08:30. <b>Ra lúc 08:30 thì không còn trong quán tại phút 08:30</b>.” Khách này có mặt ở những phút nào?',['Từ 07:00 đến 08:29','Từ 07:00 đến 08:30','Từ 07:01 đến 08:30','Từ 07:01 đến 08:29'],'Phút vào được tính, phút ra thì không. Vì vậy khách có mặt từ 07:00 đến 08:29. Với mảng hiệu, ta cộng ở phút vào và trừ ngay ở phút ra (không phải phút ra + 1).'],
+[HD,'Đề: “Hai đoạn chiếu sáng <b>chạm nhau tại đúng một điểm</b> vẫn coi là liền nhau.” Hai đèn chiếu <code>[0, 4]</code> và <code>[4, 7]</code>. Con đường <code>[0, 7]</code>:',['Được chiếu sáng kín','Bị tối tại điểm 4','Bị tối đoạn từ 4 đến 7','Không đủ dữ kiện'],'Hai đoạn chung điểm 4, đề nói như vậy vẫn là liền. Trong code phải dùng điều kiện <code>trai &lt;= phu</code> chứ không phải <code>&lt;</code>.'],
+[HD,'Đề cái túi: “Mỗi gói chỉ được chọn <b>tối đa 1 lần</b>.” Túi chứa được 10, chỉ có 1 gói nặng 3, giá trị 5. Giá trị lớn nhất là:',['5','15','16','0'],'Gói chỉ được lấy 1 lần nên tối đa là 5. Đáp án 15 là khi hiểu nhầm được lấy nhiều lần (3 + 3 + 3 = 9 ≤ 10).'],
+[HD,'Đề: “Nếu có nhiều vị trí cùng giá trị lớn nhất, in vị trí <b>nhỏ nhất</b>.” Duyệt i từ 1 đến n, điều kiện cập nhật nào đúng?',['<code>if (a[i] &gt; best)</code>','<code>if (a[i] &gt;= best)</code>','<code>if (a[i] &lt; best)</code>','<code>if (a[i] != best)</code>'],'Dùng dấu &gt; thì vị trí sau có giá trị bằng sẽ không thay thế vị trí trước, nên giữ được vị trí nhỏ nhất. Dấu &gt;= sẽ cho vị trí lớn nhất.'],
+[HD,'Đề N-Queens: “không cùng hàng, cột, đường chéo”. Hai quân ở ô (2, 3) và (5, 6) (hàng, cột):',['Ăn nhau theo đường chéo \\ vì 2 − 3 = 5 − 6','Ăn nhau theo đường chéo / vì 2 + 3 = 5 + 6','Không ăn nhau','Ăn nhau theo cột'],'Chéo \\ có hiệu hàng − cột bằng nhau: 2 − 3 = −1 và 5 − 6 = −1. Chéo / có tổng bằng nhau, nhưng 2 + 3 = 5 còn 5 + 6 = 11.'],
+[HD,'Đề người du lịch: “Xuất phát từ thành phố 1, thăm mỗi thành phố còn lại <b>đúng 1 lần</b>, rồi quay về 1.” Với 5 thành phố có bao nhiêu thứ tự đi (tính cả đi ngược chiều)?',['24','120','12','25'],'Thành phố 1 cố định ở đầu. 4 thành phố còn lại xếp theo 4! = 24 thứ tự. 120 = 5! là quên rằng điểm xuất phát đã cố định.'],
+[HD,'Đề: “Dòng 1: N. Dòng 2: N số nguyên.” Input:<pre>3\n5 -2 7</pre>Đọc vào <code>a[1..n]</code>. Giá trị <code>a[2]</code> là:',['−2','5','7','3'],'a[1] = 5, a[2] = −2, a[3] = 7. Số 3 ở dòng đầu là N, không phải phần tử của dãy.'],
+[HD,'Đề: “Chèn dấu + hoặc − <b>trước mỗi chữ số</b>.” Với S = <code>123</code>, có bao nhiêu biểu thức khác nhau?',['8','4','6','3'],'Mỗi chữ số (kể cả chữ số đầu) có 2 lựa chọn: 2 × 2 × 2 = 8. Đáp án 4 là khi quên chữ số đầu cũng được mang dấu −.'],
+[HD,'Đề đổi phiếu: “Mỗi loại phiếu có <b>số lượng không giới hạn</b>.” Mệnh giá 10, 30, 40. Đổi đúng 60 cần ít nhất:',['2 phiếu','3 phiếu','6 phiếu','Không đổi được'],'30 + 30 = 60, chỉ cần 2 phiếu. Lấy phiếu lớn nhất trước (40 + 10 + 10) ra 3 phiếu, là tham lam sai.'],
+[HD,'Đề: “In ra −1 nếu không lấy được món nào.” Túi chứa 3, các gói nặng 5 và 4. Output là:',['−1','0','4','Không in gì'],'Gói nào cũng nặng hơn 3, không lấy được món nào nên in −1 đúng như đề yêu cầu. In 0 là sai định dạng.'],
+[HD,'Đề: “Tìm đoạn có tổng <b>chia hết cho K</b>.” Một đoạn có tổng −10, K = 5. Đoạn này:',['Chia hết cho K','Không chia hết vì tổng âm','Chỉ chia hết khi K âm','Không xác định được'],'−10 = 5 × (−2), nên chia hết. Số âm vẫn có thể chia hết; chỉ cần cẩn thận vì trong C++, <code>%</code> với số âm cho kết quả âm.'],
+// ---- Nhan dang
+[ND,'Có Q câu hỏi, mỗi câu hỏi tổng doanh thu từ ngày a đến ngày b. N, Q ≤ 10⁵. Dùng kỹ thuật gì?','Mảng cộng dồn','Tính trước P[i] một lần, mỗi câu hỏi trả lời bằng P[b] − P[a−1] trong O(1).',[]],
+[ND,'M lần điều chỉnh: mọi phòng từ l đến r tăng thêm k. Cuối cùng in giá từng phòng. Dùng kỹ thuật gì?','Mảng hiệu','Mỗi lần chỉ sửa D[l] += k, D[r+1] −= k, cuối cùng cộng dồn D một lần.',[]],
+[ND,'Đếm số đoạn liên tiếp có tổng bằng K, dãy <b>có số âm</b>, N ≤ 10⁵. Dùng kỹ thuật gì?','Cộng dồn + map đếm','Đếm các cặp tổng cộng dồn cách nhau đúng K bằng sổ map. Có số âm nên hai con trỏ không dùng được.',['Mảng cộng dồn']],
+[ND,'Quán có 1 bàn VIP, nhận nhiều đơn đặt nhất sao cho không trùng giờ. Dùng kỹ thuật gì?','Tham lam','Sắp theo giờ kết thúc, đơn nào không trùng với đơn vừa nhận thì nhận.',[]],
+[ND,'Chọn món, mỗi món tối đa 1 lần, tổng giá ≤ B, tổng điểm ngon lớn nhất. Dùng kỹ thuật gì?','Quy hoạch động','Đây là bài cái túi 0/1: dp[i][j] là giá trị lớn nhất khi xét i món, ngân sách j. Tham lam theo tỉ lệ có thể sai.',[]],
+[ND,'Liệt kê <b>tất cả</b> cách đặt N quân hậu trên bàn N × N, N ≤ 10. Dùng kỹ thuật gì?','Quay lui','Phải liệt kê hết nên thử từng hàng, đánh dấu cột và hai đường chéo, rồi quay lui.',[]],
+[ND,'10⁵ câu hỏi: đoạn [L, R] có bao nhiêu số nguyên tố? R ≤ 10⁶. Dùng kỹ thuật gì?','Sàng + cộng dồn','Sàng Eratosthenes đánh dấu số nguyên tố, rồi cộng dồn để trả lời mỗi câu trong O(1).',['Mảng cộng dồn']],
+[ND,'Dò mìn: mở một ô không có mìn xung quanh thì tự mở lan các ô liền kề. Dùng kỹ thuật gì?','Loang (DFS/BFS)','Từ ô vừa mở, gọi đệ quy (hoặc hàng đợi) sang 8 ô xung quanh, dừng ở ô có số.',[]],
+[ND,'Bật ít cột đèn nhất mà vẫn chiếu sáng kín đoạn đường [0, L]. Dùng kỹ thuật gì?','Tham lam','Luôn chọn đèn bắt đầu trong vùng đã sáng và vươn xa nhất về bên phải.',[]],
+[ND,'Đổi tiền ít tờ nhất với các mệnh giá <b>tùy ý</b> (ví dụ 10, 30, 40). Dùng kỹ thuật gì?','Quy hoạch động','Với mệnh giá tùy ý, lấy tờ lớn nhất trước có thể sai (60 = 40+10+10). dp[x] = số tờ ít nhất để đổi x.',[]],
+[ND,'Biết giờ vào, giờ ra của M khách. Hỏi lúc nào quán đông khách nhất. Dùng kỹ thuật gì?','Mảng hiệu','Mỗi khách: cộng 1 tại phút vào, trừ 1 tại phút ra. Cộng dồn ra số khách từng phút.',[]],
+[ND,'Đi qua mọi thành phố đúng 1 lần, chi phí nhỏ nhất, n ≤ 10. Dùng kỹ thuật gì?','Quay lui','n ≤ 10 thì 9! ≈ 360 nghìn hành trình, quay lui nhánh cận chạy kịp. Với n ≤ 20 mới cần quy hoạch động bitmask.',[]],
+// ---- Bay chi tiet
+[BY,'Code đếm đoạn có tổng bằng K dùng sổ <code>map so</code>. Vì sao phải có <code>so[0] = 1</code> trước vòng lặp?',['Để đếm được các đoạn bắt đầu từ vị trí 1','Để tránh lỗi chia cho 0','Vì map bắt buộc phải khởi tạo','Để đếm thêm đoạn rỗng'],'Đoạn từ vị trí 1 đến i có tổng P[i] − P[0], với P[0] = 0. Nếu sổ chưa có số 0 thì những đoạn này bị bỏ sót.'],
+[BY,'Mảng hiệu cho N phòng, mỗi lần cập nhật <code>D[r + 1] −= k</code> với r ≤ N. Khai báo D cỡ bao nhiêu là an toàn?',['N + 2','N','N + 1','N − 1'],'Chỉ số đi từ 1, và khi r = N thì ghi vào D[N + 1]. Mảng cần các ô 0..N+1, tức cỡ N + 2.'],
+[BY,'Nộp bài lên HackerRank, đề chép từ đề thi gốc ghi “đọc từ file TSP.INP”. Nên làm gì?',['Dùng cin / cout bình thường','Dùng <code>freopen("TSP.INP", "r", stdin)</code>','Dùng ifstream mở TSP.INP','Đọc bằng scanf từ file'],'HackerRank đưa dữ liệu qua bàn phím (stdin). Mở file TSP.INP sẽ không có dữ liệu, sai hết test.'],
+[BY,'Cần đọc cả họ tên có dấu cách, ví dụ <code>Nguyen Van An</code>. Dùng lệnh nào?',['<code>getline(cin, s)</code>','<code>cin &gt;&gt; s</code>','<code>cin.get()</code>','<code>scanf("%s", s)</code>'],'cin &gt;&gt; s và scanf("%s") dừng ở dấu cách đầu tiên, chỉ đọc được “Nguyen”.'],
+[BY,'Đếm đoạn có tổng bằng K với sổ map. Ở mỗi bước, thứ tự nào đúng?',['Tra <code>so[tong − K]</code> trước, rồi mới <code>so[tong]++</code>','<code>so[tong]++</code> trước, rồi mới tra <code>so[tong − K]</code>','Chỉ tra, không cần ghi','Ghi <code>so[tong − K]++</code>'],'Ghi trước rồi tra thì với K = 0, mỗi vị trí tự ghép với chính nó thành một “đoạn rỗng”, đếm thừa.'],
+[BY,'Tìm đoạn <b>dài nhất</b> có tổng chia hết cho K: với mỗi số dư, cần lưu vị trí nào?',['Lần xuất hiện đầu tiên','Lần xuất hiện gần nhất','Tất cả các lần','Không cần lưu vị trí'],'Đoạn dài nhất kết thúc tại i bắt đầu sau vị trí xa nhất về bên trái có cùng số dư, tức lần đầu tiên số dư đó xuất hiện.'],
+[BY,'Bài cắm cọc: các thuyền nằm ở đoạn [1, 10] và [2, 3]. Muốn ít cọc nhất, sắp các đoạn theo gì?',['Đầu mút phải (b) tăng dần','Đầu mút trái (a) tăng dần','Độ dài tăng dần','Không cần sắp xếp'],'Sắp theo b: cắm cọc tại 3, trúng cả hai thuyền, 1 cọc. Sắp theo a: cắm tại 10, thuyền [2, 3] thoát, phải cắm thêm.'],
+];
+
+// chuyen bang tren thanh ham sinh cau hoi
+const TECH=['Mảng cộng dồn','Mảng hiệu','Cộng dồn + map đếm','Tham lam','Quy hoạch động','Quay lui','Loang (DFS/BFS)','Sàng + cộng dồn'];
+const staticGens=STATIC.map(s=>{
+  if(s[0]===ND){
+    const [cat,q,ans,exp,not]=s;
+    return()=>build(cat,q,ans,shuffle(TECH.filter(t=>t!==ans&&!not.includes(t))),exp);
+  }
+  const [cat,q,opts,exp]=s;
+  return()=>build(cat,q,opts[0],opts.slice(1),exp);
+});
+
+// ---- Rang buoc
+function genDoPhucTap(){
+  const L=[[10,'O(N!)','10! ≈ 3,6 triệu phép, chạy kịp.'],[20,'O(2ᴺ)','2²⁰ ≈ 1 triệu, kịp. Còn 20! ≈ 2,4 × 10¹⁸ thì không.'],[3000,'O(N²)','3000² = 9 triệu, kịp. 2³⁰⁰⁰ thì không thể.'],[1000000,'O(N log N)','10⁶ × 20 = 2 × 10⁷, kịp. N² = 10¹² thì không.']];
+  const [n,ans,why]=pick(L);
+  return build(RB,`Đề cho <b>N ≤ ${n.toLocaleString('vi-VN')}</b>, giới hạn 1 giây (máy làm khoảng 10⁸ phép mỗi giây). Độ phức tạp <b>lớn nhất</b> còn chạy kịp là:`,ans,['O(N!)','O(2ᴺ)','O(N²)','O(N log N)'],why);
+}
+const sup=e=>String(e).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+function genSoPhep(){
+  const k=pick([3,4,5]);
+  const pw=e=>'Khoảng 10'+sup(e);
+  const ok=2*k<=8?'chạy kịp trong 1 giây.':'quá chậm, không kịp 1 giây.';
+  return build(RB,`Thuật toán hai vòng lặp lồng nhau O(N²), với <b>N = 10${sup(k)}</b>. Số phép tính khoảng bao nhiêu?`,pw(2*k),[pw(k),pw(3*k),pw(k+1),pw(2*k+2)],`(10${sup(k)})² = 10${sup(2*k)} phép, ${ok}`);
+}
+function genTran(){
+  const N=pick([1000,100000,200000,1000000]),V=pick([100,1000,100000,1000000000]);
+  const mx=N*V,lim=2147483647;
+  const f=x=>x>=1e9?(x/1e9).toLocaleString('vi-VN')+' tỷ':x>=1e6?(x/1e6).toLocaleString('vi-VN')+' triệu':x.toLocaleString('vi-VN');
+  const need=mx>lim?'phải dùng long long':'vừa int';
+  const other=mx>lim?'vừa int':'phải dùng long long';
+  const sm=N+V;
+  return build(RB,`Dãy có <b>N ≤ ${N.toLocaleString('vi-VN')}</b> số, mỗi số <b>≤ ${V.toLocaleString('vi-VN')}</b>. Tổng của cả dãy lớn nhất khoảng bao nhiêu, và kiểu int (tối đa ≈ 2,1 tỷ) có chứa được không?`,
+    `≈ ${f(mx)}, ${need}`,[`≈ ${f(mx)}, ${other}`,`≈ ${f(sm)}, vừa int`,`≈ ${f(sm)}, phải dùng long long`],
+    `Tổng lớn nhất = N × giá trị lớn nhất = ${f(mx)}. ${mx>lim?'Vượt 2,1 tỷ nên phải dùng long long.':'Không vượt 2,1 tỷ nên int là đủ (dùng long long cũng không sai).'}`);
+}
+
+// ---- Chay tay
+function genCongDon(){
+  const a=Array.from({length:7},()=>ri(1,9));
+  const l=ri(2,4),r=ri(l+2,7);
+  const P=[0];for(const x of a)P.push(P[P.length-1]+x);
+  const ans=P[r]-P[l-1];
+  return build(CT,`Dãy a (chỉ số từ 1):<pre>a = ${arr(a)}\nP = ${arr(P)}   (P[0] = 0)</pre>Tổng các phần tử từ vị trí <b>${l}</b> đến vị trí <b>${r}</b> là:`,
+    num(ans),[num(P[r]-P[l]),num(P[r-1]-P[l-1]),num(P[r]),num(ans+a[r-1])],
+    `Tổng = P[${r}] − P[${l-1}] = ${P[r]} − ${P[l-1]} = ${ans}. Lỗi hay gặp: lấy P[${r}] − P[${l}] = ${P[r]-P[l]}, làm mất phần tử a[${l}].`,numFill(ans));
+}
+function genMangHieu(){
+  const n=6;
+  const ups=[0,1,2].map(()=>{const l=ri(1,5),r=ri(l,6);return[l,r,pick([-2,-1,1,2,3,4,5])]});
+  const p=ups[0][1];
+  const val=(inc)=>ups.reduce((s,[l,r,k])=>s+(inc(l,r)?k:0),0);
+  const ans=val((l,r)=>l<=p&&p<=r);
+  return build(CT,`${n} phòng, ban đầu giá đều bằng 0. Lần lượt thực hiện (tăng mọi phòng từ l đến r thêm k):<pre>${ups.map(([l,r,k])=>`l = ${l}, r = ${r}, k = ${num(k)}`).join('\n')}</pre>Dùng mảng hiệu rồi cộng dồn. Giá phòng <b>${p}</b> cuối cùng là:`,
+    num(ans),[num(val((l,r)=>l<=p&&p<r)),num(val((l,r)=>l<p&&p<=r)),num(ups.reduce((s,u)=>s+u[2],0))],
+    `Phòng ${p} nằm trong các lần: ${ups.filter(([l,r])=>l<=p&&p<=r).map(([l,r,k])=>`[${l}, ${r}] (${num(k)})`).join(', ')||'không lần nào'}. Tổng = ${num(ans)}. Nhớ: đoạn [l, r] tính cả hai đầu, nên phòng r vẫn được cộng.`,numFill(ans));
+}
+function genDemK(){
+  let a,K,ans,pre;
+  for(;;){
+    a=Array.from({length:6},()=>ri(-2,3));
+    const l=ri(0,5),r=ri(l,5);K=a.slice(l,r+1).reduce((s,x)=>s+x,0);
+    ans=0;pre=0;let s=0;
+    for(let i=0;i<6;i++){s=0;for(let j=i;j<6;j++){s+=a[j];if(s===K){ans++;if(i===0)pre++}}}
+    if(ans>=2&&pre>=1)break;
+  }
+  return build(CT,`Dãy <code>${a.map(num).join(' ')}</code>, K = <b>${num(K)}</b>. Có bao nhiêu đoạn con liên tiếp có tổng đúng bằng K?`,
+    num(ans),[num(ans-pre),num(ans+1),num(ans-1)],
+    `Có ${ans} đoạn, trong đó ${pre} đoạn bắt đầu từ vị trí 1. Đáp án ${ans-pre} là của code quên so[0] = 1, bỏ sót các đoạn bắt đầu từ vị trí 1.`,numFill(ans));
+}
+function genTui(){
+  let w,v,C,best,gV,uB;
+  for(;;){
+    w=Array.from({length:4},()=>ri(2,6));v=Array.from({length:4},()=>ri(2,9));C=ri(7,11);
+    best=0;for(let m=0;m<16;m++){let tw=0,tv=0;for(let i=0;i<4;i++)if(m>>i&1){tw+=w[i];tv+=v[i]}if(tw<=C)best=Math.max(best,tv)}
+    // tham lam theo gia tri
+    const ord=[0,1,2,3].sort((x,y)=>v[y]-v[x]);let cw=0;gV=0;for(const i of ord)if(cw+w[i]<=C){cw+=w[i];gV+=v[i]}
+    // lay nhieu lan
+    const d=Array(C+1).fill(0);for(let c=1;c<=C;c++)for(let i=0;i<4;i++)if(w[i]<=c)d[c]=Math.max(d[c],d[c-w[i]]+v[i]);uB=d[C];
+    if(gV!==best||uB!==best)break;
+  }
+  return build(CT,`Túi chứa tối đa <b>${C}</b>. Mỗi gói lấy tối đa 1 lần:<pre>${w.map((x,i)=>`Gói ${i+1}: nặng ${x}, giá trị ${v[i]}`).join('\n')}</pre>Tổng giá trị lớn nhất là:`,
+    num(best),[num(gV),num(uB),num(best+1)],
+    `Đáp án đúng là ${best}. Chọn gói giá trị cao trước được ${gV}${gV===best?' (lần này trùng)':' (tham lam sai)'}; nếu hiểu nhầm được lấy một gói nhiều lần thì ra ${uB}.`,numFill(best));
+}
+function slideOk(r){const m=[];let g=false;for(const x of r){if(!x)continue;if(m.length&&m[m.length-1]===x&&!g){m[m.length-1]*=2;g=true}else{m.push(x);g=false}}while(m.length<4)m.push(0);return m}
+function slideChain(r){let m=r.filter(x=>x);let ch=true;while(ch){ch=false;for(let i=0;i+1<m.length;i++)if(m[i]===m[i+1]){m.splice(i,2,m[i]*2);ch=true;break}}while(m.length<4)m.push(0);return m}
+function slideRight(r){const m=slideOk(r.slice().reverse()).filter(x=>x).reverse();while(m.length<4)m.push(0);return m}
+function genGame2048(){
+  let r,ok,wr;
+  for(;;){r=Array.from({length:4},()=>pick([0,2,2,4,4,8]));ok=slideOk(r).join(' ');wr=[slideChain(r),slideRight(r),(()=>{const m=r.filter(x=>x);while(m.length<4)m.push(0);return m})()].map(x=>x.join(' '));if(new Set([ok,...wr]).size===4)break}
+  return build(CT,`Game 2048: hàng <code>${r.join(' ')}</code> (0 là ô trống). Bấm sang <b>trái</b>, hàng trở thành:`,ok,wr,
+    `Dồn các số sang trái, hai số bằng nhau liền kề thì gộp, nhưng mỗi ô chỉ được gộp một lần trong một lượt, và gộp từ phía bên trái trước. Kết quả: ${ok}.`);
+}
+function genCoc(){
+  let iv,ans,wrong;
+  for(;;){
+    iv=Array.from({length:5},()=>{const a=ri(1,10);return[a,a+ri(0,4)]});
+    const s=iv.slice().sort((x,y)=>x[1]-y[1]);let last=-1e9;ans=0;for(const[a,b]of s)if(last<a){last=b;ans++}
+    const s2=iv.slice().sort((x,y)=>x[0]-y[0]);last=-1e9;wrong=0;for(const[a,b]of s2)if(!(last>=a&&last<=b)){last=b;wrong++}
+    if(ans>=2)break;
+  }
+  return build(CT,`Các thuyền nằm ở những đoạn sau (cọc đặt tại x trúng thuyền nếu a ≤ x ≤ b):<pre>${iv.map(([a,b])=>`[${a}, ${b}]`).join('  ')}</pre>Cần ít nhất bao nhiêu bãi cọc để trúng tất cả thuyền?`,
+    num(ans),[num(wrong),num(iv.length),num(ans+1),num(ans-1)],
+    `Sắp theo đầu mút phải, gặp thuyền chưa trúng cọc thì cắm cọc ở đầu mút phải của nó: cần ${ans} cọc. Sắp theo đầu mút trái cho ${wrong}${wrong===ans?' (lần này trùng)':', sai'}.`,numFill(ans));
+}
+function genBocSoi(){
+  const N=ri(9,30),m=N%4;
+  const ans=m===0?'Người đi trước chắc chắn thua':`Bốc ${m} viên`;
+  return build(CT,`Có <b>${N}</b> viên sỏi. Hai người lần lượt bốc 1, 2 hoặc 3 viên; ai bốc viên cuối cùng thì thắng. Bạn đi trước, nên làm gì?`,
+    ans,['Bốc 1 viên','Bốc 2 viên','Bốc 3 viên','Người đi trước chắc chắn thua'].filter(x=>x!==ans),
+    m===0?`${N} chia hết cho 4: bốc bao nhiêu thì đối thủ cũng bốc để số còn lại chia hết cho 4, và đối thủ thắng.`:`Bốc ${m} viên để còn ${N-m} viên, chia hết cho 4. Từ đó luôn bốc sao cho tổng hai người mỗi lượt bằng 4.`);
+}
+function genModAm(){
+  let a,b;do{a=-ri(5,23);b=ri(3,7)}while((-a)%b===0);
+  const cpp=-((-a)%b),math=cpp+b;
+  return build(BY,`Trong C++, biểu thức <code>${a} % ${b}</code> cho kết quả bao nhiêu?`,num(cpp),[num(math),num((-a)%b),num(-math)],
+    `C++ giữ dấu của số bị chia: ${a} % ${b} = ${num(cpp)}. Muốn số dư không âm (${math}) phải viết <code>((x % k) + k) % k</code>.`,numFill(cpp));
+}
+
+const GENS={[HD]:[],[ND]:[],[RB]:[genDoPhucTap,genSoPhep,genTran],[CT]:[genCongDon,genMangHieu,genDemK,genTui,genGame2048,genCoc,genBocSoi],[BY]:[genModAm]};
+STATIC.forEach((s,i)=>GENS[s[0]].push(staticGens[i]));
+const CATS=[HD,ND,RB,CT,BY];
+
+function makeQuiz(n){
+  const bags={};for(const c of CATS)bags[c]=shuffle(GENS[c]);
+  const out=[];let k=0;
+  const order=shuffle(CATS);
+  while(out.length<n){
+    const c=order[k++%CATS.length];
+    if(!bags[c].length)bags[c]=shuffle(GENS[c]);
+    out.push(bags[c].pop()());
+  }
+  return shuffle(out);
+}
+//GEN-END
+
+const $=id=>document.getElementById('hsg-'+id);
+const L='ABCD';
+let S;
+
+const save=()=>{try{localStorage.setItem('kthd',JSON.stringify({ten:$('ten').value,soCau:$('soCau').value,cheDo:$('cheDo').value}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem('kthd')||'{}');if(p.ten)$('ten').value=p.ten;if(p.soCau)$('soCau').value=p.soCau;if(p.cheDo)$('cheDo').value=p.cheDo}catch(e){}
+
+function newQuiz(){
+  const n=+$('soCau').value;
+  S={qs:makeQuiz(n),ans:Array(n).fill(-1),idx:0,mode:$('cheDo').value,done:false};
+  $('kq').hidden=true;$('app').hidden=false;render();
+}
+
+function locked(i){return S.done||(S.mode==='ngay'&&S.ans[i]>=0)}
+
+function renderCard(){
+  const i=S.idx,q=S.qs[i],a=S.ans[i],lk=locked(i);
+  const opts=q.opts.map((o,j)=>{
+    let cls='opt';
+    if(lk){if(j===q.a)cls+=' dung';else if(j===a)cls+=' sai'}
+    else if(j===a)cls+=' chon';
+    return `<li><button type="button" class="${cls}" data-j="${j}" ${lk?'disabled':''}><span class="bub">${L[j]}</span><span>${o}</span></button></li>`;
+  }).join('');
+  const fb=lk?`<div class="giai ${a===q.a?'':'sai'}"><b>${a===q.a?'Đúng rồi.':a<0?'Chưa trả lời. Đáp án đúng là '+L[q.a]+'.':'Chưa đúng. Đáp án đúng là '+L[q.a]+'.'}</b>${q.exp}</div>`:'';
+  const last=i===S.qs.length-1;
+  $('qcard').innerHTML=`<div class="qhead"><span class="qno">Câu <b>${i+1}</b> / ${S.qs.length}</span><span class="tag">${q.cat}</span></div>
+    <div class="qtext">${q.q}</div><ul class="opts">${opts}</ul>${fb}
+    <div class="nav"><button class="btn" type="button" id="hsg-truoc" ${i===0?'disabled':''}>Câu trước</button>
+    ${last&&!S.done?`<button class="btn pri" type="button" id="hsg-nop2">Nộp bài</button>`:`<button class="btn pri" type="button" id="hsg-sau" ${last?'disabled':''}>Câu tiếp</button>`}</div>`;
+}
+
+function renderSheet(){
+  const n=S.qs.length,da=S.ans.filter(x=>x>=0).length;
+  $('who').textContent=($('ten').value.trim()||'Chưa nhập tên')+' · '+(S.mode==='ngay'?'chấm từng câu':'chấm khi nộp');
+  $('progBar').style.width=(100*da/n)+'%';
+  $('dem').textContent=`Đã làm ${da} / ${n}`;
+  $('rows').innerHTML=S.qs.map((q,i)=>{
+    const lk=locked(i);
+    const bubs=[0,1,2,3].map(j=>{
+      let c='c';
+      if(lk){if(j===S.ans[i])c+=j===q.a?' ok':' x';else if(j===q.a&&S.ans[i]>=0)c+=' k'}
+      else if(j===S.ans[i])c+=' f';
+      return `<span class="${c}">${L[j]}</span>`;
+    }).join('');
+    return `<button type="button" class="row${i===S.idx?' cur':''}" data-i="${i}" aria-label="Câu ${i+1}"><span class="n">${i+1}</span>${bubs}</button>`;
+  }).join('');
+  $('nop').hidden=S.done;
+}
+
+function render(){renderCard();renderSheet();save()}
+
+function submit(){
+  S.done=true;
+  const n=S.qs.length,ok=S.qs.filter((q,i)=>S.ans[i]===q.a).length;
+  const by=CATS.map(c=>{const idx=S.qs.map((q,i)=>q.cat===c?i:-1).filter(i=>i>=0);return{c,t:idx.length,d:idx.filter(i=>S.ans[i]===S.qs[i].a).length}}).filter(x=>x.t);
+  const weak=by.filter(x=>x.d/x.t<0.6).map(x=>x.c);
+  const diem10=Math.round(ok/n*100)/10;
+  const ten=$('ten').value.trim();
+  const nx=diem10>=8?'Đọc đề chắc chắn. Tiếp tục giữ thói quen chạy tay ví dụ trước khi code.':diem10>=5?'Nắm được ý chính nhưng còn sót chi tiết. Xem lại các câu sai bên dưới.':'Cần đọc đề chậm hơn: gạch chân điều kiện, giới hạn và định dạng output trước khi nghĩ cách giải.';
+  const k=$('kq');
+  k.innerHTML=`<div class="kq-top">
+    <div class="diem"><div><p>${ten?escapeHtml(ten)+' · ':''}Kết quả</p><div class="so">${num(diem10).replace('.',',')}<small> / 10</small></div></div><p>Đúng ${ok} trên ${n} câu. ${nx}</p></div>
+    <div class="nhom"><h3>Theo nhóm kỹ năng</h3>${by.map(x=>`<div class="bar"><span>${x.c}</span><span class="t"><i class="${x.d/x.t<0.6?'lo':''}" style="width:${100*x.d/x.t}%"></i></span><span class="v">${x.d} / ${x.t}</span></div>`).join('')}
+    <p class="goi">${weak.length?'Nên ôn lại: '+weak.join(', ')+'.':'Không có nhóm nào dưới 60%.'}</p></div></div>
+    <div class="kq-btn"><button class="btn pri" type="button" id="hsg-lai">Làm đề mới</button><button class="btn" type="button" id="hsg-xem">Xem lại trên phiếu</button><button class="btn" type="button" id="hsg-copy">Sao chép kết quả</button><span class="copied" id="hsg-copied"></span></div>
+    <h3 style="font-size:20px;margin-bottom:12px">Lời giải từng câu</h3>
+    <div class="lai">${S.qs.map((q,i)=>{const a=S.ans[i],d=a===q.a;return `<article class="${d?'ok':'x'}"><div class="h"><span>Câu ${i+1} · ${q.cat}</span><span>${d?'Đúng':a<0?'Bỏ trống':'Sai'}</span></div>
+      <div class="q">${q.q}</div><div class="a">${a>=0&&!d?`<span class="y">Em chọn ${L[a]}: ${q.opts[a]}</span><br>`:''}<span class="d">Đáp án ${L[q.a]}: ${q.opts[q.a]}</span></div><div class="e">${q.exp}</div></article>`}).join('')}</div>`;
+  $('app').hidden=true;k.hidden=false;k.scrollIntoView({block:'start'});
+  $('lai').onclick=newQuiz;
+  $('xem').onclick=()=>{k.hidden=true;$('app').hidden=false;S.idx=0;render()};
+  $('copy').onclick=()=>{
+    const txt=`${ten||'Học sinh'}: ${diem10}/10 (đúng ${ok}/${n})\n`+by.map(x=>`- ${x.c}: ${x.d}/${x.t}`).join('\n');
+    navigator.clipboard.writeText(txt).then(()=>{$('copied').textContent='Đã sao chép.'},()=>{$('copied').textContent='Không sao chép được, hãy chụp màn hình.'});
+  };
+  save();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+$('qcard').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){S.ans[S.idx]=+o.dataset.j;render();return}
+  if(e.target.id==='hsg-truoc'&&S.idx>0){S.idx--;render()}
+  if(e.target.id==='hsg-sau'&&S.idx<S.qs.length-1){S.idx++;render()}
+  if(e.target.id==='hsg-nop2')confirmSubmit();
+});
+$('rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){S.idx=+r.dataset.i;render();$('qcard').scrollIntoView({block:'nearest'})}});
+function confirmSubmit(){
+  const left=S.ans.filter(x=>x<0).length;
+  if(left&&!S.warned){S.warned=true;$('dem').textContent=`Còn ${left} câu chưa làm. Bấm Nộp bài lần nữa để nộp.`;return}
+  submit();
+}
+$('nop').onclick=confirmSubmit;
+$('deMoi').onclick=newQuiz;
+$('ten').addEventListener('input',()=>{if(S)renderSheet();save()});
+$('cheDo').addEventListener('change',()=>{save()});
+$('soCau').addEventListener('change',()=>{save()});
+document.addEventListener('keydown',e=>{
+  if(!S||!document.getElementById('hsg').classList.contains('on')||$('app').hidden||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  const k=e.key.toUpperCase();
+  if('ABCD'.includes(k)&&k.length===1&&!locked(S.idx)){S.ans[S.idx]='ABCD'.indexOf(k);render()}
+  if(e.key==='ArrowRight'&&S.idx<S.qs.length-1){S.idx++;render()}
+  if(e.key==='ArrowLeft'&&S.idx>0){S.idx--;render()}
+});
+document.getElementById('hsgBtn').onclick=()=>{show('hsg');if(!S)newQuiz()};
+document.getElementById('hsgBack').onclick=()=>goHome();
+})();
+
+/* ---- js/27-eq.js ---- */
+/* Trắc nghiệm EQ: nhận biết cảm xúc và cách ứng xử. Câu hỏi tự soạn để tập suy nghĩ, không phải bài đo EQ.
+   Mỗi dòng: tình huống | cách nên chọn | cách khác | cách khác | vì sao.
+   Đúng ngay lần đầu +1 sao, tối đa EQ_CAP sao mỗi ngày. */
+const EQ_CAP=10,EQ_ROUND=10;
+const EQ_FACES=[["😀","Vui"],["😢","Buồn"],["😠","Tức giận"],["😨","Sợ"],["😲","Ngạc nhiên"],["😴","Buồn ngủ"],["🥰","Yêu thương"],["😳","Ngại ngùng"]];
+const EQ_LV=[
+ ["kid","🧸 Mầm non",`
+Bạn bị ngã và đang khóc. Con làm gì?|🤗 Đỡ bạn và hỏi bạn có đau không|😆 Cười bạn|🚶 Bỏ đi chỗ khác|Bạn đang đau, được hỏi thăm thì bạn thấy đỡ hơn.
+Con muốn chơi đồ chơi bạn đang cầm.|🙂 Hỏi: cho mình chơi với được không?|✋ Giật lấy|😭 Khóc thật to|Hỏi trước thì bạn vui và dễ đồng ý hơn.
+Con làm đổ nước ra sàn.|🧽 Nói với ba mẹ và cùng lau|🙈 Trốn đi|👉 Đổ lỗi cho em|Ai cũng có lúc làm đổ. Nói thật rồi cùng sửa là giỏi.
+Bà cho con một món quà.|🙏 Con cảm ơn bà ạ|😐 Cầm rồi chạy đi|🙄 Chê không thích|Lời cảm ơn làm bà vui.
+Con lỡ đụng làm bạn đau.|🙇 Xin lỗi bạn|🤷 Nói: không phải tại mình|🏃 Chạy đi|Lỡ tay cũng nên xin lỗi và hỏi bạn có sao không.
+Con đang rất tức giận.|🌬️ Hít thở thật sâu rồi nói ra|👊 Đánh bạn|💥 Ném đồ|Hít thở giúp con bình tĩnh lại. Giận thì được, đánh thì không.
+Ba mẹ đang mệt, nằm nghỉ.|🤫 Chơi nhẹ nhàng cho ba mẹ nghỉ|🥁 Đánh trống thật to|😤 Bắt ba mẹ dậy chơi|Biết giữ yên lặng là quan tâm đến ba mẹ.
+Có bạn mới đến lớp, đứng một mình.|👋 Chào và rủ bạn chơi cùng|🙅 Không cho bạn chơi|👀 Chỉ đứng nhìn|Được rủ chơi, bạn mới sẽ bớt lo.
+Con thua khi chơi trò chơi.|👏 Chúc mừng bạn, lần sau chơi tiếp|😡 Phá trò chơi|😢 Không chơi với bạn nữa|Thua cũng không sao, chơi vui và lần sau cố hơn.
+Con sợ bóng tối.|🗣️ Nói với ba mẹ là con sợ|🤐 Giấu trong lòng|😠 Quát mọi người|Nói ra thì ba mẹ mới giúp con được.
+Em bé lấy đồ chơi của con.|🧸 Đưa em món khác để đổi|👋 Đánh vào tay em|😫 Hét lên|Em còn nhỏ chưa hiểu, đổi đồ là cách nhẹ nhàng.
+Đến lượt xếp hàng chơi cầu trượt.|⏳ Đứng chờ tới lượt mình|🏃 Chen lên trước|😭 Khóc đòi chơi ngay|Ai cũng muốn chơi nên mình xếp hàng cho công bằng.
+Bạn chia bánh cho con ít hơn.|🙂 Cảm ơn bạn|🍪 Giật thêm bánh|😤 Nói: bạn xấu|Bạn chịu chia là đã tốt rồi.
+Người lạ rủ con đi theo, cho kẹo.|🙅 Không đi, chạy đến người lớn mình quen|🍬 Lấy kẹo rồi đi theo|🤫 Đi mà không nói với ai|Không đi với người lạ. Luôn báo cho người lớn mình tin.
+Con chưa buộc được dây giày.|💪 Thử lại, khó thì nhờ giúp|😭 Khóc và vứt giày|😠 Bảo đôi giày hư|Chưa làm được thì tập thêm. Nhờ giúp không có gì xấu.
+Sáng mẹ gọi dậy đi học mà con còn buồn ngủ.|🥱 Vươn vai, ngồi dậy, nói với mẹ là con còn buồn ngủ|😭 Khóc và đạp chăn|🙉 Trùm chăn giả vờ không nghe|Nói ra thì mẹ hiểu, còn vươn vai giúp người tỉnh dần.
+Đến giờ đi học mà con chưa mặc đồ.|👕 Tự mặc, chỗ nào khó thì nhờ mẹ|🧸 Ngồi chơi tiếp|😠 Ném quần áo|Con tự làm được việc của mình thì buổi sáng vui hơn.
+Tới giờ đi ngủ mà con còn muốn chơi.|🌙 Cất đồ chơi, mai chơi tiếp|📺 Đòi xem thêm thật lâu|😫 La khóc|Ngủ sớm thì sáng mai dậy không mệt.`],
+ ["primary","🎒 Tiểu học",`
+Bạn được điểm thấp và buồn thiu.|Ngồi cạnh, nói: lần sau mình cùng ôn nhé|Khoe điểm của mình|Bảo: có vậy mà cũng buồn|An ủi và đề nghị giúp làm bạn bớt buồn.
+Em bị cả nhóm không cho chơi chung vì chậm.|Nói rõ cảm giác của mình và nhờ cô giúp nếu cần|Phá trò chơi của nhóm|Nghĩ mình vô dụng|Nói ra điều mình cảm thấy là cách tự bảo vệ đúng.
+Em lỡ làm hỏng bút của bạn khi mượn.|Nói thật, xin lỗi và đền cho bạn|Lặng lẽ trả lại|Nói bút hỏng từ trước|Trung thực giữ được lòng tin của bạn.
+Bạn trong nhóm có ý kiến khác em.|Nghe hết rồi mới nói ý của mình|Cắt lời bạn|Không làm chung nữa|Nghe trước giúp hiểu nhau và chọn được cách hay hơn.
+Em thấy một bạn bị trêu chọc nhiều lần.|Đứng về phía bạn và báo thầy cô|Cười theo cho vui|Coi như không thấy|Im lặng khiến người trêu nghĩ là được phép.
+Em rất hồi hộp trước khi lên nói trước lớp.|Hít thở chậm, nhẩm lại ý chính rồi nói|Xin nghỉ học|Tự nhủ chắc chắn mình sẽ làm hỏng|Hồi hộp là bình thường; thở chậm giúp người bớt run.
+Anh chị em giành nhau xem tivi.|Thoả thuận chia lượt xem|Giật điều khiển|Khóc để được xem trước|Chia lượt thì ai cũng có phần.
+Cô khen bạn mà không khen em.|Mừng cho bạn và học điều bạn làm tốt|Nói xấu bạn|Không cố gắng nữa|Người khác giỏi không làm em kém đi.
+Mẹ bảo tắt máy khi em đang chơi dở.|Xin thêm vài phút, hết giờ thì tắt đúng hẹn|Giả vờ không nghe|La lên và đóng sầm cửa|Thương lượng rồi giữ lời khiến ba mẹ tin em hơn.
+Bạn kể cho em một bí mật buồn: bị người lớn đánh đau.|Lắng nghe và nói với người lớn đáng tin|Hứa giấu kín mãi|Kể cho cả lớp|Chuyện làm bạn không an toàn thì phải nhờ người lớn giúp.
+Em thua trận bóng vì đồng đội đá trượt.|Động viên: không sao, trận sau làm lại|Trách bạn trước mọi người|Đòi đổi đội ngay|Bạn đá trượt đã buồn rồi, trách thêm chỉ làm cả đội yếu đi.
+Có người nhắn tin lạ trên mạng xin địa chỉ nhà.|Không trả lời và báo ba mẹ|Gửi địa chỉ|Hẹn gặp xem là ai|Thông tin cá nhân không đưa cho người lạ.
+Em được giao việc khó chưa làm bao giờ.|Chia nhỏ ra làm, chỗ nào bí thì hỏi|Bỏ ngay từ đầu|Chép của bạn|Việc khó chia nhỏ thì dễ bắt đầu hơn.
+Bạn mới nói giọng khác, vài người bắt chước.|Không hùa theo, trò chuyện bình thường với bạn|Bắt chước cho vui|Tránh xa bạn|Ai cũng muốn được tôn trọng dù khác mình.`],
+ ["teen","🎓 THCS, THPT",`
+Bạn thân dạo này ít nói, hay nghỉ học.|Hỏi riêng nhẹ nhàng, sẵn lòng nghe, rủ bạn tìm người lớn giúp|Đăng lên mạng hỏi mọi người|Đợi bạn tự hết|Quan tâm riêng tư và kết nối với người có thể giúp là quan trọng.
+Em bị góp ý gay gắt về bài thuyết trình.|Tách nội dung góp ý khỏi giọng điệu, chọn điều đúng để sửa|Cãi lại ngay|Kết luận mình không hợp nói trước đám đông|Một lời khó nghe vẫn có thể chứa ý có ích.
+Em đang rất giận và muốn nhắn tin mắng bạn.|Viết ra nháp, chờ bình tĩnh rồi nói chuyện trực tiếp|Gửi ngay cho hả|Đăng bóng gió lên mạng|Lúc nóng dễ nói điều về sau hối hận.
+Cả nhóm rủ em làm điều em thấy sai.|Nói không, rõ ràng và bình tĩnh, có thể đề xuất việc khác|Làm theo để khỏi bị tẩy chay|Nhận lời rồi trốn|Từ chối rõ ràng là tôn trọng giá trị của chính mình.
+Bạn đang kể chuyện buồn của mình.|Lắng nghe, hỏi lại để hiểu, chưa vội khuyên|Kể ngay chuyện của mình còn buồn hơn|Bảo: nghĩ tích cực lên|Được lắng nghe thường giúp nhiều hơn lời khuyên vội.
+Em thấy ảnh bạn bè bị chế giễu trong nhóm chat.|Không chia sẻ tiếp, nhắn hỏi thăm bạn và báo người lớn|Thả biểu tượng cười|Lưu lại để trêu sau|Chuyển tiếp cũng là góp phần làm bạn tổn thương.
+Điểm thi thử thấp hơn em mong.|Xem lỗi sai ở đâu rồi lập kế hoạch ôn|Thức trắng nhiều đêm liền|Bỏ luôn môn đó|Phân tích lỗi giúp tiến bộ; thức trắng làm trí nhớ kém đi.
+Ba mẹ không đồng ý ngành em muốn học.|Tìm hiểu kỹ, trình bày lý do và nghe mối lo của ba mẹ|Im lặng rồi tự làm|Giận và không nói chuyện|Hiểu điều ba mẹ lo thì mới giải đáp được.
+Em lỡ nói câu làm bạn tổn thương.|Xin lỗi cụ thể và không biện minh|Nói: đùa thôi mà nhạy cảm quá|Tránh mặt đến khi bạn quên|Xin lỗi thật lòng là nhận phần của mình, không đổ cho người nghe.
+Lướt mạng thấy ai cũng giỏi hơn mình.|Nhớ rằng mạng chỉ khoe phần đẹp, so với chính mình trước đây|Cố đăng cho hơn họ|Kết luận đời mình chán|So với bản thân hôm qua mới đo đúng tiến bộ.
+Căng thẳng kéo dài, mất ngủ, không muốn làm gì.|Nói với ba mẹ, thầy cô hoặc chuyên gia tâm lý|Tự chịu đựng một mình|Uống thuốc của người khác|Kéo dài nhiều ngày thì cần người giúp, đó không phải yếu đuối.
+Làm việc nhóm, một bạn không làm phần của mình.|Hỏi xem bạn vướng gì, chia lại việc và hẹn thời hạn|Làm hết rồi nói xấu bạn|Gạch tên bạn mà không nói|Hỏi trước khi phán xét, rồi thống nhất rõ việc và hạn.`],
+ ["parent","👨‍👩‍👧 Ba mẹ",`
+Con khóc ăn vạ vì không được mua đồ chơi ở siêu thị.|Ngồi ngang tầm con, gọi tên cảm xúc và giữ nguyên quyết định|Mua cho xong chuyện|Quát con trước mọi người|Công nhận con buồn không có nghĩa là phải chiều. Con học được cảm xúc nào cũng được, nhưng giới hạn vẫn giữ.
+Con nói: con ghét mẹ!|Bình tĩnh: con đang giận lắm, khi nào nguôi mình nói chuyện|Nói: mẹ cũng ghét con|Lờ con cả buổi tối|Câu nói lúc giận thường là cách con báo rằng mình đang quá tải.
+Con làm vỡ cái ly và giấu đi.|Hỏi nhẹ, cảm ơn con đã nói thật, cùng dọn|Phạt thật nặng để nhớ|Vờ như không biết|Nói thật mà được an toàn thì lần sau con vẫn dám nói.
+Ba mẹ vừa đi làm về mệt, con cứ bám đòi chơi.|Nói rõ: cho ba nghỉ mười phút rồi chơi với con, và giữ lời|Đưa điện thoại cho con xem tới tối|Gắt: đi chỗ khác chơi|Hẹn cụ thể giúp con chờ được; giữ lời giúp con tin.
+Con vẽ một bức tranh và đem khoe.|Hỏi về tranh, khen điều cụ thể con đã cố|Khen đẹp mà không nhìn|Chỉ ra ngay chỗ vẽ sai|Khen đúng việc con làm giúp con thấy được chú ý và muốn cố tiếp.
+Con nhút nhát, không chịu chào khách.|Không ép, chào làm mẫu và để con tập dần|Chê con trước mặt khách|Bắt chào cho bằng được|Bị ép hoặc bị chê dễ làm con co lại hơn.
+Ba mẹ lỡ quát con quá lời.|Xin lỗi con, nói lại điều mình muốn bằng giọng bình thường|Coi như không có gì|Giải thích tại con hư nên ba mẹ mới quát|Ba mẹ xin lỗi là bài học sống về sửa sai.
+Hai con giành đồ chơi và đánh nhau.|Tách ra cho an toàn, nghe từng bé, cùng tìm cách chia|Bắt anh chị luôn phải nhường|Phạt cả hai mà không nghe|Được nghe thì trẻ mới học cách tự giải quyết.
+Con kể bị bạn ở lớp đánh.|Bình tĩnh nghe hết, trấn an con rồi trao đổi với cô|Bảo con đánh lại|Nói chắc tại con trêu bạn|Con cần biết kể với ba mẹ là an toàn và có người giúp.
+Hết giờ xem tivi, con không chịu tắt.|Báo trước năm phút, đến giờ thì tắt và gợi ý việc khác|Cho xem thêm mỗi lần con khóc|Giật phích cắm không nói gì|Quy định rõ, báo trước và làm đều đặn thì con ít chống đối hơn.
+Con so mình với bạn: bạn giỏi hơn con.|Nhắc lại điều con đã tiến bộ so với chính con|Đồng ý và bảo con cố bằng bạn|Nói con giỏi nhất, bạn kém hơn|So với chính mình giúp con tự tin mà không phải hạ bạn.
+Ba mẹ đang rất nóng giận.|Tạm lùi ra, hít thở, bình tĩnh rồi mới nói với con|Nói ngay cho con sợ|Trút giận bằng đánh đòn|Trẻ học cách xử lý cơn giận từ chính cách người lớn làm.`]
+].map(([id,name,text])=>({id,name,list:text.trim().split("\n").map(l=>{const p=l.split("|");return{q:p[0],opts:p.slice(1,4),why:p[4]}})}));
+/* nhóm kĩ năng của các câu mầm non, theo đúng thứ tự trong danh sách */
+const EQ_CATS=["Đồng cảm","Lễ phép","Trung thực, trách nhiệm","Lễ phép","Trung thực, trách nhiệm","Giữ bình tĩnh","Đồng cảm","Đồng cảm","Giữ bình tĩnh","Nói ra cảm xúc","Giữ bình tĩnh","Kiên nhẫn","Lễ phép","An toàn","Tự lập","Nếp sáng, tối","Nếp sáng, tối","Nếp sáng, tối"];
+EQ_LV[0].list.forEach((q,i)=>{q.cat=EQ_CATS[i]});
+/* "Con nghĩ gì": không có đúng sai; mỗi lựa chọn kèm một gợi ý cho ba mẹ */
+EQ_LV.splice(1,0,{id:"talk",name:"💬 Con nghĩ gì",list:`
+Sáng mẹ gọi dậy, con thấy trong người thế nào?|🥱 Còn buồn ngủ~Xem lại giờ con đi ngủ; thử cho con ngủ sớm hơn 15 đến 30 phút.|😣 Khó chịu~Gọi sớm hơn vài phút để con tỉnh từ từ, tránh hối ngay câu đầu.|😟 Lo lắng~Hỏi nhẹ xem con lo điều gì, lúc con đang thoải mái.|😀 Vui~Khen con và giữ nếp đang làm.
+Con chưa muốn dậy vì sao?|😴 Muốn ngủ thêm~Ưu tiên chỉnh giờ ngủ tối và tắt màn hình trước khi ngủ.|🤱 Muốn ở nhà với mẹ~Con đang cần gần ba mẹ; dành vài phút ôm con buổi sáng và hẹn một việc làm cùng nhau buổi chiều.|🏫 Ở lớp có chuyện không vui~Nên hỏi thêm và trao đổi với cô giáo.|🧸 Muốn chơi ở nhà~Cho con mang theo hoặc hẹn giờ chơi sau khi đi học về.
+Con muốn được gọi dậy kiểu nào?|🤗 Ôm và gọi nhỏ~Thử gọi bằng cái ôm, giọng nhỏ.|🎵 Mở nhạc con thích~Chọn cùng con một bài làm nhạc báo thức.|☀️ Mở rèm cho sáng~Ánh sáng giúp con tỉnh dần.|⏰ Tự bấm đồng hồ~Cho con một đồng hồ báo thức; con thích được tự làm chủ.
+Ở lớp, con thích nhất điều gì?|👫 Chơi với bạn~Hỏi tên người bạn đó và nhắc đến bạn khi gọi con dậy.|🎨 Vẽ, làm thủ công~Nhắc con hôm nay có thể được vẽ.|👩‍🏫 Cô giáo~Nhắc con là cô đang chờ.|🤷 Chưa thích gì~Nên tìm hiểu thêm, hỏi cô xem ở lớp con thế nào.
+Ở lớp có điều gì làm con không thích?|😴 Ngủ trưa~Trao đổi với cô về giấc trưa của con.|🍚 Ăn cơm~Hỏi con món nào khó ăn và nói với cô.|😠 Bạn trêu hoặc đánh~Cần hỏi kỹ và báo cô giáo sớm.|🙂 Không có gì~Tốt; thỉnh thoảng hỏi lại.
+Buổi sáng con muốn tự làm việc gì?|👕 Tự chọn quần áo~Đưa 2 bộ cho con chọn từ tối hôm trước.|🪥 Tự đánh răng~Để con tự làm trước, ba mẹ kiểm tra sau.|🎒 Tự đeo cặp~Giao hẳn việc này cho con.|🤱 Muốn mẹ làm giúp~Làm cùng con, rồi giao dần từng việc nhỏ.
+Khi ba mẹ nói to lúc hối con, con thấy sao?|😢 Buồn~Sau đó ôm con và nói lại nhẹ nhàng.|😨 Sợ~Nhắc trước giờ và hạ giọng; con sợ thì càng làm chậm.|😠 Giận~Cho con một phút, rồi đưa hai lựa chọn để con tự quyết.|😶 Không sao~Vẫn nên giữ giọng nhẹ.
+Tối nay con muốn làm gì trước khi ngủ?|📖 Nghe kể chuyện~Kể một chuyện ngắn đúng giờ, làm tín hiệu đi ngủ.|🛁 Tắm nước ấm~Đưa vào nếp tối cố định.|🗣️ Nói chuyện với ba mẹ~Dành 10 phút trò chuyện, không điện thoại.|📱 Xem điện thoại~Nên tắt màn hình ít nhất 1 giờ trước khi ngủ và đổi sang kể chuyện.`.trim().split("\n").map(l=>{const[q,...o]=l.split("|"),p=o.map(x=>x.split("~"));return{q,opts:p.map(x=>x[0]),tips:Object.fromEntries(p),cat:"Con nghĩ gì"}})});
+let eq={lv:"kid",deck:[],n:0,score:0,cur:null,tried:false,done:false,log:[]};
+
+/* câu nhận mặt cảm xúc cho bé */
+function eqFaceQ(){
+  const[t,...others]=shuffle([...EQ_FACES]);
+  return{face:t[0],q:"Bạn này đang cảm thấy thế nào?",opts:[t[1],others[0][1],others[1][1]],why:`${t[0]} là ${t[1].toLowerCase()}.`,cat:"Nhận biết cảm xúc"};
+}
+function eqDeck(lv){
+  const all=EQ_LV.find(l=>l.id===lv).list;
+  if(lv==="talk")return[...all];
+  const list=shuffle([...all]);
+  if(lv!=="kid")return list.slice(0,EQ_ROUND);
+  /* mỗi lượt luôn có 2 câu về nếp sáng, tối */
+  const morning=list.filter(q=>q.cat==="Nếp sáng, tối").slice(0,2),other=list.filter(q=>q.cat!=="Nếp sáng, tối").slice(0,EQ_ROUND-5);
+  return shuffle([...morning,...other,eqFaceQ(),eqFaceQ(),eqFaceQ()]);
+}
+const eqSpeech=()=>eq.cur.q+" "+eq.cur.choices.map(c=>c.replace(/^[^\p{L}]+/u,"")).join(". hay là. ");
+function eqShow(){
+  const c=eq.cur;
+  $("eqTabs").innerHTML=EQ_LV.map(l=>`<button class="chip${l.id===eq.lv?" sel":""}" data-l="${l.id}">${l.name}</button>`).join("");
+  $("eqBody").innerHTML=`<p class="eqNo">Câu ${eq.n} / ${eq.n+eq.deck.length}</p>${c.face?`<div class="eqFace">${c.face}</div>`:""}<p class="eqQ">${c.q}</p><div class="eqOpts">${c.choices.map((o,i)=>`<button class="eqOpt" data-i="${i}">${o}</button>`).join("")}</div>`;
+  $("eqMsg").innerHTML="";
+}
+/* phân tích một lượt, viết cho ba mẹ đọc */
+function eqReport(r){
+  const head=`<div class="mh">${r.name} · ${r.date}</div>`;
+  if(r.lv==="talk")return head+r.items.map(x=>`<div class="eqRow"><p>${x.q}</p><b>Con chọn: ${x.pick}</b><small>Gợi ý: ${x.tip}</small></div>`).join("");
+  const cats=[...new Set(r.items.map(x=>x.cat).filter(Boolean))].map(c=>{const l=r.items.filter(x=>x.cat===c);return{c,d:l.filter(x=>x.ok).length,t:l.length}});
+  const miss=r.items.filter(x=>!x.ok);
+  return head+`<p><b>Chọn đúng ngay ${r.items.length-miss.length} / ${r.items.length} câu.</b></p>`+cats.map(x=>`<div class="row"><span>${x.c}</span><b>${x.d}/${x.t}${x.d<x.t?" · nên nói chuyện thêm":""}</b></div>`).join("")+
+    (miss.length?`<p><b>Những chỗ con nghĩ khác:</b></p>`+miss.map(x=>`<div class="eqRow"><p>${x.q}</p><b>Con chọn: ${x.pick}</b><small>Nên nói với con: ${x.tip}</small></div>`).join(""):"<p>Lượt này con chọn đúng ngay cả.</p>");
+}
+const EQ_NOTE="Đây là ghi lại lựa chọn của con trong một lượt chơi, không phải đánh giá tâm lý. Bé nhỏ có thể bấm đại, ba mẹ nên đọc cùng con và hỏi thêm vì sao con chọn vậy.";
+function eqFinish(){
+  const parent=eq.lv==="parent",r={lv:eq.lv,name:EQ_LV.find(l=>l.id===eq.lv).name,date:new Date().toLocaleDateString("vi-VN"),items:eq.log};
+  if(!parent&&r.items.length){st.eqlog=[...(st.eqlog||[]),r].slice(-10);save()}
+  $("eqBody").innerHTML=`<div class="eqFace">💛</div><p class="eqQ">${eq.lv==="talk"?"Cảm ơn con đã kể cho ba mẹ nghe!":`Đúng ngay lần đầu ${eq.score} / ${eq.n} câu`}</p>${parent?'<p class="sub">Gợi ý để tham khảo, mỗi đứa trẻ và mỗi nhà một khác.</p>':""}`;
+  $("eqMsg").innerHTML=`<button class="big" id="eqAgain">Chơi lại ▶</button>${parent?"":'<button class="link" id="eqSee">👨‍👩‍👧 Ba mẹ xem phân tích</button>'}`;
+  $("eqAgain").onclick=()=>eqStart(eq.lv);
+  const see=$("eqSee");
+  if(see)see.onclick=()=>{$("eqBody").innerHTML=`<div class="card eqRep">${eqReport(r)}<p class="sub">${EQ_NOTE}</p></div>`;see.remove()};
+}
+function eqNext(){
+  if(!eq.deck.length){eqFinish();return}
+  const[q,...deck]=eq.deck;
+  eq={...eq,deck,n:eq.n+1,cur:{...q,choices:shuffle([...q.opts])},tried:false,done:false};
+  eqShow();
+  if(eq.lv==="kid"||eq.lv==="talk")say(eqSpeech());
+}
+function eqStart(lv){eq={lv,deck:eqDeck(lv),n:0,score:0,cur:null,tried:false,done:false,log:[]};eqNext()}
+function eqPick(btn){
+  if(eq.done)return;
+  const chosen=eq.cur.choices[+btn.dataset.i];
+  if(eq.lv==="talk"){
+    eq={...eq,log:[...eq.log,{q:eq.cur.q,pick:chosen,tip:eq.cur.tips[chosen]}]};
+    blip(520,.1,"triangle");eqNext();return;
+  }
+  /* chỉ ghi lựa chọn đầu tiên: đó là điều con nghĩ trước khi được gợi ý */
+  if(!eq.tried)eq={...eq,log:[...eq.log,{q:eq.cur.q,pick:chosen,ok:chosen===eq.cur.opts[0],cat:eq.cur.cat||"",tip:eq.cur.why}]};
+  if(chosen!==eq.cur.opts[0]){
+    eq={...eq,tried:true};btn.classList.add("no");btn.disabled=true;blip(180,.2,"sawtooth");say("Con nghĩ lại nhé");return;
+  }
+  const star=eq.lv!=="parent"&&!eq.tried&&earn("eq",EQ_CAP);
+  eq={...eq,done:true,score:eq.score+(eq.tried?0:1)};
+  btn.classList.add("ok");blip(660,.15,"triangle");
+  $("eqMsg").innerHTML=`<p><b>${star?"+1 ⭐ · ":""}Vì sao?</b> ${eq.cur.why}</p><button class="big" id="eqGo">Câu tiếp ▶</button>`;
+  $("eqGo").onclick=eqNext;
+  say(eq.cur.why);
+}
+(()=>{
+  $("eqBody").onclick=e=>{const b=e.target.closest(".eqOpt");if(b)eqPick(b)};
+  $("eqTabs").onclick=e=>{const b=e.target.closest(".chip");if(b)eqStart(b.dataset.l)};
+  $("eqSay").onclick=()=>{if(eq.cur)say(eqSpeech())};
+  $("eqBtn").onclick=()=>{show("eq");eqStart(eq.lv==="parent"?"kid":eq.lv)};
+  $("eqParentBtn").onclick=()=>{show("eq");eqStart("parent")};
+  $("eqBack").onclick=()=>goHome();
+  const openParent=$("parentBtn").onclick;
+  $("parentBtn").onclick=e=>{openParent.call($("parentBtn"),e);
+    const last=(st.eqlog||[]).slice(-3).reverse();
+    $("eqHistory").innerHTML='<div class="mh">💛 EQ của con</div>'+(last.length?last.map(r=>`<details><summary>${r.name} · ${r.date}</summary>${eqReport(r)}</details>`).join("")+`<p class="sub">${EQ_NOTE}</p>`:"<p>Chưa có lượt nào. Cho con làm mục Trắc nghiệm EQ.</p>")};
+})();
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230072914";
+const BUILD="20261230074147";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
