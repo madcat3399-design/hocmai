@@ -657,6 +657,11 @@ label.link{display:inline-block;cursor:pointer}
 .eqScale{position:relative;height:14px;margin:12px 4px 2px;border-radius:99px;background:linear-gradient(90deg,#e8590c 0 55%,#e0a100 55% 80%,#2f9e44 80%)}
 .eqScale i{position:absolute;top:-5px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#3c285a;box-shadow:0 0 0 2px #fff}
 .eqMarks{display:grid;grid-template-columns:55% 25% 20%;font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+/* điện thoại dọc: đồng hồ và nút nhạc có hàng riêng dưới thanh trên, không đè nút làm bài */
+@media (max-width:759px) and (orientation:portrait){
+  body.sc-game #musicBtn{top:66px;bottom:auto}body.sc-game #usePill{top:72px;bottom:auto}
+  #game .qhead{margin-top:60px}}
+#techTabs.chips{flex-wrap:wrap}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -5161,7 +5166,7 @@ function eqPick(btn){
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230074719";
+const BUILD="20261230075041";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
