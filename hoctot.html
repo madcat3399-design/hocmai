@@ -443,6 +443,59 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   #zooMap{flex:0 0 auto;width:calc((100dvh - 130px)*.8)}
   .zooShop{flex:1;min-width:0;max-width:440px}
   #zooItems{flex-wrap:wrap;overflow:visible;justify-content:center}}
+
+/* ===== Xưởng khoa học: mạch điện, robot ===== */
+#tech.screen{max-width:720px}
+#tech [hidden]{display:none}
+#tech .chips{justify-content:center;flex-wrap:wrap;margin:6px 0}
+#tech .sub{text-align:center;margin:6px 0}
+#tech .fit{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);aspect-ratio:var(--cols)/var(--rows);width:min(100%,calc((100dvh - 320px)*var(--cols)/var(--rows)),calc(var(--cols)*110px));min-width:240px;margin:0 auto;container-type:inline-size;border-radius:14px;overflow:hidden}
+#circGrid{background:#dff0c9}
+.ct{position:relative;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:inset 0 0 0 1px rgba(60,40,90,.12)}
+.ct.empty{cursor:default}
+.ct svg{position:absolute;inset:0;width:100%;height:100%}
+.ct .w{fill:none;stroke:#7d7789;stroke-width:14;stroke-linecap:round}
+.ct.live .w{stroke:#e8912d}
+.ct .flow{fill:none;stroke:#ffe14d;stroke-width:8;stroke-dasharray:10 15;stroke-linecap:round;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+.ct .hole{fill:#fff;stroke:#3c285a;stroke-width:3}.ct .knob{fill:#3c285a}
+.ct .lever{fill:none;stroke:#e5484d;stroke-width:9;stroke-linecap:round}
+.ct span{position:absolute;inset:14%;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #3c285a;font-size:calc(52cqw/var(--cols));line-height:1}
+.ct.run span{background:#fff6a8;box-shadow:0 0 0 2px #e8912d,0 0 18px 8px #ffe14d}
+.ct.fan.run span,.ct.bell.run span{animation:spin .8s linear infinite}
+.ct.bell.run span{animation:ring .25s linear infinite alternate}
+.ct.car.run span{animation:drive .5s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes drive{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.techMsg{min-height:64px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0;text-align:center;font-size:19px}
+.techMsg .big{font-size:22px;padding:8px 24px}
+.botSvg{fill:var(--bot);stroke:#3c285a;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;width:100%;height:100%}
+.botSvg .ln{fill:none;stroke:#3c285a;stroke-width:5}.botSvg .dk{fill:#5b5470}.botSvg .face circle{fill:#fff}.botSvg .face .ln{stroke-width:3}
+#botView{width:min(70%,300px,32dvh);aspect-ratio:1;margin:0 auto;background:#e8f6ff;border-radius:22px}
+#botPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto}
+.bp{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+.bp svg{flex:1;min-height:0}.bp small{font-size:13px;font-weight:800}
+.bp.sel{box-shadow:inset 0 0 0 4px var(--accent)}
+#botColors{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.dot{width:40px;height:40px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.dot.sel{box-shadow:0 0 0 4px #3c285a}
+#botGrid{background:#e8f6ff}
+.bc{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;box-shadow:inset 0 0 0 1px rgba(60,40,90,.15);font-size:calc(58cqw/var(--cols));line-height:1}
+.bc.wall{background:#8a7f9e;box-shadow:inset 0 0 0 3px #6d6382;border-radius:6px}
+#botProg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px;margin-bottom:8px}
+#botProg p{margin:auto;color:var(--muted);font-weight:700}
+.cmd{width:40px;height:40px;padding:0;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:24px}
+.cmd.now{background:#ffe14d}
+#botPad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;width:100%;margin:0 auto 10px}
+#botPad button{font-size:34px;padding:8px 0;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line)}
+@media (prefers-reduced-motion:reduce){.ct .flow,.ct.run span{animation:none}}
+#techTabs.chips{flex-wrap:nowrap;gap:5px}#techTabs .chip{font-size:14px;padding:5px 9px;white-space:nowrap}
+#tech .chips.lv{gap:4px}#tech .chips.lv .chip{padding:4px 9px;font-size:14px}
+#tech #botGrid{width:min(100%,calc((100dvh - 430px)*var(--cols)/var(--rows)),calc(var(--cols)*100px));min-width:min(230px,100%)}
+#tech-run .techMsg{min-height:30px;margin:4px 0;font-size:17px}
+#tech-run #botProg{min-height:34px;margin-bottom:6px}#tech-run .cmd{width:32px;height:32px;font-size:20px}
+#tech-run #botPad button{font-size:28px;padding:5px 0}#tech-run .big{font-size:22px;padding:8px 24px}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bé học vui</title>
@@ -503,6 +556,7 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
     <button class="sbig" id="rrhBtn"><span class="e rrGirl"></span><span><b>Cô bé quàng khăn đỏ</b><small>Xếp đường đến nhà bà</small></span></button>
     <button class="sbig" id="labBtn"><span class="e">⚗️</span><span><b>Phòng thí nghiệm</b><small>Ghép nguyên tử thành chất</small></span></button>
     <button class="sbig" id="zooBtn"><span class="e">🦁</span><span><b>Xây sở thú</b><small>Dùng sao mua chuồng, thú, cây</small></span></button>
+    <button class="sbig" id="techBtn"><span class="e">🤖</span><span><b>Xưởng khoa học</b><small>Mạch điện và robot</small></span></button>
   </div>
 </section>
 <section id="dino" class="screen">
@@ -532,6 +586,15 @@ details.note summary{font-weight:800;cursor:pointer;padding:4px 0}
   <div class="zooBody"><div id="zooMap"></div>
   <div class="zooShop"><div id="zooTabs"></div><div id="zooItems"></div>
   <button class="link" id="zooEarn">⭐ Đi kiếm sao</button></div></div>
+</section>
+<section id="tech" class="screen">
+  <div class="top"><button class="icon" id="techBack" aria-label="Quay lại">←</button><h2 style="margin:0">Xưởng khoa học</h2></div>
+  <div class="chips" id="techTabs"></div>
+  <div id="tech-circ"><div class="chips lv" id="circLv"></div><p class="sub" id="circTip"></p><div id="circGrid" class="fit"></div><div id="circMsg" class="techMsg"></div></div>
+  <div id="tech-build" hidden><div id="botView"></div><p class="sub" id="botSay"></p><div class="chips" id="botTabs"></div><div id="botPick"></div><div id="botColors"></div></div>
+  <div id="tech-run" hidden><div class="chips lv" id="botLv"></div><p class="sub">Đưa robot đến 🔋, nhớ nhặt hết ⚙️.</p><div id="botGrid" class="fit"></div><div id="botMsg" class="techMsg"></div><div id="botProg"></div>
+    <div id="botPad"><button data-d="l" aria-label="Sang trái">⬅️</button><button data-d="u" aria-label="Đi lên">⬆️</button><button data-d="d" aria-label="Đi xuống">⬇️</button><button data-d="r" aria-label="Sang phải">➡️</button></div>
+    <div class="labBtns"><button class="big" id="botGo">▶ Chạy</button><button class="link" id="botClear">Xoá hết</button></div></div>
 </section>
 <section id="ptable" class="screen">
   <div class="top"><button class="icon" id="ptBack" aria-label="Quay lại">←</button><h2 style="margin:0">Bảng tuần hoàn</h2></div>
@@ -3710,11 +3773,274 @@ function zooOpen(){
   $("zooEarn").onclick=()=>goHome();
 })();
 
+/* ---- js/20-circuit.js ---- */
+/* Xưởng khoa học, phần Mạch điện: chạm xoay dây để tạo MẠCH KÍN đi qua pin và mọi thiết bị.
+   Hướng cổng: 0 trên, 1 phải, 2 dưới, 3 trái. Tiến độ lưu ở st.tech.circ (các màn đã xong). Không tốn, không cộng sao. */
+const CIRC_LOADS={bulb:["💡","bóng đèn"],fan:["🌀","quạt"],bell:["🔔","chuông"],car:["🚗","xe điện"]};
+const CIRC_STUFF=[["🪵","que gỗ",false],["🔑","chìa khoá sắt",true],["🎈","bóng cao su",false],["🥄","thìa kim loại",true],["🧦","chiếc vớ",false],["📎","kẹp giấy",true]];
+/* mỗi màn: cỡ lưới, các góc của vòng dây, linh kiện đặt trên đoạn thẳng */
+const CIRC_LV=[
+  {w:3,h:3,c:[[0,0],[2,0],[2,2],[0,2]],p:{"1,2":"bat","1,0":"bulb"},tip:"Chạm vào dây để xoay. Nối thành vòng kín thì đèn sáng."},
+  {w:3,h:4,c:[[0,0],[2,0],[2,3],[0,3]],p:{"1,3":"bat","1,0":"fan"},tip:"Cho quạt quay nào."},
+  {w:4,h:4,c:[[0,0],[3,0],[3,3],[0,3]],p:{"1,3":"bat","2,0":"bulb","0,1":"sw"},tip:"Có công tắc: nối dây xong nhớ bật công tắc."},
+  {w:4,h:4,c:[[0,0],[3,0],[3,3],[0,3]],p:{"1,3":"bat","1,0":"bulb","3,2":"gap"},tip:"Chỗ hở: chạm để thử đồ vật. Vật nào dẫn điện?"},
+  {w:4,h:5,c:[[0,0],[1,0],[1,2],[3,2],[3,4],[0,4]],p:{"2,4":"bat","0,2":"bulb","2,2":"bell"},tip:"Một pin cho cả đèn và chuông."},
+  {w:5,h:5,c:[[0,0],[4,0],[4,4],[2,4],[2,2],[0,2]],p:{"3,4":"bat","2,0":"car","0,1":"sw","2,3":"gap"},tip:"Công tắc và chỗ hở, để xe chạy nhé."},
+  {w:5,h:6,c:[[0,0],[2,0],[2,2],[4,2],[4,5],[0,5]],p:{"2,5":"bat","1,0":"bulb","0,3":"fan","4,4":"sw"},tip:"Đèn và quạt cùng chạy."},
+  {w:5,h:6,c:[[0,1],[1,1],[1,0],[3,0],[3,3],[4,3],[4,5],[0,5]],p:{"2,5":"bat","2,0":"bell","0,3":"bulb","3,2":"gap"},tip:"Đường dây ngoằn ngoèo hơn rồi."},
+  {w:6,h:6,c:[[0,0],[2,0],[2,2],[3,2],[3,0],[5,0],[5,5],[0,5]],p:{"2,5":"bat","1,0":"bulb","4,0":"fan","0,2":"sw","5,3":"gap"},tip:"Kỹ sư giỏi mới làm được màn này."},
+  {w:6,h:7,c:[[0,0],[5,0],[5,2],[2,2],[2,4],[5,4],[5,6],[0,6]],p:{"2,6":"bat","2,0":"bulb","3,2":"bell","3,4":"fan","0,3":"car","4,6":"sw"},tip:"Thử thách cuối: cả xưởng cùng chạy."}];
+let circ=null;
+
+const circDone=()=>(st.tech&&st.tech.circ)||[];
+const circNext=(w,h,i,d)=>{const x=i%w+[0,1,0,-1][d],y=Math.floor(i/w)+[-1,0,1,0][d];return x<0||y<0||x>=w||y>=h?-1:y*w+x};
+/* đi hết vòng góc, trả về {chỉ số ô: [2 cổng]} */
+function circPath(L){
+  const cells=[];
+  L.c.forEach(([x,y],k)=>{const[tx,ty]=L.c[(k+1)%L.c.length];
+    while(x!==tx||y!==ty){cells.push(y*L.w+x);x+=Math.sign(tx-x);y+=Math.sign(ty-y)}});
+  const dir=(a,b)=>[0,1,2,3].find(d=>circNext(L.w,L.h,a,d)===b);
+  return Object.fromEntries(cells.map((i,k)=>[i,[dir(i,cells[(k+cells.length-1)%cells.length]),dir(i,cells[(k+1)%cells.length])]]));
+}
+function circMake(n){
+  const L=CIRC_LV[n],path=circPath(L);
+  const tiles=Array.from({length:L.w*L.h},(_,i)=>{
+    const part=L.p[`${i%L.w},${Math.floor(i/L.w)}`];
+    if(part)return{part,ports:path[i],on:false,stuff:-1};
+    const straight=path[i]?Math.abs(path[i][0]-path[i][1])===2:Math.random()<.4;
+    if(!path[i]&&Math.random()<.35)return null;
+    return{part:"wire",base:straight?[0,2]:[0,1],rot:ri(0,3)};
+  });
+  const made={n,w:L.w,h:L.h,tiles,won:false};
+  /* không để màn đã nối sẵn */
+  const open=made.tiles.map(t=>t&&(t.part==="sw"?{...t,on:true}:t.part==="gap"?{...t,stuff:1}:t));
+  return circTrace({...made,tiles:open}).closed?circMake(n):made;
+}
+const circPorts=t=>t.part==="wire"?t.base.map(p=>(p+t.rot)%4):t.ports;
+const circPass=t=>t.part==="sw"?t.on:t.part==="gap"?t.stuff>=0&&CIRC_STUFF[t.stuff][2]:true;
+/* dò dây từ 2 cực pin; closed = quay về được cực còn lại */
+function circTrace(c){
+  const bat=c.tiles.findIndex(t=>t&&t.part==="bat"),live=new Set([bat]);
+  for(const start of c.tiles[bat].ports){
+    let at=bat,out=start;
+    for(let step=0;step<c.tiles.length;step++){
+      const j=circNext(c.w,c.h,at,out),t=j<0?null:c.tiles[j],into=(out+2)%4;
+      if(j===bat)return{closed:c.tiles[bat].ports.includes(into)&&into!==start,live};
+      if(!t||live.has(j)||!circPorts(t).includes(into))break;
+      live.add(j);
+      if(!circPass(t))break;
+      at=j;out=circPorts(t).find(p=>p!==into);
+    }
+  }
+  return{closed:false,live};
+}
+const circPt=d=>["50 0","100 50","50 100","0 50"][d];
+function circTileHtml(t,i,on,live){
+  if(!t)return`<button class="ct empty" data-i="${i}" aria-label="Ô trống" tabindex="-1"></button>`;
+  const[a,b]=circPorts(t),broken=t.part==="sw"||t.part==="gap";
+  const wire=broken?`<path d="M${circPt(a)} L50 50" class="w"/><path d="M${circPt(b)} L50 50" class="w"/>`
+    :`<path d="M${circPt(a)} Q50 50 ${circPt(b)}" class="w"/>${on?`<path d="M${circPt(a)} Q50 50 ${circPt(b)}" class="flow"/>`:""}`;
+  const load=CIRC_LOADS[t.part];
+  const icon=t.part==="bat"?"🔋":load?load[0]:t.part==="gap"?(t.stuff<0?"❔":CIRC_STUFF[t.stuff][0]):"";
+  const sw=t.part==="sw"?`<g transform="${t.ports.includes(0)?"rotate(90 50 50)":""}"><circle cx="50" cy="50" r="34" class="hole"/><circle cx="25" cy="50" r="7" class="knob"/><circle cx="75" cy="50" r="7" class="knob"/><path d="M25 50 L${t.on?"75 50":"66 22"}" class="lever"/></g>`:"";
+  const name=t.part==="wire"?"Dây điện":t.part==="bat"?"Pin":load?load[1]:t.part==="sw"?"Công tắc":"Chỗ hở";
+  return`<button class="ct ${t.part}${live?" live":""}${on&&load?" run":""}" data-i="${i}" aria-label="${name}"><svg viewBox="0 0 100 100">${wire}${sw}</svg>${icon?`<span>${icon}</span>`:""}</button>`;
+}
+function circDraw(){
+  const{closed,live}=circTrace(circ),grid=$("circGrid");
+  grid.style.setProperty("--cols",circ.w);grid.style.setProperty("--rows",circ.h);
+  grid.innerHTML=circ.tiles.map((t,i)=>circTileHtml(t,i,circ.won&&live.has(i),live.has(i))).join("");
+  $("circLv").innerHTML=CIRC_LV.map((_,i)=>`<button class="chip${i===circ.n?" sel":""}" data-n="${i}">${i+1}${circDone().includes(i)?"✓":""}</button>`).join("");
+  return{closed,live};
+}
+function circCheck(){
+  const{closed,live}=circDraw();
+  if(!closed||circ.won)return;
+  const missing=circ.tiles.filter((t,i)=>t&&CIRC_LOADS[t.part]&&!live.has(i));
+  if(missing.length){
+    const msg="Mạch kín nhưng chưa đi qua "+missing.map(t=>CIRC_LOADS[t.part][1]).join(", ");
+    $("circMsg").innerHTML=`<b>⚠️ ${msg}</b>`;say(msg);return;
+  }
+  circ={...circ,won:true};
+  if(!circDone().includes(circ.n)){st.tech={...st.tech,circ:[...circDone(),circ.n]};save()}
+  circDraw();
+  $("circMsg").innerHTML=`<b>🎉 Mạch kín, điện chạy rồi!</b>${circ.n<CIRC_LV.length-1?`<button class="big" id="circGo">Màn tiếp ▶</button>`:"<small>Con đã xong hết các màn!</small>"}`;
+  const go=$("circGo");if(go)go.onclick=()=>circLoad(circ.n+1);
+  blip(520,.15,"triangle");setTimeout(()=>blip(780,.25,"triangle"),160);say("Giỏi quá! Mạch điện kín thì điện mới chạy được.");
+}
+function circLoad(n){
+  circ=circMake(n);$("circMsg").innerHTML="";$("circTip").textContent=CIRC_LV[n].tip;circDraw();
+}
+function circTap(i){
+  const t=circ.tiles[i];
+  if(!t||circ.won)return;
+  let next=t;
+  if(t.part==="wire"){next={...t,rot:(t.rot+1)%4};blip(440,.05,"triangle")}
+  else if(t.part==="sw"){next={...t,on:!t.on};blip(next.on?600:300,.08,"square");say(next.on?"Bật công tắc":"Tắt công tắc")}
+  else if(t.part==="gap"){
+    next={...t,stuff:(t.stuff+1)%CIRC_STUFF.length};
+    const[e,name,ok]=CIRC_STUFF[next.stuff],msg=`${name} ${ok?"dẫn điện":"không dẫn điện"}`;
+    $("circMsg").innerHTML=`<b>${e} ${msg}</b>`;say(msg);
+  }else{say(t.part==="bat"?"Pin cho điện":CIRC_LOADS[t.part][1]);return}
+  circ={...circ,tiles:circ.tiles.map((old,j)=>j===i?next:old)};
+  circCheck();
+}
+(()=>{
+  $("circGrid").onclick=e=>{const b=e.target.closest(".ct");if(b)circTap(+b.dataset.i)};
+  $("circLv").onclick=e=>{const b=e.target.closest(".chip");if(b)circLoad(+b.dataset.n)};
+})();
+
+/* ---- js/21-robot.js ---- */
+/* Xưởng khoa học, phần Robot: lắp robot từ các bộ phận rồi xếp lệnh mũi tên cho robot đi lấy pin.
+   Lưu ở st.tech.bot (bộ phận đã lắp) và st.tech.run (các màn đã xong). Không tốn, không cộng sao. */
+const BOT_PARTS={head:["Đầu","head"],body:["Thân","body"],arm:["Tay","arms"],leg:["Chân","legs"]};
+const BOT_KINDS={
+  head:[["Đầu vuông",'<rect x="32" y="12" width="36" height="28" rx="6"/>'],["Đầu tròn",'<circle cx="50" cy="26" r="17"/>'],["Đầu tam giác",'<polygon points="50,8 74,40 26,40"/>']],
+  body:[["Thân hộp",'<rect x="30" y="43" width="40" height="34" rx="5"/>'],["Thân tròn",'<ellipse cx="50" cy="60" rx="22" ry="18"/>'],["Thân thang",'<polygon points="28,43 72,43 62,77 38,77"/>']],
+  arm:[["Tay kẹp",'<path d="M31 50L14 58V70M69 50L86 58V70M9 76L14 68L19 76M81 76L86 68L91 76" class="ln"/>'],["Tay giơ",'<path d="M31 52L14 36M69 52L86 36" class="ln"/><circle cx="13" cy="34" r="6"/><circle cx="87" cy="34" r="6"/>'],["Tay lò xo",'<path d="M31 52l-6 6 -4-6 -5 7 -5-5M69 52l6 6 4-6 5 7 5-5" class="ln"/>']],
+  leg:[["Chân đứng",'<path d="M41 76V92M59 76V92M34 93H44M56 93H66" class="ln"/>'],["Bánh xe",'<circle cx="35" cy="86" r="10" class="dk"/><circle cx="65" cy="86" r="10" class="dk"/>'],["Bánh xích",'<rect x="24" y="78" width="52" height="17" rx="8" class="dk"/>']]};
+/* khung nhìn riêng cho hình xem trước của từng bộ phận */
+const BOT_BOX={head:"20 2 60 48",body:"22 36 56 48",arm:"2 26 96 72",leg:"18 66 64 36"};
+const BOT_COLORS=["#4fa8e8","#ff8a3d","#6cc04a","#e86aa6","#a77be0"];
+/* S robot, G pin, # tường, * bánh răng phải nhặt */
+const BOT_LV=[
+  ["S..G"],
+  ["S..",
+   "...",
+   "..G"],
+  ["S#G",
+   ".#.",
+   "..."],
+  ["S.*.",
+   "###.",
+   "G..."],
+  ["..G.",
+   ".##.",
+   "S#*.",
+   "...."],
+  ["S...#",
+   "##*.#",
+   "....#",
+   ".####",
+   "...*G"],
+  ["*.#..",
+   "..#.G",
+   ".##..",
+   "...#.",
+   "S#..*"],
+  ["S..#..",
+   ".#...*",
+   ".####.",
+   ".*...#",
+   "###..#",
+   "G....."]];
+const BOT_DIRS={u:["⬆️",0,-1],d:["⬇️",0,1],l:["⬅️",-1,0],r:["➡️",1,0]};
+const BOT_MAX=30,BOT_STEP=450;
+let botPart="head",botRun=0,botCmds=[],botBusy=0;
+
+const botNow=()=>({head:-1,body:-1,arm:-1,leg:-1,color:0,...((st.tech&&st.tech.bot)||{})});
+const botReady=b=>Object.keys(BOT_PARTS).every(k=>b[k]>=0);
+const botDone=()=>(st.tech&&st.tech.run)||[];
+function botSvg(b){
+  const part=k=>b[k]>=0?BOT_KINDS[k][b[k]][1]:"";
+  const face=b.head>=0?'<g class="face"><circle cx="43" cy="27" r="4"/><circle cx="57" cy="27" r="4"/><path d="M43 35H57" class="ln"/></g>':"";
+  return`<svg class="botSvg" viewBox="0 0 100 100" style="--bot:${BOT_COLORS[b.color]}">${part("leg")}${part("arm")}${part("body")}${part("head")}${face}</svg>`;
+}
+function botBuildDraw(){
+  const b=botNow(),left=Object.keys(BOT_PARTS).filter(k=>b[k]<0);
+  $("botView").innerHTML=botSvg(b);
+  $("botSay").textContent=left.length?"Còn thiếu: "+left.map(k=>BOT_PARTS[k][0].toLowerCase()).join(", "):"🎉 Robot lắp xong! Sang phần Điều khiển nào.";
+  $("botTabs").innerHTML=Object.entries(BOT_PARTS).map(([k,[name]])=>`<button class="chip${k===botPart?" sel":""}" data-k="${k}">${name}${b[k]>=0?" ✓":""}</button>`).join("");
+  $("botPick").innerHTML=BOT_KINDS[botPart].map(([name,shape],i)=>`<button class="bp${b[botPart]===i?" sel":""}" data-i="${i}" aria-label="${name}"><svg class="botSvg" viewBox="${BOT_BOX[botPart]}" style="--bot:${BOT_COLORS[b.color]}">${shape}</svg><small>${name}</small></button>`).join("");
+  $("botColors").innerHTML=BOT_COLORS.map((c,i)=>`<button class="dot${b.color===i?" sel":""}" data-c="${i}" style="background:${c}" aria-label="Màu ${i+1}"></button>`).join("");
+}
+function botSet(change){
+  const was=botReady(botNow()),b={...botNow(),...change};
+  st.tech={...st.tech,bot:b};save();botBuildDraw();blip(500,.08,"triangle");
+  if(!was&&botReady(b))say("Robot của con lắp xong rồi!");
+}
+function botMap(n){
+  const rows=BOT_LV[n],w=rows[0].length,cells=rows.join("").split("");
+  return{w,h:rows.length,cells,start:cells.indexOf("S"),goal:cells.indexOf("G")};
+}
+function botStage(at,got){
+  const m=botMap(botRun);
+  $("botGrid").style.setProperty("--cols",m.w);$("botGrid").style.setProperty("--rows",m.h);
+  $("botGrid").innerHTML=m.cells.map((c,i)=>`<div class="bc${c==="#"?" wall":""}">${i===at?botSvg(botNow()):c==="G"?"🔋":c==="*"&&!got.has(i)?"⚙️":""}</div>`).join("");
+}
+function botProg(cur){
+  $("botProg").innerHTML=botCmds.length?botCmds.map((c,i)=>`<button class="cmd${i===cur?" now":""}" data-i="${i}">${BOT_DIRS[c][0]}</button>`).join(""):"<p>Bấm mũi tên để xếp lệnh. Chạm lệnh để xoá.</p>";
+}
+function botStop(){clearTimeout(botBusy);botBusy=0}
+function botLoad(n){
+  botStop();botRun=n;botCmds=[];$("botMsg").innerHTML="";
+  botStage(botMap(n).start,new Set());botProg(-1);
+  $("botLv").innerHTML=BOT_LV.map((_,i)=>`<button class="chip${i===n?" sel":""}" data-n="${i}">${i+1}${botDone().includes(i)?"✓":""}</button>`).join("");
+}
+function botFail(msg){botBusy=0;$("botMsg").innerHTML=`<b>${msg}</b>`;say(msg);blip(160,.3,"sawtooth")}
+function botWin(){
+  botBusy=0;
+  if(!botDone().includes(botRun)){st.tech={...st.tech,run:[...botDone(),botRun]};save()}
+  $("botLv").querySelectorAll(".chip")[botRun].textContent=(botRun+1)+"✓";
+  $("botMsg").innerHTML=`<b>🎉 Robot lấy được pin!</b>${botRun<BOT_LV.length-1?`<button class="big" id="botNext">Màn tiếp ▶</button>`:"<small>Con đã xong hết các màn!</small>"}`;
+  const go=$("botNext");if(go)go.onclick=()=>botLoad(botRun+1);
+  blip(520,.15,"triangle");setTimeout(()=>blip(780,.25,"triangle"),160);say("Giỏi quá! Robot lấy được pin rồi.");
+}
+function botGo(){
+  if(botBusy)return;
+  if(!botCmds.length){botFail("Con xếp lệnh trước nhé");return}
+  const m=botMap(botRun),need=m.cells.filter(c=>c==="*").length;
+  $("botMsg").innerHTML="";botStage(m.start,new Set());
+  const step=(k,at,got)=>{
+    if(k>=botCmds.length){botFail(at===m.goal?"Còn bánh răng chưa nhặt":"Robot chưa đến được pin. Con sửa lệnh nhé");return}
+    const[,dx,dy]=BOT_DIRS[botCmds[k]],x=at%m.w+dx,y=Math.floor(at/m.w)+dy,to=y*m.w+x;
+    botProg(k);
+    if(x<0||y<0||x>=m.w||y>=m.h||m.cells[to]==="#"){botFail("Ôi, robot đụng tường rồi");return}
+    const next=m.cells[to]==="*"?new Set([...got,to]):got;
+    botStage(to,next);blip(330,.06,"square");
+    if(to===m.goal&&next.size===need){botWin();return}
+    botBusy=setTimeout(()=>step(k+1,to,next),BOT_STEP);
+  };
+  botBusy=setTimeout(()=>step(0,m.start,new Set()),BOT_STEP);
+}
+function botEdit(cmds){
+  if(botBusy)return;
+  botCmds=cmds;$("botMsg").innerHTML="";botStage(botMap(botRun).start,new Set());botProg(-1);
+}
+
+/* ---- khung Xưởng khoa học ---- */
+const TECH_TABS=[["circ","⚡ Mạch điện"],["build","🔧 Lắp robot"],["run","🎮 Điều khiển"]];
+function techTab(id){
+  botStop();
+  $("techTabs").innerHTML=TECH_TABS.map(([k,name])=>`<button class="chip${k===id?" sel":""}" data-t="${k}">${name}</button>`).join("");
+  TECH_TABS.forEach(([k])=>{$("tech-"+k).hidden=k!==id});
+  if(id==="circ")circLoad(CIRC_LV.findIndex((_,i)=>!circDone().includes(i))+1?CIRC_LV.findIndex((_,i)=>!circDone().includes(i)):0);
+  else if(id==="build")botBuildDraw();
+  else if(!botReady(botNow())){techTab("build");toast("Lắp đủ robot trước đã nhé");say("Con lắp đủ đầu, thân, tay, chân cho robot trước nhé")}
+  else botLoad(Math.max(0,BOT_LV.findIndex((_,i)=>!botDone().includes(i))));
+}
+(()=>{
+  $("techBtn").onclick=()=>{techTab("circ");show("tech")};
+  $("techBack").onclick=()=>{botStop();show("fun")};
+  $("techTabs").onclick=e=>{const b=e.target.closest(".chip");if(b)techTab(b.dataset.t)};
+  $("botTabs").onclick=e=>{const b=e.target.closest(".chip");if(b){botPart=b.dataset.k;botBuildDraw()}};
+  $("botPick").onclick=e=>{const b=e.target.closest(".bp");if(!b)return;
+    say(BOT_KINDS[botPart][+b.dataset.i][0]);
+    const change={[botPart]:+b.dataset.i},keys=Object.keys(BOT_PARTS),now={...botNow(),...change};
+    botPart=keys.find(k=>now[k]<0)||botPart;botSet(change)};
+  $("botColors").onclick=e=>{const b=e.target.closest(".dot");if(b)botSet({color:+b.dataset.c})};
+  $("botPad").onclick=e=>{const b=e.target.closest("button");if(b&&botCmds.length<BOT_MAX){botEdit([...botCmds,b.dataset.d]);blip(440,.05,"triangle")}};
+  $("botProg").onclick=e=>{const b=e.target.closest(".cmd");if(b)botEdit(botCmds.filter((_,i)=>i!==+b.dataset.i))};
+  $("botLv").onclick=e=>{const b=e.target.closest(".chip");if(b)botLoad(+b.dataset.n)};
+  $("botGo").onclick=botGo;
+  $("botClear").onclick=()=>{botStop();botEdit([])};
+})();
+
 /* ---- js/15-update.js ---- */
 /* ================= tự cập nhật bản mới (app đã cài lên màn hình chính) =================
    build.js thay BUILD bằng mã của lần build và ghi version.txt. Khi mở lại app hoặc về trang chủ,
    so với version.txt trên web; khác thì tải lại trang (chỉ ở trang chủ để không cắt ngang bài). */
-const BUILD="20261230064101";
+const BUILD="20261230064851";
 async function checkUpdate(){
   if(!/^https?:/.test(location.protocol)||!/^\d+$/.test(BUILD)||!$("home").classList.contains("on"))return;
   try{
